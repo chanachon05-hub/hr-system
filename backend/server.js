@@ -23,7 +23,7 @@ const db = mysql.createPool({
     queueLimit: 0
 });
 
-// สร้างตารางบุคลากรวิทยาลัยอัตโนมัติ (รับประกันคอลัมน์ตรง 100%)
+// สร้างตารางบุคลากรวิทยาลัยอัตโนมัติ
 const initTableSql = `
     CREATE TABLE IF NOT EXISTS college_staff (
         id INT AUTO_INCREMENT PRIMARY KEY,
@@ -76,7 +76,18 @@ app.post('/api/employees', checkAuth, (req, res) => {
     });
 });
 
-// 4. ลบข้อมูลบุคลากร
+// 4. แก้ไขข้อมูลบุคลากร (ฟีเจอร์ใหม่)
+app.put('/api/employees/:id', checkAuth, (req, res) => {
+    const { id } = req.params;
+    const { name, position, department, phone } = req.body;
+    const sql = 'UPDATE college_staff SET name = ?, position = ?, department = ?, phone = ? WHERE id = ?';
+    db.query(sql, [name, position, department, phone || '-', id], (err) => {
+        if (err) return res.status(500).json({ error: err.message });
+        res.json({ message: 'แก้ไขข้อมูลสำเร็จ' });
+    });
+});
+
+// 5. ลบข้อมูลบุคลากร
 app.delete('/api/employees/:id', checkAuth, (req, res) => {
     const { id } = req.params;
     db.query('DELETE FROM college_staff WHERE id = ?', [id], (err) => {
