@@ -261,9 +261,13 @@
             renderTable(filtered);
         }
 
-        // บันทึกบุคลากรใหม่
+// บันทึกบุคลากรใหม่
         document.getElementById('employeeForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.textContent = 'กำลังบันทึก...';
+            btn.disabled = true;
+
             const token = localStorage.getItem('college_hr_token');
             const data = {
                 name: document.getElementById('name').value,
@@ -272,20 +276,32 @@
                 phone: document.getElementById('phone').value
             };
 
-            const res = await fetch(API_URL, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': token
-                },
-                body: JSON.stringify(data)
-            });
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': token
+                    },
+                    body: JSON.stringify(data)
+                });
 
-            if (res.status === 403) return logout();
-            document.getElementById('employeeForm').reset();
-            loadEmployees();
+                if (res.status === 403) return logout();
+                if (!res.ok) {
+                    const errData = await res.json();
+                    alert('บันทึกไม่สำเร็จ: ' + (errData.error || 'เกิดข้อผิดพลาด'));
+                    return;
+                }
+
+                document.getElementById('employeeForm').reset();
+                loadEmployees();
+            } catch (err) {
+                alert('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองกดบันทึกอีกครั้ง');
+            } finally {
+                btn.textContent = 'บันทึกข้อมูล';
+                btn.disabled = false;
+            }
         });
-
         // ลบข้อมูล
         async function deleteEmployee(id) {
             if (!confirm('ยืนยันการลบรายชื่อบุคลากรท่านนี้ออกจากระบบ?')) return;
