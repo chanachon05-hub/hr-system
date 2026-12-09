@@ -3,59 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบฐานข้อมูลบุคลากร - วิทยาลัยเทคนิคสว่างแดนดิน</title>
+    <title>ระบบสารสนเทศงานบุคลากร - วิทยาลัยเทคนิคสว่างแดนดิน</title>
     <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
     <style>
-        body { font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif; background-color: #f0f4f8; margin: 0; padding: 20px; color: #1e293b; }
-        .container { max-width: 1180px; margin: 0 auto; background: white; padding: 28px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-top: 5px solid #1e3a8a; }
+        body { font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif; background-color: #f1f5f9; margin: 0; padding: 18px; color: #1e293b; }
+        .container { max-width: 1320px; margin: 0 auto; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-top: 5px solid #1e3a8a; }
         
-        /* หน้า Login */
-        .login-box { max-width: 400px; margin: 80px auto; background: white; padding: 35px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); text-align: center; border-top: 5px solid #1e3a8a; }
+        /* Login */
+        .login-box { max-width: 420px; margin: 70px auto; background: white; padding: 35px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); text-align: center; border-top: 5px solid #1e3a8a; }
         .login-box h2 { margin-top: 0; color: #1e3a8a; font-size: 22px; }
         .login-box input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 15px; }
         .login-box button { width: 100%; padding: 12px; margin-top: 14px; background-color: #1e3a8a; color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; font-weight: bold; }
         .login-box button:hover { background-color: #172554; }
         .error-msg { color: #dc2626; font-size: 14px; margin-top: 10px; display: none; }
+        .role-hint { margin-top: 15px; font-size: 12px; color: #64748b; background: #f8fafc; padding: 10px; border-radius: 6px; text-align: left; }
 
-        /* ส่วนหัว */
-        .header-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 15px; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
-        .badge-count { background-color: #dbeafe; color: #1e40af; padding: 6px 14px; border-radius: 20px; font-size: 14px; font-weight: bold; }
-        .btn-logout { background-color: #64748b; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; }
-        .btn-logout:hover { background-color: #475569; }
+        /* Header */
+        .header-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
+        .role-badge { background: #e0e7ff; color: #1e3a8a; padding: 5px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; }
+        .btn-top { border: none; padding: 7px 13px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold; color: white; }
+        .btn-log { background-color: #475569; }
+        .btn-pass { background-color: #0284c7; }
+        .btn-logout { background-color: #dc2626; }
 
-        /* ฟอร์มเพิ่ม/แก้ไขบุคลากร */
-        .form-box { background-color: #f8fafc; padding: 18px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 20px; transition: all 0.2s; }
+        /* Dashboard Cards */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 20px; }
+        .stat-card { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 5px solid #1e3a8a; padding: 14px 18px; border-radius: 8px; }
+        .stat-card.green { border-left-color: #15803d; }
+        .stat-card.blue { border-left-color: #0284c7; }
+        .stat-card.orange { border-left-color: #d97706; cursor: pointer; }
+        .stat-card.orange:hover { background: #fffbeb; }
+        .stat-label { font-size: 13px; color: #64748b; font-weight: bold; }
+        .stat-num { font-size: 24px; font-weight: bold; color: #0f172a; margin-top: 4px; }
+
+        /* Form */
+        .form-box { background-color: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 18px; }
         .form-box.edit-mode { background-color: #fffbeb; border-color: #f59e0b; }
         .form-title { font-weight: bold; color: #1e3a8a; margin-bottom: 12px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
-        .form-grid input, .form-grid select { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; background: white; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+        .form-grid input, .form-grid select { padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; background: white; }
         
         .btn-group { display: flex; gap: 6px; }
         .btn-add { flex: 1; background-color: #15803d; color: white; border: none; padding: 10px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; }
-        .btn-add:hover { background-color: #166534; }
         .btn-update { flex: 1; background-color: #d97706; color: white; border: none; padding: 10px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; }
-        .btn-update:hover { background-color: #b45309; }
         .btn-cancel { background-color: #94a3b8; color: white; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; font-size: 14px; }
-        .btn-cancel:hover { background-color: #64748b; }
 
-        /* แถบค้นหาและปุ่ม Excel */
-        .toolbar-row { margin-bottom: 15px; display: flex; gap: 10px; flex-wrap: wrap; }
-        .toolbar-row input { flex: 1; min-width: 240px; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
-        .btn-excel { background-color: #0f766e; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; display: flex; align-items: center; gap: 6px; }
-        .btn-excel:hover { background-color: #115e59; }
+        /* Filters & Toolbar */
+        .toolbar-row { margin-bottom: 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .toolbar-row input { flex: 2; min-width: 210px; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
+        .toolbar-row select { flex: 1; min-width: 170px; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; background: white; }
+        .btn-tool { color: white; border: none; padding: 9px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; white-space: nowrap; }
+        .btn-excel { background-color: #0f766e; }
+        .btn-import { background-color: #4f46e5; }
+        .btn-retire-filter { background-color: #d97706; }
+        .btn-retire-filter.active { background-color: #b45309; box-shadow: inset 0 2px 4px rgba(0,0,0,0.3); }
 
-        /* ตารางข้อมูล */
-        table { width: 100%; border-collapse: collapse; margin-top: 5px; }
-        th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+        /* Table */
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 1000px; }
+        th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 13.5px; }
         th { background-color: #1e3a8a; color: white; }
         tr:hover { background-color: #f8fafc; }
+        tr.retire-soon { background-color: #fef3c7; }
         
-        .action-btns { display: flex; gap: 6px; }
-        .btn-edit { background-color: #f59e0b; color: white; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; font-size: 13px; }
-        .btn-edit:hover { background-color: #d97706; }
-        .btn-del { background-color: #ef4444; color: white; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; font-size: 13px; }
-        .btn-del:hover { background-color: #dc2626; }
-        .hidden { display: none; }
+        .badge-status { padding: 3px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .st-normal { background: #dcfce7; color: #166534; }
+        .st-other { background: #fee2e2; color: #991b1b; }
+
+        .action-btns { display: flex; gap: 4px; }
+        .btn-sm { color: white; border: none; padding: 5px 8px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+        .btn-print { background-color: #0284c7; }
+        .btn-edit { background-color: #f59e0b; }
+        .btn-del { background-color: #ef4444; }
+        .hidden { display: none !important; }
+
+        /* Modal */
+        .modal-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+        .modal-card { background: white; padding: 24px; border-radius: 10px; width: 90%; max-width: 600px; max-height: 80vh; overflow-y: auto; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 14px; }
+
+        /* Print A4 Styles */
+        @media print {
+            body * { visibility: hidden; }
+            #printArea, #printArea * { visibility: visible; }
+            #printArea { position: absolute; left: 0; top: 0; width: 100%; padding: 20px; background: white; }
+        }
     </style>
 </head>
 <body>
@@ -63,39 +95,69 @@
     <!-- หน้าเข้าสู่ระบบ -->
     <div id="loginSection" class="login-box">
         <h2>🎓 วิทยาลัยเทคนิคสว่างแดนดิน</h2>
-        <p style="color: #64748b; font-size: 14px;">ระบบฐานข้อมูลบุคลากรทางการศึกษา</p>
+        <p style="color: #64748b; font-size: 14px;">ระบบสารสนเทศฐานข้อมูลบุคลากรทางการศึกษา</p>
         <form id="loginForm">
-            <input type="text" id="username" placeholder="ชื่อผู้ใช้งาน (Username)" required>
-            <input type="password" id="password" placeholder="รหัสผ่าน (Password)" required>
+            <input type="text" id="username" placeholder="ชื่อผู้ใช้งาน (admin หรือ director)" required>
+            <input type="password" id="password" placeholder="รหัสผ่าน" required>
             <button type="submit" id="loginBtn">เข้าสู่ระบบ</button>
             <div id="loginError" class="error-msg">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>
         </form>
+        <div class="role-hint">
+            <strong>ระดับสิทธิ์การเข้าใช้งาน:</strong><br>
+            • <b>เจ้าหน้าที่บุคลากร (Admin):</b> เพิ่ม / แก้ไข / ลบ / นำเข้าข้อมูล<br>
+            • <b>ผู้บริหาร / หัวหน้าแผนก (director):</b> ดูข้อมูล / ค้นหา / พิมพ์ / Export Excel
+        </div>
     </div>
 
-    <!-- หน้าจัดการข้อมูลบุคลากร -->
+    <!-- หน้าหลักระบบบุคลากร -->
     <div id="appSection" class="container hidden">
         <div class="header-bar">
             <div>
-                <h2 style="margin: 0; color: #1e3a8a;">🎓 ระบบฐานข้อมูลบุคลากร วิทยาลัยเทคนิคสว่างแดนดิน</h2>
-                <span style="font-size: 13px; color: #64748b;">จัดการทะเบียนประวัติข้าราชการครู พนักงานราชการ และบุคลากรแยกตามฝ่ายและแผนกวิชา</span>
+                <h2 style="margin: 0; color: #1e3a8a;">🎓 ระบบสารสนเทศฐานข้อมูลบุคลากร วิทยาลัยเทคนิคสว่างแดนดิน</h2>
+                <span style="font-size: 13px; color: #64748b;">ทะเบียนประวัติอัตรากำลัง แยกตามฝ่ายงาน แผนกวิชา และปีเกษียณอายุราชการ</span>
             </div>
-            <div style="display: flex; align-items: center; gap: 10px;">
-                <span class="badge-count" id="totalCount">บุคลากรทั้งหมด: 0 คน</span>
-                <button class="btn-logout" onclick="logout()">ออกจากระบบ</button>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span class="role-badge" id="roleDisplay">สิทธิ์: Admin</span>
+                <button class="btn-top btn-log" onclick="openLogsModal()">📜 ประวัติแก้ไข</button>
+                <button class="btn-top btn-pass admin-only" onclick="openPassModal()">🔑 เปลี่ยนรหัสผ่าน</button>
+                <button class="btn-top btn-logout" onclick="logout()">ออกจากระบบ</button>
             </div>
         </div>
 
-        <!-- ฟอร์มเพิ่ม / แก้ไขข้อมูล -->
-        <div class="form-box" id="formContainer">
+        <!-- Dashboard สรุปยอดอัตรากำลัง -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">บุคลากรทั้งหมดในระบบ</div>
+                <div class="stat-num" id="statTotal">0 คน</div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-label">ผู้บริหารและข้าราชการครู</div>
+                <div class="stat-num" id="statGov">0 คน</div>
+            </div>
+            <div class="stat-card blue">
+                <div class="stat-label">พนักงานราชการ / ครูอัตราจ้าง / ลูกจ้าง</div>
+                <div class="stat-num" id="statTemp">0 คน</div>
+            </div>
+            <div class="stat-card orange" onclick="toggleRetireFilter()" title="คลิกเพื่อกรองดูรายชื่อผู้ใกล้เกษียณ">
+                <div class="stat-label">ใกล้เกษียณ (ภายใน 2 ปีงบฯ) 🔍</div>
+                <div class="stat-num" id="statRetire" style="color: #b45309;">0 คน</div>
+            </div>
+        </div>
+
+        <!-- ฟอร์มเพิ่ม / แก้ไขข้อมูล (เฉพาะ Admin) -->
+        <div class="form-box admin-only" id="formContainer">
             <div class="form-title">
                 <span id="formTitleText">+ เพิ่มข้อมูลบุคลากรใหม่</span>
+                <button type="button" class="btn-tool btn-import" onclick="document.getElementById('excelFileInput').click()">📤 นำเข้าจากไฟล์ Excel</button>
+                <input type="file" id="excelFileInput" accept=".xlsx, .xls" class="hidden" onchange="handleExcelImport(event)">
             </div>
             <form id="employeeForm" class="form-grid">
                 <input type="hidden" id="editId">
-                <input type="text" id="name" placeholder="คำนำหน้า ชื่อ-นามสกุล" required>
+                <input type="text" id="pos_number" placeholder="เลขที่ตำแหน่ง (เช่น 12345)">
+                <input type="text" id="name" placeholder="คำนำหน้า ชื่อ-นามสกุล *" required>
                 
                 <select id="position" required>
-                    <option value="">-- ตำแหน่ง / วิทยฐานะ --</option>
+                    <option value="">-- ตำแหน่ง / วิทยฐานะ * --</option>
                     <option value="ผู้อำนวยการวิทยาลัย">ผู้อำนวยการวิทยาลัย</option>
                     <option value="รองผู้อำนวยการวิทยาลัย">รองผู้อำนวยการวิทยาลัย</option>
                     <option value="ครู เชี่ยวชาญ (คศ.4)">ครู เชี่ยวชาญ (คศ.4)</option>
@@ -110,7 +172,7 @@
                 </select>
 
                 <select id="division" required>
-                    <option value="">-- ฝ่ายงานที่สังกัด --</option>
+                    <option value="">-- ฝ่ายงานที่สังกัด * --</option>
                     <option value="ฝ่ายบริหารทรัพยากร">ฝ่ายบริหารทรัพยากร</option>
                     <option value="ฝ่ายวิชาการ">ฝ่ายวิชาการ</option>
                     <option value="ฝ่ายพัฒนากิจการนักเรียนนักศึกษา">ฝ่ายพัฒนากิจการนักเรียนนักศึกษา</option>
@@ -118,7 +180,7 @@
                 </select>
 
                 <select id="department" required>
-                    <option value="">-- แผนกวิชา / งาน --</option>
+                    <option value="">-- แผนกวิชา / งาน * --</option>
                     <option value="แผนกการบัญชี">แผนกการบัญชี</option>
                     <option value="แผนกเทคโนโลยีสารสนเทศ">แผนกเทคโนโลยีสารสนเทศ</option>
                     <option value="แผนกสามัญสัมพันธ์">แผนกสามัญสัมพันธ์</option>
@@ -132,6 +194,24 @@
                     <option value="งานบริหารทั่วไป / สำนักงาน">งานบริหารทั่วไป / สำนักงาน</option>
                 </select>
 
+                <select id="education">
+                    <option value="">-- วุฒิการศึกษาสูงสุด --</option>
+                    <option value="ปริญญาเอก">ปริญญาเอก</option>
+                    <option value="ปริญญาโท">ปริญญาโท</option>
+                    <option value="ปริญญาตรี">ปริญญาตรี</option>
+                    <option value="ปวส. / อนุปริญญา">ปวส. / อนุปริญญา</option>
+                    <option value="ปวช. / มัธยมศึกษา">ปวช. / มัธยมศึกษา</option>
+                </select>
+
+                <input type="date" id="birth_date" title="วันเดือนปีเกิด (ใช้คำนวณปีเกษียณอัตโนมัติ)">
+
+                <select id="status">
+                    <option value="ปฏิบัติงานปกติ">สถานะ: ปฏิบัติงานปกติ</option>
+                    <option value="ลาศึกษาต่อ">สถานะ: ลาศึกษาต่อ</option>
+                    <option value="ช่วยราชการ">สถานะ: ช่วยราชการ</option>
+                    <option value="ลาคลอด / ลากิจยาว">สถานะ: ลาคลอด / ลากิจยาว</option>
+                </select>
+
                 <input type="text" id="phone" placeholder="เบอร์โทรศัพท์ (เช่น 0812345678)" maxlength="10" required>
                 
                 <div class="btn-group">
@@ -141,44 +221,100 @@
             </form>
         </div>
 
-        <!-- ช่องค้นหา + ปุ่มดาวน์โหลด Excel -->
+        <!-- แถบค้นหา + ตัวกรอง Dropdown + ปุ่ม Excel -->
         <div class="toolbar-row">
-            <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="🔍 ค้นหาจากชื่อ-นามสกุล, ตำแหน่ง, ฝ่ายงาน หรือแผนกวิชา...">
-            <button type="button" class="btn-excel" onclick="exportToExcel()">📥 ดาวน์โหลด Excel</button>
+            <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="🔍 ค้นหาชื่อ, เลขที่ตำแหน่ง, เบอร์โทร...">
+            
+            <select id="filterDivision" onchange="filterTable()">
+                <option value="">ทุกฝ่ายงาน (4 ฝ่าย)</option>
+                <option value="ฝ่ายบริหารทรัพยากร">ฝ่ายบริหารทรัพยากร</option>
+                <option value="ฝ่ายวิชาการ">ฝ่ายวิชาการ</option>
+                <option value="ฝ่ายพัฒนากิจการนักเรียนนักศึกษา">ฝ่ายพัฒนากิจการนักเรียนนักศึกษา</option>
+                <option value="ฝ่ายแผนงานและความร่วมมือ">ฝ่ายแผนงานและความร่วมมือ</option>
+            </select>
+
+            <select id="filterDepartment" onchange="filterTable()">
+                <option value="">ทุกแผนกวิชา (10 แผนก)</option>
+                <option value="แผนกการบัญชี">แผนกการบัญชี</option>
+                <option value="แผนกเทคโนโลยีสารสนเทศ">แผนกเทคโนโลยีสารสนเทศ</option>
+                <option value="แผนกสามัญสัมพันธ์">แผนกสามัญสัมพันธ์</option>
+                <option value="แผนกช่างกลโรงงาน">แผนกช่างกลโรงงาน</option>
+                <option value="แผนกช่างยนต์">แผนกช่างยนต์</option>
+                <option value="แผนกช่างเชื่อมโลหะ">แผนกช่างเชื่อมโลหะ</option>
+                <option value="แผนกไฟฟ้ากำลัง">แผนกไฟฟ้ากำลัง</option>
+                <option value="แผนกอิเล็กทรอนิกส์">แผนกอิเล็กทรอนิกส์</option>
+                <option value="แผนกคหกรรมศาสตร์">แผนกคหกรรมศาสตร์</option>
+                <option value="แผนกวิชาโยธา">แผนกวิชาโยธา</option>
+                <option value="งานบริหารทั่วไป / สำนักงาน">งานบริหารทั่วไป / สำนักงาน</option>
+            </select>
+
+            <button type="button" id="retireFilterBtn" class="btn-tool btn-retire-filter" onclick="toggleRetireFilter()">⏳ เฉพาะใกล้เกษียณ</button>
+            <button type="button" class="btn-tool btn-excel" onclick="exportToExcel()">📥 ดาวน์โหลด Excel</button>
         </div>
 
         <!-- ตารางแสดงผล -->
-        <table>
-            <thead>
-                <tr>
-                    <th style="width: 22%;">ชื่อ-นามสกุล</th>
-                    <th style="width: 19%;">ตำแหน่ง / วิทยฐานะ</th>
-                    <th style="width: 18%;">ฝ่ายงาน</th>
-                    <th style="width: 17%;">แผนกวิชา</th>
-                    <th style="width: 12%;">เบอร์โทรศัพท์</th>
-                    <th style="width: 12%;">จัดการ</th>
-                </tr>
-            </thead>
-            <tbody id="employeeTable">
-                <tr><td colspan="6" style="text-align: center;">กำลังโหลดข้อมูลบุคลากร...</td></tr>
-            </tbody>
-        </table>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>เลขที่ตำแหน่ง</th>
+                        <th>ชื่อ-นามสกุล</th>
+                        <th>ตำแหน่ง / วิทยฐานะ</th>
+                        <th>ฝ่ายงาน / แผนกวิชา</th>
+                        <th>วุฒิฯ / ปีเกษียณ</th>
+                        <th>สถานะ</th>
+                        <th>เบอร์โทรศัพท์</th>
+                        <th>จัดการ</th>
+                    </tr>
+                </thead>
+                <tbody id="employeeTable">
+                    <tr><td colspan="8" style="text-align: center;">กำลังโหลดข้อมูลบุคลากร...</td></tr>
+                </tbody>
+            </table>
+        </div>
     </div>
+
+    <!-- Modal ประวัติการแก้ไข (Activity Log) -->
+    <div id="logsModal" class="modal-bg hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 style="margin: 0; color: #1e3a8a;">📜 ประวัติการแก้ไขข้อมูลล่าสุด (50 รายการ)</h3>
+                <button onclick="document.getElementById('logsModal').classList.add('hidden')" style="border:none; background:none; font-size:18px; cursor:pointer;">✖</button>
+            </div>
+            <div id="logsList" style="font-size: 13.5px; line-height: 1.7;">กำลังโหลด...</div>
+        </div>
+    </div>
+
+    <!-- Modal เปลี่ยนรหัสผ่าน -->
+    <div id="passModal" class="modal-bg hidden">
+        <div class="modal-card" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3 style="margin: 0; color: #1e3a8a;">🔑 เปลี่ยนรหัสผ่านผู้ดูแลระบบ</h3>
+                <button onclick="document.getElementById('passModal').classList.add('hidden')" style="border:none; background:none; font-size:18px; cursor:pointer;">✖</button>
+            </div>
+            <input type="password" id="newPasswordInput" placeholder="กรอกรหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)" style="width:100%; padding:10px; margin-bottom:12px; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box;">
+            <button onclick="submitNewPassword()" class="btn-add" style="width:100%;">บันทึกรหัสผ่านใหม่</button>
+        </div>
+    </div>
+
+    <!-- พื้นที่สำหรับพิมพ์ใบประวัติ A4 -->
+    <div id="printArea" class="hidden"></div>
 
     <script>
         const BASE_URL = 'https://hr-system-l0z4.onrender.com';
         const API_URL = `${BASE_URL}/api/employees`;
-        const LOGIN_URL = `${BASE_URL}/api/login`;
         let allStaffData = [];
         let currentDisplayedData = [];
+        let filterRetireOnly = false;
+        let userRole = 'admin';
 
         window.onload = () => {
-            if (localStorage.getItem('college_hr_token')) {
-                showApp();
-            }
+            const token = localStorage.getItem('college_hr_token');
+            userRole = localStorage.getItem('college_hr_role') || 'admin';
+            if (token) showApp();
         };
 
-        // ระบบ Login
+        // Login
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const btn = document.getElementById('loginBtn');
@@ -188,11 +324,11 @@
             errBox.style.display = 'none';
 
             try {
-                const res = await fetch(LOGIN_URL, {
+                const res = await fetch(`${BASE_URL}/api/login`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        username: document.getElementById('username').value,
+                        username: document.getElementById('username').value.trim(),
                         password: document.getElementById('password').value
                     })
                 });
@@ -200,6 +336,8 @@
 
                 if (res.ok && data.success) {
                     localStorage.setItem('college_hr_token', data.token);
+                    localStorage.setItem('college_hr_role', data.role);
+                    userRole = data.role;
                     showApp();
                 } else {
                     errBox.textContent = data.message || 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';
@@ -217,11 +355,22 @@
         function showApp() {
             document.getElementById('loginSection').classList.add('hidden');
             document.getElementById('appSection').classList.remove('hidden');
+            
+            // จัดการการแสดงผลตาม Role
+            const roleLabel = document.getElementById('roleDisplay');
+            if (userRole === 'viewer') {
+                roleLabel.textContent = 'สิทธิ์: ผู้บริหาร (ดูข้อมูลอย่างเดียว)';
+                document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
+            } else {
+                roleLabel.textContent = 'สิทธิ์: เจ้าหน้าที่ดูแลระบบ (Admin)';
+                document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('hidden'));
+            }
             loadEmployees();
         }
 
         function logout() {
             localStorage.removeItem('college_hr_token');
+            localStorage.removeItem('college_hr_role');
             document.getElementById('appSection').classList.add('hidden');
             document.getElementById('loginSection').classList.remove('hidden');
             document.getElementById('loginForm').reset();
@@ -231,54 +380,139 @@
             if (!raw || raw == 0 || raw === '-') return '-';
             let str = String(raw).replace(/\D/g, '');
             if (str.length === 9 && !str.startsWith('0')) str = '0' + str;
-            if (str.length === 10) {
-                return `${str.slice(0,3)}-${str.slice(3,6)}-${str.slice(6)}`;
-            }
+            if (str.length === 10) return `${str.slice(0,3)}-${str.slice(3,6)}-${str.slice(6)}`;
             return raw;
+        }
+
+        // คำนวณปีงบประมาณที่เกษียณอายุราชการ (พ.ศ.)
+        function calcRetirementInfo(birthDateStr) {
+            if (!birthDateStr) return { yearBE: '-', isSoon: false };
+            const d = new Date(birthDateStr);
+            if (isNaN(d.getTime())) return { yearBE: '-', isSoon: false };
+            
+            let retireYearAD = d.getFullYear() + 60;
+            // ถ้าเกิดตั้งแต่วันที่ 2 ตุลาคม เป็นต้นไป จะเกษียณในปีงบประมาณถัดไป
+            const month = d.getMonth() + 1;
+            const day = d.getDate();
+            if (month > 10 || (month === 10 && day >= 2)) {
+                retireYearAD += 1;
+            }
+            const retireYearBE = retireYearAD + 543;
+            const currentYearBE = new Date().getFullYear() + 543;
+            const isSoon = (retireYearBE >= currentYearBE && retireYearBE <= currentYearBE + 2);
+            return { yearBE: retireYearBE, isSoon };
         }
 
         // โหลดข้อมูลบุคลากร
         async function loadEmployees() {
             const token = localStorage.getItem('college_hr_token');
             try {
-                const res = await fetch(API_URL, {
-                    headers: { 'Authorization': token }
-                });
+                const res = await fetch(API_URL, { headers: { 'Authorization': token } });
                 if (res.status === 403) return logout();
                 allStaffData = await res.json();
+                updateDashboardStats();
                 filterTable();
             } catch (err) {
                 console.error(err);
             }
         }
 
-        // แสดงข้อมูลในตาราง
+        // อัปเดตการ์ดตัวเลข Dashboard
+        function updateDashboardStats() {
+            let govCount = 0;
+            let tempCount = 0;
+            let retireSoonCount = 0;
+
+            allStaffData.forEach(emp => {
+                const pos = emp.position || '';
+                if (pos.includes('ผู้อำนวยการ') || pos.includes('คศ.') || pos.includes('ครูผู้ช่วย')) {
+                    govCount++;
+                } else {
+                    tempCount++;
+                }
+                if (calcRetirementInfo(emp.birth_date).isSoon) {
+                    retireSoonCount++;
+                }
+            });
+
+            document.getElementById('statTotal').textContent = `${allStaffData.length} คน`;
+            document.getElementById('statGov').textContent = `${govCount} คน`;
+            document.getElementById('statTemp').textContent = `${tempCount} คน`;
+            document.getElementById('statRetire').textContent = `${retireSoonCount} คน`;
+        }
+
+        function toggleRetireFilter() {
+            filterRetireOnly = !filterRetireOnly;
+            const btn = document.getElementById('retireFilterBtn');
+            if (filterRetireOnly) btn.classList.add('active');
+            else btn.classList.remove('active');
+            filterTable();
+        }
+
+        // ค้นหาและกรองข้อมูล
+        function filterTable() {
+            const keyword = document.getElementById('searchInput').value.toLowerCase();
+            const selDiv = document.getElementById('filterDivision').value;
+            const selDept = document.getElementById('filterDepartment').value;
+
+            const filtered = allStaffData.filter(emp => {
+                const matchKeyword = (emp.name || '').toLowerCase().includes(keyword) ||
+                                     (emp.pos_number || '').toLowerCase().includes(keyword) ||
+                                     (emp.phone || '').includes(keyword);
+                const matchDiv = !selDiv || emp.division === selDiv;
+                const matchDept = !selDept || emp.department === selDept;
+                const retireInfo = calcRetirementInfo(emp.birth_date);
+                const matchRetire = !filterRetireOnly || retireInfo.isSoon;
+
+                return matchKeyword && matchDiv && matchDept && matchRetire;
+            });
+
+            renderTable(filtered);
+        }
+
+        // แสดงผลตาราง
         function renderTable(dataList) {
             currentDisplayedData = dataList;
             const tbody = document.getElementById('employeeTable');
-            document.getElementById('totalCount').textContent = `บุคลากรทั้งหมด: ${dataList.length} คน`;
             tbody.innerHTML = '';
 
             if (dataList.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #64748b;">ไม่พบข้อมูลบุคลากร</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: #64748b;">ไม่พบข้อมูลบุคลากรตามเงื่อนไขที่เลือก</td></tr>';
                 return;
             }
 
             dataList.forEach(emp => {
-                const empName = emp.name || 'ไม่ระบุชื่อ';
-                const empPhone = formatPhone(emp.phone);
+                const retire = calcRetirementInfo(emp.birth_date);
+                const rowClass = retire.isSoon ? 'retire-soon' : '';
+                const retireBadge = retire.yearBE !== '-' 
+                    ? `เกษียณ: <b>${retire.yearBE}</b> ${retire.isSoon ? '<span style="color:#b45309;">(ใกล้เกษียณ)</span>' : ''}` 
+                    : 'เกษียณ: -';
+                const statusClass = (emp.status === 'ปฏิบัติงานปกติ' || !emp.status) ? 'st-normal' : 'st-other';
+
+                const adminButtons = userRole === 'admin' ? `
+                    <button class="btn-sm btn-edit" onclick="startEdit(${emp.id})">แก้ไข</button>
+                    <button class="btn-sm btn-del" onclick="deleteEmployee(${emp.id})">ลบ</button>
+                ` : '';
 
                 tbody.innerHTML += `
-                    <tr>
-                        <td><strong>${empName}</strong></td>
+                    <tr class="${rowClass}">
+                        <td>${emp.pos_number || '-'}</td>
+                        <td><strong>${emp.name}</strong></td>
                         <td>${emp.position || '-'}</td>
-                        <td>${emp.division || '-'}</td>
-                        <td>${emp.department || '-'}</td>
-                        <td>${empPhone}</td>
+                        <td>
+                            <div style="font-size:12px; color:#475569;">${emp.division || '-'}</div>
+                            <div><strong>${emp.department || '-'}</strong></div>
+                        </td>
+                        <td>
+                            <div>วุฒิฯ: ${emp.education || '-'}</div>
+                            <div style="font-size:12px;">${retireBadge}</div>
+                        </td>
+                        <td><span class="badge-status ${statusClass}">${emp.status || 'ปฏิบัติงานปกติ'}</span></td>
+                        <td>${formatPhone(emp.phone)}</td>
                         <td>
                             <div class="action-btns">
-                                <button class="btn-edit" onclick="startEdit(${emp.id})">แก้ไข</button>
-                                <button class="btn-del" onclick="deleteEmployee(${emp.id})">ลบ</button>
+                                <button class="btn-sm btn-print" onclick="printProfile(${emp.id})" title="พิมพ์ใบประวัติ A4">🖨️</button>
+                                ${adminButtons}
                             </div>
                         </td>
                     </tr>
@@ -286,29 +520,20 @@
             });
         }
 
-        // ค้นหาแบบเรียลไทม์ (ค้นได้ทั้งชื่อ, ตำแหน่ง, ฝ่ายงาน, แผนก)
-        function filterTable() {
-            const keyword = document.getElementById('searchInput').value.toLowerCase();
-            const filtered = allStaffData.filter(emp => {
-                const name = (emp.name || '').toLowerCase();
-                const pos = (emp.position || '').toLowerCase();
-                const div = (emp.division || '').toLowerCase();
-                const dept = (emp.department || '').toLowerCase();
-                return name.includes(keyword) || pos.includes(keyword) || div.includes(keyword) || dept.includes(keyword);
-            });
-            renderTable(filtered);
-        }
-
-        // เริ่มโหมดแก้ไขข้อมูล
+        // โหมดแก้ไข
         function startEdit(id) {
             const emp = allStaffData.find(item => item.id === id);
             if (!emp) return;
 
             document.getElementById('editId').value = emp.id;
+            document.getElementById('pos_number').value = emp.pos_number !== '-' ? emp.pos_number : '';
             document.getElementById('name').value = emp.name;
             document.getElementById('position').value = emp.position;
-            document.getElementById('division').value = (emp.division && emp.division !== '-') ? emp.division : '';
+            document.getElementById('division').value = emp.division !== '-' ? emp.division : '';
             document.getElementById('department').value = emp.department;
+            document.getElementById('education').value = emp.education !== '-' ? emp.education : '';
+            document.getElementById('birth_date').value = emp.birth_date || '';
+            document.getElementById('status').value = emp.status || 'ปฏิบัติงานปกติ';
             document.getElementById('phone').value = (emp.phone && emp.phone !== '-') ? emp.phone.replace(/\D/g, '') : '';
 
             document.getElementById('formContainer').classList.add('edit-mode');
@@ -318,16 +543,13 @@
             const submitBtn = document.getElementById('submitBtn');
             submitBtn.textContent = 'อัปเดตข้อมูล';
             submitBtn.className = 'btn-update';
-            
             document.getElementById('cancelEditBtn').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // ยกเลิกโหมดแก้ไข
         function cancelEdit() {
             document.getElementById('editId').value = '';
             document.getElementById('employeeForm').reset();
-            
             document.getElementById('formContainer').classList.remove('edit-mode');
             document.getElementById('formTitleText').textContent = '+ เพิ่มข้อมูลบุคลากรใหม่';
             document.getElementById('formTitleText').style.color = '#1e3a8a';
@@ -335,103 +557,191 @@
             const submitBtn = document.getElementById('submitBtn');
             submitBtn.textContent = 'บันทึกข้อมูล';
             submitBtn.className = 'btn-add';
-            
             document.getElementById('cancelEditBtn').classList.add('hidden');
         }
 
-        // บันทึก (เพิ่มใหม่ และ อัปเดต)
+        // บันทึก / อัปเดต
         document.getElementById('employeeForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const submitBtn = document.getElementById('submitBtn');
             const editId = document.getElementById('editId').value;
             const isEditing = Boolean(editId);
 
-            submitBtn.textContent = isEditing ? 'กำลังอัปเดต...' : 'กำลังบันทึก...';
             submitBtn.disabled = true;
-
             const token = localStorage.getItem('college_hr_token');
             const data = {
+                pos_number: document.getElementById('pos_number').value,
                 name: document.getElementById('name').value,
                 position: document.getElementById('position').value,
                 division: document.getElementById('division').value,
                 department: document.getElementById('department').value,
+                education: document.getElementById('education').value,
+                birth_date: document.getElementById('birth_date').value,
+                status: document.getElementById('status').value,
                 phone: document.getElementById('phone').value
             };
 
-            const url = isEditing ? `${API_URL}/${editId}` : API_URL;
-            const method = isEditing ? 'PUT' : 'POST';
-
             try {
-                const res = await fetch(url, {
-                    method: method,
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': token
-                    },
+                const res = await fetch(isEditing ? `${API_URL}/${editId}` : API_URL, {
+                    method: isEditing ? 'PUT' : 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': token },
                     body: JSON.stringify(data)
                 });
-
-                if (res.status === 403) return logout();
-                if (!res.ok) {
-                    const errData = await res.json();
-                    alert('ทำรายการไม่สำเร็จ: ' + (errData.error || 'เกิดข้อผิดพลาด'));
-                    return;
-                }
-
+                if (!res.ok) return alert('เกิดข้อผิดพลาดในการบันทึก');
                 cancelEdit();
                 loadEmployees();
-            } catch (err) {
-                alert('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองอีกครั้ง');
             } finally {
-                submitBtn.textContent = isEditing ? 'อัปเดตข้อมูล' : 'บันทึกข้อมูล';
                 submitBtn.disabled = false;
             }
         });
 
         // ลบข้อมูล
         async function deleteEmployee(id) {
-            if (!confirm('ยืนยันการลบรายชื่อบุคลากรท่านนี้ออกจากระบบ?')) return;
+            if (!confirm('ยืนยันการลบรายชื่อบุคลากรท่านนี้?')) return;
             const token = localStorage.getItem('college_hr_token');
-            const res = await fetch(`${API_URL}/${id}`, {
-                method: 'DELETE',
-                headers: { 'Authorization': token }
-            });
-            if (res.status === 403) return logout();
+            await fetch(`${API_URL}/${id}`, { method: 'DELETE', headers: { 'Authorization': token } });
             if (document.getElementById('editId').value == id) cancelEdit();
             loadEmployees();
         }
 
-        // ส่งออกข้อมูลเป็นไฟล์ Excel (.xlsx)
-        function exportToExcel() {
-            if (currentDisplayedData.length === 0) {
-                alert('ไม่มีข้อมูลสำหรับดาวน์โหลด');
-                return;
-            }
+        // นำเข้าข้อมูลจาก Excel ทีละหลายคน
+        function handleExcelImport(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                const data = new Uint8Array(e.target.result);
+                const workbook = XLSX.read(data, { type: 'array' });
+                const sheet = workbook.Sheets[workbook.SheetNames[0]];
+                const rows = XLSX.utils.sheet_to_json(sheet);
 
+                if (rows.length === 0) return alert('ไฟล์ Excel ว่างเปล่า');
+                if (!confirm(`พบข้อมูล ${rows.length} รายการ ต้องการนำเข้าสู่ฐานข้อมูลทั้งหมดใช่หรือไม่?`)) return;
+
+                const mappedRecords = rows.map(r => ({
+                    pos_number: r['เลขที่ตำแหน่ง'] || '-',
+                    name: r['ชื่อ-นามสกุล'] || r['ชื่อ'] || '',
+                    position: r['ตำแหน่ง / วิทยฐานะ'] || r['ตำแหน่ง'] || 'ครู (คศ.1)',
+                    division: r['ฝ่ายงานที่สังกัด'] || r['ฝ่ายงาน'] || 'ฝ่ายวิชาการ',
+                    department: r['แผนกวิชา'] || 'แผนกสามัญสัมพันธ์',
+                    education: r['วุฒิการศึกษา'] || '-',
+                    status: r['สถานะ'] || 'ปฏิบัติงานปกติ',
+                    phone: String(r['เบอร์โทรศัพท์'] || '-')
+                })).filter(r => r.name);
+
+                const token = localStorage.getItem('college_hr_token');
+                const res = await fetch(`${API_URL}/bulk`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': token },
+                    body: JSON.stringify({ records: mappedRecords })
+                });
+                const result = await res.json();
+                if (result.success) {
+                    alert(`นำเข้าข้อมูลสำเร็จจำนวน ${result.count} รายการ!`);
+                    loadEmployees();
+                }
+                event.target.value = '';
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        // Export Excel
+        function exportToExcel() {
+            if (currentDisplayedData.length === 0) return alert('ไม่มีข้อมูลสำหรับดาวน์โหลด');
             const excelRows = currentDisplayedData.map((emp, index) => ({
                 'ลำดับ': index + 1,
+                'เลขที่ตำแหน่ง': emp.pos_number || '-',
                 'ชื่อ-นามสกุล': emp.name || '-',
                 'ตำแหน่ง / วิทยฐานะ': emp.position || '-',
                 'ฝ่ายงานที่สังกัด': emp.division || '-',
                 'แผนกวิชา': emp.department || '-',
+                'วุฒิการศึกษา': emp.education || '-',
+                'ปีเกษียณ (พ.ศ.)': calcRetirementInfo(emp.birth_date).yearBE,
+                'สถานะ': emp.status || 'ปฏิบัติงานปกติ',
                 'เบอร์โทรศัพท์': formatPhone(emp.phone)
             }));
 
             const worksheet = XLSX.utils.json_to_sheet(excelRows);
-            worksheet['!cols'] = [
-                { wch: 8 },  // ลำดับ
-                { wch: 28 }, // ชื่อ-นามสกุล
-                { wch: 25 }, // ตำแหน่ง
-                { wch: 28 }, // ฝ่ายงาน
-                { wch: 25 }, // แผนกวิชา
-                { wch: 16 }  // เบอร์โทร
-            ];
-
             const workbook = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(workbook, worksheet, 'รายชื่อบุคลากร');
-
+            XLSX.utils.book_append_sheet(workbook, worksheet, 'บุคลากร_วท.สว่างแดนดิน');
             const today = new Date().toISOString().slice(0, 10);
-            XLSX.writeFile(workbook, `รายชื่อบุคลากร_วท.สว่างแดนดิน_${today}.xlsx`);
+            XLSX.writeFile(workbook, `ทะเบียนบุคลากร_วท.สว่างแดนดิน_${today}.xlsx`);
+        }
+
+        // พิมพ์ใบประวัติบุคลากร A4
+        function printProfile(id) {
+            const emp = allStaffData.find(item => item.id === id);
+            if (!emp) return;
+            const retire = calcRetirementInfo(emp.birth_date);
+            const printDiv = document.getElementById('printArea');
+            printDiv.innerHTML = `
+                <div style="border: 2px solid #000; padding: 30px; font-family: 'Sarabun', sans-serif; line-height: 1.8;">
+                    <h2 style="text-align: center; margin-bottom: 5px;">แบบสรุปทะเบียนประวัติบุคลากรทางการศึกษา</h2>
+                    <h3 style="text-align: center; margin-top: 0; color: #333;">วิทยาลัยเทคนิคสว่างแดนดิน สำนักงานคณะกรรมการการอาชีวศึกษา</h3>
+                    <hr>
+                    <p><strong>เลขที่ตำแหน่ง:</strong> ${emp.pos_number || '-'}</p>
+                    <p><strong>ชื่อ - นามสกุล:</strong> ${emp.name}</p>
+                    <p><strong>ตำแหน่ง / วิทยฐานะ:</strong> ${emp.position}</p>
+                    <p><strong>ฝ่ายงานที่สังกัด:</strong> ${emp.division || '-'}</p>
+                    <p><strong>แผนกวิชา / งาน:</strong> ${emp.department}</p>
+                    <p><strong>วุฒิการศึกษาสูงสุด:</strong> ${emp.education || '-'}</p>
+                    <p><strong>ปีงบประมาณที่เกษียณอายุราชการ:</strong> พ.ศ. ${retire.yearBE}</p>
+                    <p><strong>สถานะการปฏิบัติงานปัจจุบัน:</strong> ${emp.status || 'ปฏิบัติงานปกติ'}</p>
+                    <p><strong>หมายเลขโทรศัพท์ติดต่อ:</strong> ${formatPhone(emp.phone)}</p>
+                    <br><br>
+                    <div style="text-align: right; margin-top: 40px;">
+                        <p>ลงชื่อ..........................................................ผู้รับรองข้อมูล</p>
+                        <p>(..........................................................)</p>
+                        <p>เจ้าหน้าที่งานบุคลากร วิทยาลัยเทคนิคสว่างแดนดิน</p>
+                    </div>
+                </div>
+            `;
+            printDiv.classList.remove('hidden');
+            window.print();
+            printDiv.classList.add('hidden');
+        }
+
+        // ดูประวัติการแก้ไข (Activity Logs)
+        async function openLogsModal() {
+            document.getElementById('logsModal').classList.remove('hidden');
+            const listDiv = document.getElementById('logsList');
+            listDiv.innerHTML = 'กำลังโหลดประวัติ...';
+            const token = localStorage.getItem('college_hr_token');
+            const res = await fetch(`${BASE_URL}/api/logs`, { headers: { 'Authorization': token } });
+            const logs = await res.json();
+            if (!logs || logs.length === 0) {
+                listDiv.innerHTML = 'ยังไม่มีประวัติการทำรายการ';
+                return;
+            }
+            listDiv.innerHTML = logs.map(l => {
+                const timeStr = new Date(l.created_at).toLocaleString('th-TH');
+                return `<div style="border-bottom:1px solid #f1f5f9; padding:6px 0;">
+                    <span style="color:#0284c7; font-weight:bold;">[${l.action_type}]</span> ${l.detail} 
+                    <span style="color:#94a3b8; font-size:12px;">(${timeStr})</span>
+                </div>`;
+            }).join('');
+        }
+
+        // เปลี่ยนรหัสผ่าน Admin
+        function openPassModal() {
+            document.getElementById('passModal').classList.remove('hidden');
+        }
+        async function submitNewPassword() {
+            const newPassword = document.getElementById('newPasswordInput').value;
+            const token = localStorage.getItem('college_hr_token');
+            const res = await fetch(`${BASE_URL}/api/change-password`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': token },
+                body: JSON.stringify({ newPassword })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                alert('เปลี่ยนรหัสผ่านสำเร็จ! กรุณาใช้รหัสผ่านใหม่ในการเข้าสู่ระบบครั้งถัดไป');
+                document.getElementById('newPasswordInput').value = '';
+                document.getElementById('passModal').classList.add('hidden');
+            } else {
+                alert(data.error || 'เปลี่ยนรหัสผ่านไม่สำเร็จ');
+            }
         }
     </script>
 </body>
