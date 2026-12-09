@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบจัดการบุคลากร (HR System)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>body { font-family: 'Prompt', sans-serif; }</style>
+</head>
+<body class="bg-slate-100 min-h-screen p-6">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-2xl font-semibold text-slate-800 mb-6">ระบบจัดการข้อมูลพนักงาน (HR System)</h1>
+
+    <!-- ฟอร์มเพิ่มพนักงาน -->
+    <div class="bg-white p-6 rounded-xl shadow-sm mb-6">
+      <h2 class="text-lg font-medium text-slate-700 mb-4">เพิ่มพนักงานใหม่</h2>
+      <form id="empForm" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <input type="text" id="emp_code" placeholder="รหัสพนักงาน (เช่น EMP002)" required class="border rounded-lg px-3 py-2 text-sm">
+        <input type="text" id="full_name" placeholder="ชื่อ-นามสกุล" required class="border rounded-lg px-3 py-2 text-sm">
+        <input type="text" id="department" placeholder="แผนก (เช่น HR, IT)" required class="border rounded-lg px-3 py-2 text-sm">
+        <input type="text" id="position" placeholder="ตำแหน่ง" required class="border rounded-lg px-3 py-2 text-sm">
+        <button type="submit" class="md:col-span-4 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded-lg transition">
+          + บันทึกข้อมูลพนักงาน
+        </button>
+      </form>
+    </div>
+
+    <!-- ตารางรายชื่อพนักงาน -->
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-slate-800 text-white text-sm">
+          <tr>
+            <th class="p-4">รหัส</th>
+            <th class="p-4">ชื่อ-นามสกุล</th>
+            <th class="p-4">แผนก</th>
+            <th class="p-4">ตำแหน่ง</th>
+            <th class="p-4 text-center">จัดการ</th>
+          </tr>
+        </thead>
+        <tbody id="empTableBody" class="divide-y divide-slate-200 text-sm text-slate-700">
+          <tr><td colspan="5" class="p-4 text-center text-slate-400">กำลังโหลดข้อมูล...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // URL ของ Backend (ตอนรันในเครื่องใช้ localhost:5000)
+    const API_URL = 'http://localhost:5000/api/employees';
+
+    // ฟังก์ชันดึงข้อมูลมาแสดงในตาราง
+    async function loadEmployees() {
+      const res = await fetch(API_URL);
+      const data = await res.json();
+      const tbody = document.getElementById('empTableBody');
+      tbody.innerHTML = '';
+
+      data.forEach(emp => {
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-50">
+            <td class="p-4 font-medium">${emp.emp_code}</td>
+            <td class="p-4">${emp.full_name}</td>
+            <td class="p-4">${emp.department}</td>
+            <td class="p-4">${emp.position}</td>
+            <td class="p-4 text-center">
+              <button onclick="deleteEmployee(${emp.id})" class="text-red-600 hover:underline text-xs">ลบ</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    // ฟังก์ชันเพิ่มพนักงาน
+    document.getElementById('empForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        emp_code: document.getElementById('emp_code').value,
+        full_name: document.getElementById('full_name').value,
+        department: document.getElementById('department').value,
+        position: document.getElementById('position').value
+      };
+
+      await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      e.target.reset();
+      loadEmployees();
+    });
+
+    // ฟังก์ชันลบพนักงาน
+    async function deleteEmployee(id) {
+      if (!confirm('ยืนยันการลบข้อมูลพนักงานคนนี้?')) return;
+      await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+      loadEmployees();
+    }
+
+    loadEmployees();
+  </script>
+</body>
+</html>
