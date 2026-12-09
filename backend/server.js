@@ -23,19 +23,25 @@ const db = mysql.createPool({
     queueLimit: 0
 });
 
-// สร้างตารางบุคลากรวิทยาลัยอัตโนมัติ
+// สร้างตารางและเพิ่มคอลัมน์ฝ่ายงาน (division) อัตโนมัติ
 const initTableSql = `
     CREATE TABLE IF NOT EXISTS college_staff (
         id INT AUTO_INCREMENT PRIMARY KEY,
         name VARCHAR(255) NOT NULL,
         position VARCHAR(255) NOT NULL,
+        division VARCHAR(255) DEFAULT '-',
         department VARCHAR(255) NOT NULL,
         phone VARCHAR(50)
     )
 `;
 db.query(initTableSql, (err) => {
     if (err) console.error('สร้างตารางไม่สำเร็จ:', err);
-    else console.log('ตาราง college_staff พร้อมใช้งาน');
+    else {
+        // เพิ่มคอลัมน์ division กรณีใช้ตารางเดิมอยู่แล้ว
+        db.query("ALTER TABLE college_staff ADD COLUMN division VARCHAR(255) DEFAULT '-' AFTER position", () => {
+            console.log('ตาราง college_staff พร้อมใช้งาน');
+        });
+    }
 });
 
 // 1. เข้าสู่ระบบ
@@ -68,20 +74,20 @@ app.get('/api/employees', checkAuth, (req, res) => {
 
 // 3. เพิ่มบุคลากรใหม่
 app.post('/api/employees', checkAuth, (req, res) => {
-    const { name, position, department, phone } = req.body;
-    const sql = 'INSERT INTO college_staff (name, position, department, phone) VALUES (?, ?, ?, ?)';
-    db.query(sql, [name, position, department, phone || '-'], (err, result) => {
+    const { name, position, division, department, phone } = req.body;
+    const sql = 'INSERT INTO college_staff (name, position, division, department, phone) VALUES (?, ?, ?, ?, ?)';
+    db.query(sql, [name, position, division || '-', department, phone || '-'], (err, result) => {
         if (err) return res.status(500).json({ error: err.message });
-        res.json({ id: result.insertId, name, position, department, phone });
+        res.json({ id: result.insertId, name, position, division, department, phone });
     });
 });
 
-// 4. แก้ไขข้อมูลบุคลากร (ฟีเจอร์ใหม่)
+// 4. แก้ไขข้อมูลบุคลากร
 app.put('/api/employees/:id', checkAuth, (req, res) => {
     const { id } = req.params;
-    const { name, position, department, phone } = req.body;
-    const sql = 'UPDATE college_staff SET name = ?, position = ?, department = ?, phone = ? WHERE id = ?';
-    db.query(sql, [name, position, department, phone || '-', id], (err) => {
+    const { name, position, division, department, phone } = req.body;
+    const sql = 'UPDATE college_staff SET name = ?, position = ?, division = ?, department = ?, phone = ? WHERE id = ?';
+    db.query(sql, [name, position, division || '-', department, phone || '-', id], (err) => {
         if (err) return res.status(500).json({ error: err.message });
         res.json({ message: 'แก้ไขข้อมูลสำเร็จ' });
     });

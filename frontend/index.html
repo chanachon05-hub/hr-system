@@ -3,12 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบฐานข้อมูลบุคลากรทางการศึกษา (วิทยาลัย)</title>
-    <!-- ไลบรารีสำหรับสร้างไฟล์ Excel (.xlsx) -->
+    <title>ระบบฐานข้อมูลบุคลากร - วิทยาลัยเทคนิคสว่างแดนดิน</title>
     <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
     <style>
         body { font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif; background-color: #f0f4f8; margin: 0; padding: 20px; color: #1e293b; }
-        .container { max-width: 1050px; margin: 0 auto; background: white; padding: 28px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-top: 5px solid #1e3a8a; }
+        .container { max-width: 1180px; margin: 0 auto; background: white; padding: 28px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-top: 5px solid #1e3a8a; }
         
         /* หน้า Login */
         .login-box { max-width: 400px; margin: 80px auto; background: white; padding: 35px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); text-align: center; border-top: 5px solid #1e3a8a; }
@@ -28,7 +27,7 @@
         .form-box { background-color: #f8fafc; padding: 18px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 20px; transition: all 0.2s; }
         .form-box.edit-mode { background-color: #fffbeb; border-color: #f59e0b; }
         .form-title { font-weight: bold; color: #1e3a8a; margin-bottom: 12px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
         .form-grid input, .form-grid select { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; background: white; }
         
         .btn-group { display: flex; gap: 6px; }
@@ -47,7 +46,7 @@
 
         /* ตารางข้อมูล */
         table { width: 100%; border-collapse: collapse; margin-top: 5px; }
-        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+        th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
         th { background-color: #1e3a8a; color: white; }
         tr:hover { background-color: #f8fafc; }
         
@@ -63,8 +62,8 @@
 
     <!-- หน้าเข้าสู่ระบบ -->
     <div id="loginSection" class="login-box">
-        <h2>🎓 ระบบงานบุคลากรวิทยาลัย</h2>
-        <p style="color: #64748b; font-size: 14px;">สำหรับเจ้าหน้าที่งานบุคลากรและผู้บริหาร</p>
+        <h2>🎓 วิทยาลัยเทคนิคสว่างแดนดิน</h2>
+        <p style="color: #64748b; font-size: 14px;">ระบบฐานข้อมูลบุคลากรทางการศึกษา</p>
         <form id="loginForm">
             <input type="text" id="username" placeholder="ชื่อผู้ใช้งาน (Username)" required>
             <input type="password" id="password" placeholder="รหัสผ่าน (Password)" required>
@@ -77,8 +76,8 @@
     <div id="appSection" class="container hidden">
         <div class="header-bar">
             <div>
-                <h2 style="margin: 0; color: #1e3a8a;">🎓 ระบบฐานข้อมูลบุคลากรทางการศึกษา</h2>
-                <span style="font-size: 13px; color: #64748b;">จัดการทะเบียนประวัติข้าราชการครู พนักงานราชการ และบุคลากร</span>
+                <h2 style="margin: 0; color: #1e3a8a;">🎓 ระบบฐานข้อมูลบุคลากร วิทยาลัยเทคนิคสว่างแดนดิน</h2>
+                <span style="font-size: 13px; color: #64748b;">จัดการทะเบียนประวัติข้าราชการครู พนักงานราชการ และบุคลากรแยกตามฝ่ายและแผนกวิชา</span>
             </div>
             <div style="display: flex; align-items: center; gap: 10px;">
                 <span class="badge-count" id="totalCount">บุคลากรทั้งหมด: 0 คน</span>
@@ -93,10 +92,10 @@
             </div>
             <form id="employeeForm" class="form-grid">
                 <input type="hidden" id="editId">
-                <input type="text" id="name" placeholder="คำนำหน้า ชื่อ-นามสกุล (เช่น นายสมชาย ใจดี)" required>
+                <input type="text" id="name" placeholder="คำนำหน้า ชื่อ-นามสกุล" required>
                 
                 <select id="position" required>
-                    <option value="">-- เลือกตำแหน่ง / วิทยฐานะ --</option>
+                    <option value="">-- ตำแหน่ง / วิทยฐานะ --</option>
                     <option value="ผู้อำนวยการวิทยาลัย">ผู้อำนวยการวิทยาลัย</option>
                     <option value="รองผู้อำนวยการวิทยาลัย">รองผู้อำนวยการวิทยาลัย</option>
                     <option value="ครู เชี่ยวชาญ (คศ.4)">ครู เชี่ยวชาญ (คศ.4)</option>
@@ -110,12 +109,16 @@
                     <option value="ลูกจ้างประจำ / นักการภารโรง">ลูกจ้างประจำ / นักการภารโรง</option>
                 </select>
 
-                <select id="department" required>
-                    <option value="">-- เลือกฝ่ายงาน / แผนกวิชา --</option>
+                <select id="division" required>
+                    <option value="">-- ฝ่ายงานที่สังกัด --</option>
                     <option value="ฝ่ายบริหารทรัพยากร">ฝ่ายบริหารทรัพยากร</option>
                     <option value="ฝ่ายวิชาการ">ฝ่ายวิชาการ</option>
                     <option value="ฝ่ายพัฒนากิจการนักเรียนนักศึกษา">ฝ่ายพัฒนากิจการนักเรียนนักศึกษา</option>
                     <option value="ฝ่ายแผนงานและความร่วมมือ">ฝ่ายแผนงานและความร่วมมือ</option>
+                </select>
+
+                <select id="department" required>
+                    <option value="">-- แผนกวิชา / งาน --</option>
                     <option value="แผนกการบัญชี">แผนกการบัญชี</option>
                     <option value="แผนกเทคโนโลยีสารสนเทศ">แผนกเทคโนโลยีสารสนเทศ</option>
                     <option value="แผนกสามัญสัมพันธ์">แผนกสามัญสัมพันธ์</option>
@@ -125,6 +128,8 @@
                     <option value="แผนกไฟฟ้ากำลัง">แผนกไฟฟ้ากำลัง</option>
                     <option value="แผนกอิเล็กทรอนิกส์">แผนกอิเล็กทรอนิกส์</option>
                     <option value="แผนกคหกรรมศาสตร์">แผนกคหกรรมศาสตร์</option>
+                    <option value="แผนกวิชาโยธา">แผนกวิชาโยธา</option>
+                    <option value="งานบริหารทั่วไป / สำนักงาน">งานบริหารทั่วไป / สำนักงาน</option>
                 </select>
 
                 <input type="text" id="phone" placeholder="เบอร์โทรศัพท์ (เช่น 0812345678)" maxlength="10" required>
@@ -138,7 +143,7 @@
 
         <!-- ช่องค้นหา + ปุ่มดาวน์โหลด Excel -->
         <div class="toolbar-row">
-            <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="🔍 ค้นหาจากชื่อ-นามสกุล, ตำแหน่ง หรือแผนกวิชา...">
+            <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="🔍 ค้นหาจากชื่อ-นามสกุล, ตำแหน่ง, ฝ่ายงาน หรือแผนกวิชา...">
             <button type="button" class="btn-excel" onclick="exportToExcel()">📥 ดาวน์โหลด Excel</button>
         </div>
 
@@ -146,15 +151,16 @@
         <table>
             <thead>
                 <tr>
-                    <th style="width: 28%;">ชื่อ-นามสกุล</th>
-                    <th style="width: 23%;">ตำแหน่ง / วิทยฐานะ</th>
-                    <th style="width: 22%;">ฝ่ายงาน / แผนกวิชา</th>
-                    <th style="width: 13%;">เบอร์โทรศัพท์</th>
-                    <th style="width: 14%;">จัดการ</th>
+                    <th style="width: 22%;">ชื่อ-นามสกุล</th>
+                    <th style="width: 19%;">ตำแหน่ง / วิทยฐานะ</th>
+                    <th style="width: 18%;">ฝ่ายงาน</th>
+                    <th style="width: 17%;">แผนกวิชา</th>
+                    <th style="width: 12%;">เบอร์โทรศัพท์</th>
+                    <th style="width: 12%;">จัดการ</th>
                 </tr>
             </thead>
             <tbody id="employeeTable">
-                <tr><td colspan="5" style="text-align: center;">กำลังโหลดข้อมูลบุคลากร...</td></tr>
+                <tr><td colspan="6" style="text-align: center;">กำลังโหลดข้อมูลบุคลากร...</td></tr>
             </tbody>
         </table>
     </div>
@@ -254,7 +260,7 @@
             tbody.innerHTML = '';
 
             if (dataList.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #64748b;">ไม่พบข้อมูลบุคลากร</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #64748b;">ไม่พบข้อมูลบุคลากร</td></tr>';
                 return;
             }
 
@@ -266,6 +272,7 @@
                     <tr>
                         <td><strong>${empName}</strong></td>
                         <td>${emp.position || '-'}</td>
+                        <td>${emp.division || '-'}</td>
                         <td>${emp.department || '-'}</td>
                         <td>${empPhone}</td>
                         <td>
@@ -279,14 +286,15 @@
             });
         }
 
-        // ค้นหาแบบเรียลไทม์
+        // ค้นหาแบบเรียลไทม์ (ค้นได้ทั้งชื่อ, ตำแหน่ง, ฝ่ายงาน, แผนก)
         function filterTable() {
             const keyword = document.getElementById('searchInput').value.toLowerCase();
             const filtered = allStaffData.filter(emp => {
                 const name = (emp.name || '').toLowerCase();
                 const pos = (emp.position || '').toLowerCase();
+                const div = (emp.division || '').toLowerCase();
                 const dept = (emp.department || '').toLowerCase();
-                return name.includes(keyword) || pos.includes(keyword) || dept.includes(keyword);
+                return name.includes(keyword) || pos.includes(keyword) || div.includes(keyword) || dept.includes(keyword);
             });
             renderTable(filtered);
         }
@@ -299,10 +307,10 @@
             document.getElementById('editId').value = emp.id;
             document.getElementById('name').value = emp.name;
             document.getElementById('position').value = emp.position;
+            document.getElementById('division').value = (emp.division && emp.division !== '-') ? emp.division : '';
             document.getElementById('department').value = emp.department;
             document.getElementById('phone').value = (emp.phone && emp.phone !== '-') ? emp.phone.replace(/\D/g, '') : '';
 
-            // เปลี่ยนหน้าตาฟอร์มเป็นโหมดแก้ไข
             document.getElementById('formContainer').classList.add('edit-mode');
             document.getElementById('formTitleText').textContent = `✏️ กำลังแก้ไขข้อมูล: ${emp.name}`;
             document.getElementById('formTitleText').style.color = '#b45309';
@@ -331,7 +339,7 @@
             document.getElementById('cancelEditBtn').classList.add('hidden');
         }
 
-        // บันทึก (ทั้งเพิ่มใหม่ และ อัปเดตข้อมูลที่แก้ไข)
+        // บันทึก (เพิ่มใหม่ และ อัปเดต)
         document.getElementById('employeeForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const submitBtn = document.getElementById('submitBtn');
@@ -345,6 +353,7 @@
             const data = {
                 name: document.getElementById('name').value,
                 position: document.getElementById('position').value,
+                division: document.getElementById('division').value,
                 department: document.getElementById('department').value,
                 phone: document.getElementById('phone').value
             };
@@ -399,22 +408,22 @@
                 return;
             }
 
-            // จัดเตรียมหัวตารางภาษาไทย
             const excelRows = currentDisplayedData.map((emp, index) => ({
                 'ลำดับ': index + 1,
                 'ชื่อ-นามสกุล': emp.name || '-',
                 'ตำแหน่ง / วิทยฐานะ': emp.position || '-',
-                'ฝ่ายงาน / แผนกวิชา': emp.department || '-',
+                'ฝ่ายงานที่สังกัด': emp.division || '-',
+                'แผนกวิชา': emp.department || '-',
                 'เบอร์โทรศัพท์': formatPhone(emp.phone)
             }));
 
             const worksheet = XLSX.utils.json_to_sheet(excelRows);
-            // ตั้งความกว้างคอลัมน์ให้อ่านง่าย
             worksheet['!cols'] = [
                 { wch: 8 },  // ลำดับ
-                { wch: 30 }, // ชื่อ-นามสกุล
-                { wch: 28 }, // ตำแหน่ง
-                { wch: 28 }, // ฝ่ายงาน/แผนก
+                { wch: 28 }, // ชื่อ-นามสกุล
+                { wch: 25 }, // ตำแหน่ง
+                { wch: 28 }, // ฝ่ายงาน
+                { wch: 25 }, // แผนกวิชา
                 { wch: 16 }  // เบอร์โทร
             ];
 
@@ -422,7 +431,7 @@
             XLSX.utils.book_append_sheet(workbook, worksheet, 'รายชื่อบุคลากร');
 
             const today = new Date().toISOString().slice(0, 10);
-            XLSX.writeFile(workbook, `รายชื่อบุคลากรวิทยาลัย_${today}.xlsx`);
+            XLSX.writeFile(workbook, `รายชื่อบุคลากร_วท.สว่างแดนดิน_${today}.xlsx`);
         }
     </script>
 </body>
