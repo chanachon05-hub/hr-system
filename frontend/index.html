@@ -1,104 +1,213 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ระบบจัดการบุคลากร (HR System)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <style>body { font-family: 'Prompt', sans-serif; }</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบจัดการบุคลากร (HR System)</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f4f6f9; margin: 0; padding: 20px; color: #333; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        
+        /* สไตล์หน้า Login */
+        .login-box { max-width: 380px; margin: 80px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; }
+        .login-box h2 { margin-top: 0; color: #2c3e50; }
+        .login-box input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; font-size: 15px; }
+        .login-box button { width: 100%; padding: 12px; margin-top: 12px; background-color: #2563eb; color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; font-weight: bold; }
+        .login-box button:hover { background-color: #1d4ed8; }
+        .error-msg { color: #dc2626; font-size: 14px; margin-top: 10px; display: none; }
+
+        /* สไตล์หน้าจัดการพนักงาน */
+        .header-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 20px; }
+        .btn-logout { background-color: #64748b; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+        .btn-logout:hover { background-color: #475569; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 20px; }
+        .form-grid input { padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+        .btn-add { background-color: #16a34a; color: white; border: none; padding: 10px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .btn-add:hover { background-color: #15803d; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background-color: #f8fafc; color: #475569; }
+        .btn-del { background-color: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+        .btn-del:hover { background-color: #dc2626; }
+        .hidden { display: none; }
+    </style>
 </head>
-<body class="bg-slate-100 min-h-screen p-6">
-  <div class="max-w-4xl mx-auto">
-    <h1 class="text-2xl font-semibold text-slate-800 mb-6">ระบบจัดการข้อมูลพนักงาน (HR System)</h1>
+<body>
 
-    <!-- ฟอร์มเพิ่มพนักงาน -->
-    <div class="bg-white p-6 rounded-xl shadow-sm mb-6">
-      <h2 class="text-lg font-medium text-slate-700 mb-4">เพิ่มพนักงานใหม่</h2>
-      <form id="empForm" class="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <input type="text" id="emp_code" placeholder="รหัสพนักงาน (เช่น EMP002)" required class="border rounded-lg px-3 py-2 text-sm">
-        <input type="text" id="full_name" placeholder="ชื่อ-นามสกุล" required class="border rounded-lg px-3 py-2 text-sm">
-        <input type="text" id="department" placeholder="แผนก (เช่น HR, IT)" required class="border rounded-lg px-3 py-2 text-sm">
-        <input type="text" id="position" placeholder="ตำแหน่ง" required class="border rounded-lg px-3 py-2 text-sm">
-        <button type="submit" class="md:col-span-4 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded-lg transition">
-          + บันทึกข้อมูลพนักงาน
-        </button>
-      </form>
+    <!-- ส่วนที่ 1: หน้าเข้าสู่ระบบ (Login) -->
+    <div id="loginSection" class="login-box">
+        <h2>🔐 เข้าสู่ระบบ HR</h2>
+        <p style="color: #666; font-size: 14px;">กรุณากรอกข้อมูลเพื่อจัดการรายชื่อพนักงาน</p>
+        <form id="loginForm">
+            <input type="text" id="username" placeholder="ชื่อผู้ใช้ (Username)" required>
+            <input type="password" id="password" placeholder="รหัสผ่าน (Password)" required>
+            <button type="submit" id="loginBtn">เข้าสู่ระบบ</button>
+            <div id="loginError" class="error-msg">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>
+        </form>
     </div>
 
-    <!-- ตารางรายชื่อพนักงาน -->
-    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
-      <table class="w-full text-left border-collapse">
-        <thead class="bg-slate-800 text-white text-sm">
-          <tr>
-            <th class="p-4">รหัส</th>
-            <th class="p-4">ชื่อ-นามสกุล</th>
-            <th class="p-4">แผนก</th>
-            <th class="p-4">ตำแหน่ง</th>
-            <th class="p-4 text-center">จัดการ</th>
-          </tr>
-        </thead>
-        <tbody id="empTableBody" class="divide-y divide-slate-200 text-sm text-slate-700">
-          <tr><td colspan="5" class="p-4 text-center text-slate-400">กำลังโหลดข้อมูล...</td></tr>
-        </tbody>
-      </table>
+    <!-- ส่วนที่ 2: หน้าจัดการบุคลากร (ซ่อนไว้จนกว่าจะล็อกอินผ่าน) -->
+    <div id="appSection" class="container hidden">
+        <div class="header-bar">
+            <h2 style="margin: 0; color: #1e293b;">📋 ระบบจัดการบุคลากร (HR System)</h2>
+            <button class="btn-logout" onclick="logout()">ออกจากระบบ</button>
+        </div>
+
+        <form id="employeeForm" class="form-grid">
+            <input type="text" id="name" placeholder="ชื่อ-นามสกุล" required>
+            <input type="text" id="position" placeholder="ตำแหน่ง" required>
+            <input type="text" id="department" placeholder="แผนก" required>
+            <input type="number" id="salary" placeholder="เงินเดือน (บาท)" required>
+            <button type="submit" class="btn-add">+ เพิ่มพนักงาน</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ชื่อ-นามสกุล</th>
+                    <th>ตำแหน่ง</th>
+                    <th>แผนก</th>
+                    <th>เงินเดือน</th>
+                    <th>จัดการ</th>
+                </tr>
+            </thead>
+            <tbody id="employeeTable">
+                <tr><td colspan="5" style="text-align: center;">กำลังโหลดข้อมูล...</td></tr>
+            </tbody>
+        </table>
     </div>
-  </div>
 
-  <script>
-    // URL ของ Backend (ตอนรันในเครื่องใช้ localhost:5000)
-    const API_URL = 'https://hr-system-l0z4.onrender.com/api/employees';
+    <script>
+        const BASE_URL = 'https://hr-system-l0z4.onrender.com';
+        const API_URL = `${BASE_URL}/api/employees`;
+        const LOGIN_URL = `${BASE_URL}/api/login`;
 
-    // ฟังก์ชันดึงข้อมูลมาแสดงในตาราง
-    async function loadEmployees() {
-      const res = await fetch(API_URL);
-      const data = await res.json();
-      const tbody = document.getElementById('empTableBody');
-      tbody.innerHTML = '';
+        // ตรวจสอบว่าเคยล็อกอินค้างไว้หรือไม่เมื่อเปิดเว็บ
+        window.onload = () => {
+            const token = localStorage.getItem('hr_token');
+            if (token) {
+                showApp();
+            }
+        };
 
-      data.forEach(emp => {
-        tbody.innerHTML += `
-          <tr class="hover:bg-slate-50">
-            <td class="p-4 font-medium">${emp.emp_code}</td>
-            <td class="p-4">${emp.full_name}</td>
-            <td class="p-4">${emp.department}</td>
-            <td class="p-4">${emp.position}</td>
-            <td class="p-4 text-center">
-              <button onclick="deleteEmployee(${emp.id})" class="text-red-600 hover:underline text-xs">ลบ</button>
-            </td>
-          </tr>
-        `;
-      });
-    }
+        // จัดการการกดปุ่ม Login
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            const errBox = document.getElementById('loginError');
+            btn.textContent = 'กำลังตรวจสอบ... (อาจรอ 30 วินาที)';
+            btn.disabled = true;
+            errBox.style.display = 'none';
 
-    // ฟังก์ชันเพิ่มพนักงาน
-    document.getElementById('empForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const payload = {
-        emp_code: document.getElementById('emp_code').value,
-        full_name: document.getElementById('full_name').value,
-        department: document.getElementById('department').value,
-        position: document.getElementById('position').value
-      };
+            try {
+                const res = await fetch(LOGIN_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: document.getElementById('username').value,
+                        password: document.getElementById('password').value
+                    })
+                });
+                const data = await res.json();
 
-      await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
+                if (res.ok && data.success) {
+                    localStorage.setItem('hr_token', data.token);
+                    showApp();
+                } else {
+                    errBox.textContent = data.message || 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';
+                    errBox.style.display = 'block';
+                }
+            } catch (err) {
+                errBox.textContent = 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ กรุณาลองใหม่';
+                errBox.style.display = 'block';
+            } finally {
+                btn.textContent = 'เข้าสู่ระบบ';
+                btn.disabled = false;
+            }
+        });
 
-      e.target.reset();
-      loadEmployees();
-    });
+        function showApp() {
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('appSection').classList.remove('hidden');
+            loadEmployees();
+        }
 
-    // ฟังก์ชันลบพนักงาน
-    async function deleteEmployee(id) {
-      if (!confirm('ยืนยันการลบข้อมูลพนักงานคนนี้?')) return;
-      await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
-      loadEmployees();
-    }
+        function logout() {
+            localStorage.removeItem('hr_token');
+            document.getElementById('appSection').classList.add('hidden');
+            document.getElementById('loginSection').classList.remove('hidden');
+            document.getElementById('loginForm').reset();
+        }
 
-    loadEmployees();
-  </script>
+        // ดึงข้อมูลพนักงานพร้อมส่ง Token ยืนยันสิทธิ์
+        async function loadEmployees() {
+            const token = localStorage.getItem('hr_token');
+            try {
+                const res = await fetch(API_URL, {
+                    headers: { 'Authorization': token }
+                });
+                if (res.status === 403) return logout(); // ถ้าสิทธิ์ไม่ถูกต้องให้เด้งออก
+                const employees = await res.json();
+                const tbody = document.getElementById('employeeTable');
+                tbody.innerHTML = '';
+
+                if (employees.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">ยังไม่มีข้อมูลพนักงาน</td></tr>';
+                    return;
+                }
+
+                employees.forEach(emp => {
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${emp.name}</td>
+                            <td>${emp.position}</td>
+                            <td>${emp.department}</td>
+                            <td>${Number(emp.salary).toLocaleString()} ฿</td>
+                            <td><button class="btn-del" onclick="deleteEmployee(${emp.id})">ลบ</button></td>
+                        </tr>
+                    `;
+                });
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // เพิ่มพนักงานใหม่
+        document.getElementById('employeeForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const token = localStorage.getItem('hr_token');
+            const data = {
+                name: document.getElementById('name').value,
+                position: document.getElementById('position').value,
+                department: document.getElementById('department').value,
+                salary: document.getElementById('salary').value
+            };
+
+            const res = await fetch(API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': token
+                },
+                body: JSON.stringify(data)
+            });
+
+            if (res.status === 403) return logout();
+            document.getElementById('employeeForm').reset();
+            loadEmployees();
+        });
+
+        // ลบพนักงาน
+        async function deleteEmployee(id) {
+            if (!confirm('ยืนยันการลบข้อมูลพนักงานคนนี้?')) return;
+            const token = localStorage.getItem('hr_token');
+            const res = await fetch(`${API_URL}/${id}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': token }
+            });
+            if (res.status === 403) return logout();
+            loadEmployees();
+        }
+    </script>
 </body>
 </html>
