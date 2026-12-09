@@ -123,16 +123,19 @@ function checkAdminAuth(req, res, next) {
     }
 }
 
-// 2. เปลี่ยนรหัสผ่าน Admin
+// 2. เปลี่ยนรหัสผ่าน (รองรับทั้ง admin และ director)
 app.post('/api/change-password', checkAdminAuth, (req, res) => {
-    const { newPassword } = req.body;
+    const { targetRole, newPassword } = req.body;
     if (!newPassword || newPassword.length < 4) {
         return res.status(400).json({ error: 'รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร' });
     }
-    db.query("UPDATE system_settings SET setting_value = ? WHERE setting_key = 'admin_pass'", [newPassword], (err) => {
+    const settingKey = (targetRole === 'director') ? 'viewer_pass' : 'admin_pass';
+    const roleName = (targetRole === 'director') ? 'ผู้บริหาร (director)' : 'ผู้ดูแลระบบ (admin)';
+
+    db.query("UPDATE system_settings SET setting_value = ? WHERE setting_key = ?", [newPassword, settingKey], (err) => {
         if (err) return res.status(500).json({ error: err.message });
-        logActivity('ตั้งค่าระบบ', 'เปลี่ยนรหัสผ่านผู้ดูแลระบบ (admin)', 'admin');
-        res.json({ success: true, message: 'เปลี่ยนรหัสผ่านสำเร็จ' });
+        logActivity('ตั้งค่าระบบ', `เปลี่ยนรหัสผ่านบัญชี ${roleName}`, 'admin');
+        res.json({ success: true, message: `เปลี่ยนรหัสผ่านบัญชี ${roleName} สำเร็จ` });
     });
 });
 
