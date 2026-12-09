@@ -156,13 +156,16 @@
                     return;
                 }
 
-                employees.forEach(emp => {
+ employees.forEach(emp => {
+                    const empName = emp.name || emp.full_name || `${emp.first_name || ''} ${emp.last_name || ''}`.trim() || 'ไม่ระบุชื่อ';
+                    const empSalary = emp.salary || emp.base_salary || emp.wage || 0;
+
                     tbody.innerHTML += `
                         <tr>
-                            <td>${emp.name}</td>
-                            <td>${emp.position}</td>
-                            <td>${emp.department}</td>
-                            <td>${Number(emp.salary).toLocaleString()} ฿</td>
+                            <td>${empName}</td>
+                            <td>${emp.position || '-'}</td>
+                            <td>${emp.department || '-'}</td>
+                            <td>${Number(empSalary).toLocaleString()} ฿</td>
                             <td><button class="btn-del" onclick="deleteEmployee(${emp.id})">ลบ</button></td>
                         </tr>
                     `;
