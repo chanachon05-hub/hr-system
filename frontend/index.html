@@ -279,6 +279,7 @@
         }
 
         .btn-top:hover { transform: translateY(-1px); filter: brightness(1.08); }
+        .btn-summary { background: #0d9488; box-shadow: 0 2px 6px rgba(13, 148, 136, 0.35); }
         .btn-log { background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.25); }
         .btn-pass { background: #0284c7; box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35); }
         .btn-logout { background: #e11d48; box-shadow: 0 2px 6px rgba(225, 29, 72, 0.35); }
@@ -312,6 +313,8 @@
             margin-top: 14px;
             display: flex;
             justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .portal-grid {
@@ -626,6 +629,12 @@
             gap: 10px;
         }
 
+        .form-actions-top {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
         .form-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -683,7 +692,7 @@
 
         .toolbar-row input {
             flex: 2;
-            min-width: 220px;
+            min-width: 210px;
             padding: 10px 14px;
             border: 1.5px solid #cbd5e1;
             border-radius: 9px;
@@ -694,7 +703,7 @@
 
         .toolbar-row select {
             flex: 1;
-            min-width: 175px;
+            min-width: 160px;
             padding: 10px 12px;
             border: 1.5px solid #cbd5e1;
             border-radius: 9px;
@@ -711,7 +720,7 @@
         .btn-tool {
             color: white;
             border: none;
-            padding: 10px 15px;
+            padding: 10px 14px;
             border-radius: 9px;
             cursor: pointer;
             font-family: 'Prompt', sans-serif;
@@ -726,7 +735,10 @@
 
         .btn-tool:hover { transform: translateY(-1px); filter: brightness(1.06); }
         .btn-excel { background: linear-gradient(135deg, #0f766e, #0d9488); box-shadow: 0 2px 6px rgba(13, 148, 136, 0.25); }
+        .btn-template { background: #475569; }
         .btn-import { background: linear-gradient(135deg, #4338ca, #4f46e5); box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25); }
+        .btn-print-list { background: #0284c7; }
+        .btn-reset-filter { background: #64748b; }
         .btn-retire-filter { background: #d97706; }
         .btn-retire-filter.active { background: #92400e; box-shadow: inset 0 2px 5px rgba(0,0,0,0.35); }
 
@@ -835,8 +847,8 @@
             padding: 26px;
             border-radius: 16px;
             width: 100%;
-            max-width: 620px;
-            max-height: 82vh;
+            max-width: 660px;
+            max-height: 85vh;
             overflow-y: auto;
             box-shadow: var(--shadow-lg);
             border-top: 5px solid var(--primary);
@@ -864,12 +876,38 @@
 
         .modal-close:hover { background: #e2e8f0; color: #0f172a; }
 
+        /* Summary Report Styles */
+        .rep-section {
+            margin-bottom: 18px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+        .rep-section h4 {
+            margin: 0 0 10px;
+            color: #1e3a8a;
+            font-family: 'Prompt', sans-serif;
+            font-size: 15px;
+        }
+        .rep-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px dashed #cbd5e1;
+            font-size: 14px;
+        }
+        .rep-row:last-child { border-bottom: none; }
+
         /* ================= PRINT A4 ================= */
         @media print {
             body { background: white !important; padding: 0 !important; }
             body * { visibility: hidden; }
             #printArea, #printArea * { visibility: visible; }
-            #printArea { position: absolute; left: 0; top: 0; width: 100%; padding: 20px; background: white; }
+            #printArea { position: absolute; left: 0; top: 0; width: 100%; padding: 16px; background: white; }
+            #printArea table { min-width: 100% !important; width: 100% !important; border-collapse: collapse; }
+            #printArea th, #printArea td { border: 1px solid #333 !important; padding: 6px 8px !important; font-size: 12px !important; color: #000 !important; }
+            #printArea th { background: #e2e8f0 !important; -webkit-print-color-adjust: exact; }
         }
     </style>
 </head>
@@ -914,6 +952,7 @@
             </div>
             <div class="header-actions">
                 <span class="role-badge" id="roleDisplay">สิทธิ์: Admin</span>
+                <button class="btn-top btn-summary" onclick="openSummaryModal()">📊 รายงานสรุปอัตรากำลัง</button>
                 <button class="btn-top btn-log" onclick="openLogsModal()">📜 ประวัติแก้ไข</button>
                 <button class="btn-top btn-pass admin-only" onclick="openPassModal()">🔑 เปลี่ยนรหัสผ่าน</button>
                 <button class="btn-top btn-logout" onclick="logout()">ออกจากระบบ</button>
@@ -931,6 +970,7 @@
                     <p>กรุณาเลือกฝ่ายงานที่ต้องการเข้าใช้งานเพื่อจัดการข้อมูลและตรวจสอบอัตรากำลัง</p>
                     <div class="portal-import-wrap admin-only">
                         <button type="button" class="btn-tool btn-import" onclick="document.getElementById('excelFileInput').click()">📤 นำเข้าข้อมูลจาก Excel (ทั้งวิทยาลัย)</button>
+                        <button type="button" class="btn-tool btn-template" onclick="downloadExcelTemplate()">📄 ดาวน์โหลดต้นแบบ Excel</button>
                     </div>
                 </div>
 
@@ -1079,7 +1119,10 @@
                 <div class="form-box admin-only" id="formContainer">
                     <div class="form-title">
                         <span id="formTitleText">➕ เพิ่มข้อมูลบุคลากรใหม่</span>
-                        <button type="button" class="btn-tool btn-import" onclick="document.getElementById('excelFileInput').click()">📤 นำเข้าจากไฟล์ Excel</button>
+                        <div class="form-actions-top">
+                            <button type="button" class="btn-tool btn-template" onclick="downloadExcelTemplate()">📄 ต้นแบบ Excel</button>
+                            <button type="button" class="btn-tool btn-import" onclick="document.getElementById('excelFileInput').click()">📤 นำเข้าจากไฟล์ Excel</button>
+                        </div>
                     </div>
                     <form id="employeeForm" class="form-grid">
                         <input type="hidden" id="editId">
@@ -1151,7 +1194,7 @@
                     </form>
                 </div>
 
-                <!-- แถบค้นหา + ตัวกรอง Dropdown + ปุ่ม Excel -->
+                <!-- แถบค้นหา + ตัวกรอง Dropdown + ปุ่ม Excel / พิมพ์ตาราง -->
                 <div class="toolbar-row">
                     <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="🔍 ค้นหาชื่อ-นามสกุล, เลขที่ตำแหน่ง, เบอร์โทรศัพท์...">
                     
@@ -1178,8 +1221,18 @@
                         <option value="งานบริหารทั่วไป / สำนักงาน">งานบริหารทั่วไป / สำนักงาน</option>
                     </select>
 
-                    <button type="button" id="retireFilterBtn" class="btn-tool btn-retire-filter" onclick="toggleRetireFilter()">⏳ เฉพาะใกล้เกษียณ</button>
-                    <button type="button" class="btn-tool btn-excel" onclick="exportToExcel()">📥 ดาวน์โหลด Excel</button>
+                    <select id="filterStatus" onchange="filterTable()">
+                        <option value="">ทุกสถานะการปฏิบัติงาน</option>
+                        <option value="ปฏิบัติงานปกติ">ปฏิบัติงานปกติ</option>
+                        <option value="ลาศึกษาต่อ">ลาศึกษาต่อ</option>
+                        <option value="ช่วยราชการ">ช่วยราชการ</option>
+                        <option value="ลาคลอด / ลากิจยาว">ลาคลอด / ลากิจยาว</option>
+                    </select>
+
+                    <button type="button" id="retireFilterBtn" class="btn-tool btn-retire-filter" onclick="toggleRetireFilter()">⏳ ใกล้เกษียณ</button>
+                    <button type="button" class="btn-tool btn-reset-filter" onclick="resetFilters()" title="ล้างค่าการค้นหาทั้งหมด">🔄 ล้างตัวกรอง</button>
+                    <button type="button" class="btn-tool btn-print-list" onclick="printFilteredTable()">🖨️ พิมพ์ตารางรายชื่อ</button>
+                    <button type="button" class="btn-tool btn-excel" onclick="exportToExcel()">📥 Excel</button>
                 </div>
 
                 <!-- ตารางแสดงผล -->
@@ -1202,6 +1255,20 @@
                         </tbody>
                     </table>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal รายงานสรุปอัตรากำลัง (Executive Summary) -->
+    <div id="summaryModal" class="modal-bg hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 style="margin: 0; color: #1e3a8a;">📊 รายงานสรุปอัตรากำลังบุคลากรภาพรวม</h3>
+                <button class="modal-close" onclick="document.getElementById('summaryModal').classList.add('hidden')">✖</button>
+            </div>
+            <div id="summaryContent">กำลังประมวลผล...</div>
+            <div style="margin-top: 16px; text-align: right;">
+                <button type="button" class="btn-tool btn-print-list" onclick="printExecutiveSummary()">🖨️ พิมพ์รายงานสรุป (A4)</button>
             </div>
         </div>
     </div>
@@ -1250,7 +1317,7 @@
         </div>
     </div>
 
-    <!-- พื้นที่สำหรับพิมพ์ใบประวัติ A4 -->
+    <!-- พื้นที่สำหรับพิมพ์ใบประวัติ / ตาราง / รายงาน A4 -->
     <div id="printArea" class="hidden"></div>
 
     <script>
@@ -1258,7 +1325,7 @@
         const API_URL = `${BASE_URL}/api/employees`;
         let allStaffData = [];
         let currentDisplayedData = [];
-        let selectedDivision = ''; // '' = หน้า Portal, 'ALL' = ทุกฝ่าย, หรือชื่อฝ่ายทั้ง 4
+        let selectedDivision = '';
         let filterRetireOnly = false;
         let userRole = 'admin';
 
@@ -1338,6 +1405,7 @@
             document.getElementById('retireFilterBtn').classList.remove('active');
             document.getElementById('searchInput').value = '';
             document.getElementById('filterDepartment').value = '';
+            document.getElementById('filterStatus').value = '';
 
             const filterDivSelect = document.getElementById('filterDivision');
             const formDivSelect = document.getElementById('division');
@@ -1350,9 +1418,9 @@
                 formDivSelect.value = '';
             } else {
                 titleEl.textContent = `📂 ${divName}`;
-                filterDivSelect.classList.add('hidden'); // ซ่อนตัวกรองฝ่ายเพราะอยู่ในฝ่ายนั้นแล้ว
+                filterDivSelect.classList.add('hidden');
                 filterDivSelect.value = divName;
-                formDivSelect.value = divName; // ล็อกค่าเริ่มต้นในฟอร์มเพิ่มข้อมูลเป็นฝ่ายนั้นทันที
+                formDivSelect.value = divName;
             }
 
             document.getElementById('portalView').classList.add('hidden');
@@ -1473,6 +1541,18 @@
             filterTable();
         }
 
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('filterDepartment').value = '';
+            document.getElementById('filterStatus').value = '';
+            if (selectedDivision === 'ALL') {
+                document.getElementById('filterDivision').value = '';
+            }
+            filterRetireOnly = false;
+            document.getElementById('retireFilterBtn').classList.remove('active');
+            filterTable();
+        }
+
         // ค้นหาและกรองข้อมูล
         function filterTable() {
             const keyword = document.getElementById('searchInput').value.toLowerCase();
@@ -1480,6 +1560,7 @@
                 ? selectedDivision
                 : document.getElementById('filterDivision').value;
             const selDept = document.getElementById('filterDepartment').value;
+            const selStatus = document.getElementById('filterStatus').value;
 
             const filtered = allStaffData.filter(emp => {
                 const matchKeyword = (emp.name || '').toLowerCase().includes(keyword) ||
@@ -1487,10 +1568,12 @@
                                      (emp.phone || '').includes(keyword);
                 const matchDiv = !selDiv || emp.division === selDiv;
                 const matchDept = !selDept || emp.department === selDept;
+                const empStatus = emp.status || 'ปฏิบัติงานปกติ';
+                const matchStatus = !selStatus || empStatus === selStatus;
                 const retireInfo = calcRetirementInfo(emp.birth_date);
                 const matchRetire = !filterRetireOnly || retireInfo.isSoon;
 
-                return matchKeyword && matchDiv && matchDept && matchRetire;
+                return matchKeyword && matchDiv && matchDept && matchStatus && matchRetire;
             });
 
             renderTable(filtered);
@@ -1633,6 +1716,24 @@
             loadEmployees();
         }
 
+        // ดาวน์โหลดไฟล์ต้นแบบ Excel (Excel Template)
+        function downloadExcelTemplate() {
+            const sampleRows = [{
+                'เลขที่ตำแหน่ง': '10201',
+                'ชื่อ-นามสกุล': 'นายตัวอย่าง ทดสอบระบบ',
+                'ตำแหน่ง / วิทยฐานะ': 'ครู (คศ.1)',
+                'ฝ่ายงานที่สังกัด': 'ฝ่ายวิชาการ',
+                'แผนกวิชา': 'แผนกช่างยนต์',
+                'วุฒิการศึกษา': 'ปริญญาตรี',
+                'สถานะ': 'ปฏิบัติงานปกติ',
+                'เบอร์โทรศัพท์': '0899998888'
+            }];
+            const worksheet = XLSX.utils.json_to_sheet(sampleRows);
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, 'ต้นแบบนำเข้าบุคลากร');
+            XLSX.writeFile(workbook, 'ต้นแบบไฟล์นำเข้าข้อมูลบุคลากร.xlsx');
+        }
+
         // นำเข้าข้อมูลจาก Excel ทีละหลายคน
         function handleExcelImport(event) {
             const file = event.target.files[0];
@@ -1699,7 +1800,7 @@
             XLSX.writeFile(workbook, `ทะเบียน_${sheetLabel}_${today}.xlsx`);
         }
 
-        // พิมพ์ใบประวัติบุคลากร A4
+        // พิมพ์ใบประวัติบุคลากร A4 (รายบุคคล)
         function printProfile(id) {
             const emp = allStaffData.find(item => item.id === id);
             if (!emp) return;
@@ -1727,6 +1828,112 @@
                     </div>
                 </div>
             `;
+            printDiv.classList.remove('hidden');
+            window.print();
+            printDiv.classList.add('hidden');
+        }
+
+        // พิมพ์ตารางรายชื่อทั้งหมดที่กำลังแสดงผล (A4)
+        function printFilteredTable() {
+            if (currentDisplayedData.length === 0) return alert('ไม่มีข้อมูลรายชื่อสำหรับพิมพ์');
+            const titleLabel = (selectedDivision && selectedDivision !== 'ALL') ? selectedDivision : 'ทุกฝ่ายงาน';
+            const rowsHtml = currentDisplayedData.map((emp, idx) => `
+                <tr>
+                    <td style="text-align:center;">${idx + 1}</td>
+                    <td>${emp.pos_number || '-'}</td>
+                    <td>${emp.name}</td>
+                    <td>${emp.position || '-'}</td>
+                    <td>${emp.department || '-'}</td>
+                    <td style="text-align:center;">${calcRetirementInfo(emp.birth_date).yearBE}</td>
+                    <td>${emp.status || 'ปฏิบัติงานปกติ'}</td>
+                    <td>${formatPhone(emp.phone)}</td>
+                </tr>
+            `).join('');
+
+            const printDiv = document.getElementById('printArea');
+            printDiv.innerHTML = `
+                <div style="font-family: 'Sarabun', sans-serif;">
+                    <h2 style="text-align:center; margin-bottom:4px;">ทะเบียนรายชื่อบุคลากรทางการศึกษา (${titleLabel})</h2>
+                    <p style="text-align:center; margin-top:0; font-size:14px;">จำนวนทั้งสิ้น ${currentDisplayedData.length} คน | พิมพ์เมื่อวันที่ ${new Date().toLocaleDateString('th-TH')}</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width:40px; text-align:center;">ที่</th>
+                                <th>เลขที่ตำแหน่ง</th>
+                                <th>ชื่อ-นามสกุล</th>
+                                <th>ตำแหน่ง / วิทยฐานะ</th>
+                                <th>แผนกวิชา / งาน</th>
+                                <th style="text-align:center;">ปีเกษียณ</th>
+                                <th>สถานะ</th>
+                                <th>เบอร์โทรศัพท์</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rowsHtml}</tbody>
+                    </table>
+                </div>
+            `;
+            printDiv.classList.remove('hidden');
+            window.print();
+            printDiv.classList.add('hidden');
+        }
+
+        // เปิดหน้าต่างรายงานสรุปอัตรากำลังผู้บริหาร (Executive Summary)
+        function openSummaryModal() {
+            document.getElementById('summaryModal').classList.remove('hidden');
+            const divisions = [
+                'ฝ่ายบริหารทรัพยากร',
+                'ฝ่ายวิชาการ',
+                'ฝ่ายพัฒนากิจการนักเรียนนักศึกษา',
+                'ฝ่ายแผนงานและความร่วมมือ'
+            ];
+            const divRows = divisions.map(d => {
+                const count = allStaffData.filter(e => e.division === d).length;
+                return `<div class="rep-row"><span>${d}</span><strong>${count} คน</strong></div>`;
+            }).join('');
+
+            const eduLevels = ['ปริญญาเอก', 'ปริญญาโท', 'ปริญญาตรี', 'ปวส. / อนุปริญญา', 'ปวช. / มัธยมศึกษา'];
+            const eduRows = eduLevels.map(ed => {
+                const count = allStaffData.filter(e => e.education === ed).length;
+                return `<div class="rep-row"><span>${ed}</span><strong>${count} คน</strong></div>`;
+            }).join('');
+
+            const retireSoonList = allStaffData
+                .map(e => ({ ...e, retireYear: calcRetirementInfo(e.birth_date) }))
+                .filter(e => e.retireYear.isSoon)
+                .sort((a, b) => a.retireYear.yearBE - b.retireYear.yearBE);
+
+            const retireRows = retireSoonList.length > 0
+                ? retireSoonList.map(e => `<div class="rep-row"><span>${e.name} (${e.department})</span><strong style="color:#b45309;">พ.ศ. ${e.retireYear.yearBE}</strong></div>`).join('')
+                : '<div style="color:#64748b; font-size:13.5px;">ไม่มีบุคลากรเกษียณอายุราชการในช่วง 2 ปีงบประมาณนี้</div>';
+
+            document.getElementById('summaryContent').innerHTML = `
+                <div class="rep-section">
+                    <h4>1. สรุปอัตรากำลังแยกตาม 4 ฝ่ายงาน (รวมทั้งสิ้น ${allStaffData.length} คน)</h4>
+                    ${divRows}
+                </div>
+                <div class="rep-section">
+                    <h4>2. สรุปจำนวนบุคลากรแยกตามวุฒิการศึกษาสูงสุด</h4>
+                    ${eduRows}
+                </div>
+                <div class="rep-section" style="background:#fffbeb; border-color:#fde68a;">
+                    <h4 style="color:#b45309;">3. รายชื่อผู้ครบเกษียณอายุราชการ (ภายใน 2 ปีงบประมาณ)</h4>
+                    ${retireRows}
+                </div>
+            `;
+        }
+
+        function printExecutiveSummary() {
+            const contentHtml = document.getElementById('summaryContent').innerHTML;
+            const printDiv = document.getElementById('printArea');
+            printDiv.innerHTML = `
+                <div style="font-family: 'Sarabun', sans-serif; padding: 10px;">
+                    <h2 style="text-align:center; margin-bottom:4px;">รายงานสรุปอัตรากำลังบุคลากรทางการศึกษา</h2>
+                    <p style="text-align:center; margin-top:0; font-size:14px;">ข้อมูล ณ วันที่ ${new Date().toLocaleDateString('th-TH')}</p>
+                    <hr>
+                    ${contentHtml}
+                </div>
+            `;
+            document.getElementById('summaryModal').classList.add('hidden');
             printDiv.classList.remove('hidden');
             window.print();
             printDiv.classList.add('hidden');
