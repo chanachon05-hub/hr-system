@@ -703,7 +703,7 @@
 
         .toolbar-row select {
             flex: 1;
-            min-width: 160px;
+            min-width: 150px;
             padding: 10px 12px;
             border: 1.5px solid #cbd5e1;
             border-radius: 9px;
@@ -735,6 +735,7 @@
 
         .btn-tool:hover { transform: translateY(-1px); filter: brightness(1.06); }
         .btn-excel { background: linear-gradient(135deg, #0f766e, #0d9488); box-shadow: 0 2px 6px rgba(13, 148, 136, 0.25); }
+        .btn-backup { background: linear-gradient(135deg, #1e293b, #334155); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2); }
         .btn-template { background: #475569; }
         .btn-import { background: linear-gradient(135deg, #4338ca, #4f46e5); box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25); }
         .btn-print-list { background: #0284c7; }
@@ -753,7 +754,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 1020px;
+            min-width: 1040px;
             background: white;
         }
 
@@ -808,6 +809,26 @@
 
         .st-normal { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
         .st-other { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+
+        .phone-cell {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .btn-copy {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            padding: 3px 7px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .btn-copy:hover { background: #e2e8f0; color: #0f172a; }
 
         .action-btns { display: flex; gap: 5px; }
 
@@ -899,6 +920,31 @@
         }
         .rep-row:last-child { border-bottom: none; }
 
+        /* ================= TOAST NOTIFICATION ================= */
+        .toast-box {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 14px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 4px solid #10b981;
+            animation: slideUp 0.25s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
         /* ================= PRINT A4 ================= */
         @media print {
             body { background: white !important; padding: 0 !important; }
@@ -971,6 +1017,7 @@
                     <div class="portal-import-wrap admin-only">
                         <button type="button" class="btn-tool btn-import" onclick="document.getElementById('excelFileInput').click()">📤 นำเข้าข้อมูลจาก Excel (ทั้งวิทยาลัย)</button>
                         <button type="button" class="btn-tool btn-template" onclick="downloadExcelTemplate()">📄 ดาวน์โหลดต้นแบบ Excel</button>
+                        <button type="button" class="btn-tool btn-backup" onclick="backupFullDatabase()">💾 สำรองข้อมูลทั้งฐานข้อมูล</button>
                     </div>
                 </div>
 
@@ -1120,6 +1167,7 @@
                     <div class="form-title">
                         <span id="formTitleText">➕ เพิ่มข้อมูลบุคลากรใหม่</span>
                         <div class="form-actions-top">
+                            <button type="button" class="btn-tool btn-backup" onclick="backupFullDatabase()">💾 สำรองฐานข้อมูล</button>
                             <button type="button" class="btn-tool btn-template" onclick="downloadExcelTemplate()">📄 ต้นแบบ Excel</button>
                             <button type="button" class="btn-tool btn-import" onclick="document.getElementById('excelFileInput').click()">📤 นำเข้าจากไฟล์ Excel</button>
                         </div>
@@ -1221,6 +1269,25 @@
                         <option value="งานบริหารทั่วไป / สำนักงาน">งานบริหารทั่วไป / สำนักงาน</option>
                     </select>
 
+                    <select id="filterPosition" onchange="filterTable()">
+                        <option value="">ทุกตำแหน่ง / วิทยฐานะ</option>
+                        <option value="ผู้อำนวยการวิทยาลัย">ผู้อำนวยการวิทยาลัย</option>
+                        <option value="รองผู้อำนวยการวิทยาลัย">รองผู้อำนวยการวิทยาลัย</option>
+                        <option value="ครู เชี่ยวชาญ (คศ.4)">ครู เชี่ยวชาญ (คศ.4)</option>
+                        <option value="ครู ชำนาญการพิเศษ (คศ.3)">ครู ชำนาญการพิเศษ (คศ.3)</option>
+                        <option value="ครู ชำนาญการ (คศ.2)">ครู ชำนาญการ (คศ.2)</option>
+                        <option value="ครู (คศ.1)">ครู (คศ.1)</option>
+                        <option value="ครูผู้ช่วย">ครูผู้ช่วย</option>
+                        <option value="พนักงานราชการ (ครู)">พนักงานราชการ (ครู)</option>
+                        <option value="ครูอัตราจ้าง / ครูพิเศษสอน">ครูอัตราจ้าง / ครูพิเศษสอน</option>
+                        <option value="เจ้าหน้าที่บริหารงานทั่วไป">เจ้าหน้าที่บริหารงานทั่วไป</option>
+                        <option value="ลูกจ้างประจำ / นักการภารโรง">ลูกจ้างประจำ / นักการภารโรง</option>
+                    </select>
+
+                    <select id="filterRetireYear" onchange="filterTable()">
+                        <option value="">ทุกปีเกษียณ (พ.ศ.)</option>
+                    </select>
+
                     <select id="filterStatus" onchange="filterTable()">
                         <option value="">ทุกสถานะการปฏิบัติงาน</option>
                         <option value="ปฏิบัติงานปกติ">ปฏิบัติงานปกติ</option>
@@ -1255,6 +1322,26 @@
                         </tbody>
                     </table>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal ตัวเลือกการนำเข้า Excel (Smart Import) -->
+    <div id="importChoiceModal" class="modal-bg hidden">
+        <div class="modal-card" style="max-width: 480px; border-top: 5px solid #4f46e5;">
+            <div class="modal-header">
+                <h3 style="margin: 0; color: #1e3a8a;">📤 ตรวจสอบรายการนำเข้าจาก Excel</h3>
+                <button class="modal-close" onclick="closeImportChoiceModal()">✖</button>
+            </div>
+            <div id="importChoiceSummary" style="font-size: 14.5px; line-height: 1.6; color: #334155; margin-bottom: 18px;"></div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <button type="button" onclick="executeSmartImport('upsert')" style="padding: 12px; background: linear-gradient(135deg, #4338ca, #4f46e5); color: white; border: none; border-radius: 10px; font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer;">
+                    🔄 อัปเดตข้อมูลคนเดิม + เพิ่มรายชื่อใหม่ทั้งหมด
+                </button>
+                <button type="button" onclick="executeSmartImport('new_only')" style="padding: 12px; background: #0d9488; color: white; border: none; border-radius: 10px; font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer;">
+                    ➕ นำเข้าเฉพาะรายชื่อใหม่ (ข้ามคนที่มีอยู่แล้ว)
+                </button>
+                <button type="button" onclick="closeImportChoiceModal()" class="btn-cancel" style="padding: 10px;">ยกเลิกการนำเข้า</button>
             </div>
         </div>
     </div>
@@ -1317,6 +1404,9 @@
         </div>
     </div>
 
+    <!-- Toast Notification -->
+    <div id="toastBox" class="toast-box hidden"></div>
+
     <!-- พื้นที่สำหรับพิมพ์ใบประวัติ / ตาราง / รายงาน A4 -->
     <div id="printArea" class="hidden"></div>
 
@@ -1325,6 +1415,7 @@
         const API_URL = `${BASE_URL}/api/employees`;
         let allStaffData = [];
         let currentDisplayedData = [];
+        let pendingImportRecords = [];
         let selectedDivision = '';
         let filterRetireOnly = false;
         let userRole = 'admin';
@@ -1334,6 +1425,16 @@
             userRole = localStorage.getItem('college_hr_role') || 'admin';
             if (token) showApp();
         };
+
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            box.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3000);
+        }
 
         // Login
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
@@ -1405,6 +1506,8 @@
             document.getElementById('retireFilterBtn').classList.remove('active');
             document.getElementById('searchInput').value = '';
             document.getElementById('filterDepartment').value = '';
+            document.getElementById('filterPosition').value = '';
+            document.getElementById('filterRetireYear').value = '';
             document.getElementById('filterStatus').value = '';
 
             const filterDivSelect = document.getElementById('filterDivision');
@@ -1456,6 +1559,17 @@
             return raw;
         }
 
+        // คัดลอกข้อมูลติดต่อลง Clipboard
+        function copyContact(name, div, phone) {
+            const formattedPhone = formatPhone(phone);
+            const textToCopy = `${name} (${div}) โทร. ${formattedPhone}`;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                showToast(`📋 คัดลอกแล้ว: ${textToCopy}`);
+            }).catch(() => {
+                alert(`คัดลอกข้อมูลติดต่อ: ${textToCopy}`);
+            });
+        }
+
         // คำนวณปีงบประมาณที่เกษียณอายุราชการ (พ.ศ.)
         function calcRetirementInfo(birthDateStr) {
             if (!birthDateStr) return { yearBE: '-', isSoon: false };
@@ -1474,6 +1588,21 @@
             return { yearBE: retireYearBE, isSoon };
         }
 
+        // สร้างรายการปีเกษียณที่มีจริงในฐานข้อมูลใส่ลงตัวกรอง
+        function populateRetireYearDropdown() {
+            const select = document.getElementById('filterRetireYear');
+            const currentVal = select.value;
+            const yearsSet = new Set();
+            allStaffData.forEach(emp => {
+                const y = calcRetirementInfo(emp.birth_date).yearBE;
+                if (y !== '-') yearsSet.add(String(y));
+            });
+            const sortedYears = Array.from(yearsSet).sort((a, b) => Number(a) - Number(b));
+            select.innerHTML = '<option value="">ทุกปีเกษียณ (พ.ศ.)</option>' +
+                sortedYears.map(y => `<option value="${y}">เกษียณปี พ.ศ. ${y}</option>`).join('');
+            if (sortedYears.includes(currentVal)) select.value = currentVal;
+        }
+
         // โหลดข้อมูลบุคลากร
         async function loadEmployees() {
             const token = localStorage.getItem('college_hr_token');
@@ -1481,6 +1610,7 @@
                 const res = await fetch(API_URL, { headers: { 'Authorization': token } });
                 if (res.status === 403) return confirmLogout();
                 allStaffData = await res.json();
+                populateRetireYearDropdown();
                 updatePortalCounts();
                 if (selectedDivision) {
                     updateDashboardStats();
@@ -1544,6 +1674,8 @@
         function resetFilters() {
             document.getElementById('searchInput').value = '';
             document.getElementById('filterDepartment').value = '';
+            document.getElementById('filterPosition').value = '';
+            document.getElementById('filterRetireYear').value = '';
             document.getElementById('filterStatus').value = '';
             if (selectedDivision === 'ALL') {
                 document.getElementById('filterDivision').value = '';
@@ -1560,6 +1692,8 @@
                 ? selectedDivision
                 : document.getElementById('filterDivision').value;
             const selDept = document.getElementById('filterDepartment').value;
+            const selPos = document.getElementById('filterPosition').value;
+            const selRetireYear = document.getElementById('filterRetireYear').value;
             const selStatus = document.getElementById('filterStatus').value;
 
             const filtered = allStaffData.filter(emp => {
@@ -1568,12 +1702,14 @@
                                      (emp.phone || '').includes(keyword);
                 const matchDiv = !selDiv || emp.division === selDiv;
                 const matchDept = !selDept || emp.department === selDept;
+                const matchPos = !selPos || emp.position === selPos;
                 const empStatus = emp.status || 'ปฏิบัติงานปกติ';
                 const matchStatus = !selStatus || empStatus === selStatus;
                 const retireInfo = calcRetirementInfo(emp.birth_date);
+                const matchRetireYear = !selRetireYear || String(retireInfo.yearBE) === selRetireYear;
                 const matchRetire = !filterRetireOnly || retireInfo.isSoon;
 
-                return matchKeyword && matchDiv && matchDept && matchStatus && matchRetire;
+                return matchKeyword && matchDiv && matchDept && matchPos && matchStatus && matchRetireYear && matchRetire;
             });
 
             renderTable(filtered);
@@ -1597,11 +1733,16 @@
                     ? `เกษียณ: <b>${retire.yearBE}</b> ${retire.isSoon ? '<span style="color:#b45309; font-weight:600;">(ใกล้เกษียณ)</span>' : ''}` 
                     : 'เกษียณ: -';
                 const statusClass = (emp.status === 'ปฏิบัติงานปกติ' || !emp.status) ? 'st-normal' : 'st-other';
+                const formattedPhone = formatPhone(emp.phone);
 
                 const adminButtons = userRole === 'admin' ? `
                     <button class="btn-sm btn-edit" onclick="startEdit(${emp.id})">แก้ไข</button>
                     <button class="btn-sm btn-del" onclick="deleteEmployee(${emp.id})">ลบ</button>
                 ` : '';
+
+                const safeName = (emp.name || '').replace(/'/g, "\\'");
+                const safeDiv = (emp.division || '-').replace(/'/g, "\\'");
+                const safePhone = String(emp.phone || '-').replace(/'/g, "\\'");
 
                 tbody.innerHTML += `
                     <tr class="${rowClass}">
@@ -1617,7 +1758,12 @@
                             <div style="font-size:12.5px; color:#475569;">${retireBadge}</div>
                         </td>
                         <td><span class="badge-status ${statusClass}">${emp.status || 'ปฏิบัติงานปกติ'}</span></td>
-                        <td style="font-weight:600; color:#334155;">${formatPhone(emp.phone)}</td>
+                        <td>
+                            <div class="phone-cell">
+                                <span style="font-weight:600; color:#334155;">${formattedPhone}</span>
+                                ${formattedPhone !== '-' ? `<button type="button" class="btn-copy" onclick="copyContact('${safeName}', '${safeDiv}', '${safePhone}')" title="คัดลอกชื่อและเบอร์โทร">📋</button>` : ''}
+                            </div>
+                        </td>
                         <td>
                             <div class="action-btns">
                                 <button class="btn-sm btn-print" onclick="printProfile(${emp.id})" title="พิมพ์ใบประวัติ A4">🖨️</button>
@@ -1672,18 +1818,39 @@
             document.getElementById('cancelEditBtn').classList.add('hidden');
         }
 
-        // บันทึก / อัปเดต
+        // บันทึก / อัปเดต พร้อมระบบตรวจสอบเลขที่ตำแหน่งและชื่อซ้ำ
         document.getElementById('employeeForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const submitBtn = document.getElementById('submitBtn');
             const editId = document.getElementById('editId').value;
             const isEditing = Boolean(editId);
 
+            const posNumVal = document.getElementById('pos_number').value.trim();
+            const nameVal = document.getElementById('name').value.trim();
+
+            // ตรวจสอบข้อมูลซ้ำในฐานข้อมูล
+            const duplicateEmp = allStaffData.find(emp => {
+                if (isEditing && String(emp.id) === String(editId)) return false;
+                const samePos = posNumVal && posNumVal !== '-' && emp.pos_number === posNumVal;
+                const sameName = nameVal && emp.name === nameVal;
+                return samePos || sameName;
+            });
+
+            if (duplicateEmp) {
+                const confirmDup = confirm(
+                    `⚠️ พบข้อมูลที่อาจซ้ำกันในระบบ:\n` +
+                    `• ชื่อ: ${duplicateEmp.name} (เลขที่ตำแหน่ง: ${duplicateEmp.pos_number || '-'})\n` +
+                    `• สังกัด: ${duplicateEmp.division} / ${duplicateEmp.department}\n\n` +
+                    `คุณยังต้องการบันทึกข้อมูลนี้ต่อใช่หรือไม่?`
+                );
+                if (!confirmDup) return;
+            }
+
             submitBtn.disabled = true;
             const token = localStorage.getItem('college_hr_token');
             const data = {
-                pos_number: document.getElementById('pos_number').value,
-                name: document.getElementById('name').value,
+                pos_number: posNumVal,
+                name: nameVal,
                 position: document.getElementById('position').value,
                 division: document.getElementById('division').value,
                 department: document.getElementById('department').value,
@@ -1700,6 +1867,7 @@
                     body: JSON.stringify(data)
                 });
                 if (!res.ok) return alert('เกิดข้อผิดพลาดในการบันทึก');
+                showToast(isEditing ? '✅ อัปเดตข้อมูลสำเร็จ' : '✅ เพิ่มข้อมูลบุคลากรสำเร็จ');
                 cancelEdit();
                 loadEmployees();
             } finally {
@@ -1713,6 +1881,7 @@
             const token = localStorage.getItem('college_hr_token');
             await fetch(`${API_URL}/${id}`, { method: 'DELETE', headers: { 'Authorization': token } });
             if (document.getElementById('editId').value == id) cancelEdit();
+            showToast('🗑️ ลบข้อมูลเรียบร้อยแล้ว');
             loadEmployees();
         }
 
@@ -1734,7 +1903,45 @@
             XLSX.writeFile(workbook, 'ต้นแบบไฟล์นำเข้าข้อมูลบุคลากร.xlsx');
         }
 
-        // นำเข้าข้อมูลจาก Excel ทีละหลายคน
+        // สำรองข้อมูลทั้งฐานข้อมูล (Full Backup แยกชีตตาม 4 ฝ่าย)
+        function backupFullDatabase() {
+            if (allStaffData.length === 0) return alert('ยังไม่มีข้อมูลในฐานข้อมูลสำหรับสำรอง');
+            const workbook = XLSX.utils.book_new();
+
+            const formatRows = (list) => list.map((emp, idx) => ({
+                'ลำดับ': idx + 1,
+                'เลขที่ตำแหน่ง': emp.pos_number || '-',
+                'ชื่อ-นามสกุล': emp.name || '-',
+                'ตำแหน่ง / วิทยฐานะ': emp.position || '-',
+                'ฝ่ายงานที่สังกัด': emp.division || '-',
+                'แผนกวิชา': emp.department || '-',
+                'วุฒิการศึกษา': emp.education || '-',
+                'วันเกิด (ค.ศ.)': emp.birth_date || '-',
+                'ปีเกษียณ (พ.ศ.)': calcRetirementInfo(emp.birth_date).yearBE,
+                'สถานะ': emp.status || 'ปฏิบัติงานปกติ',
+                'เบอร์โทรศัพท์': formatPhone(emp.phone)
+            }));
+
+            XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(formatRows(allStaffData)), 'รวมทั้งหมด');
+
+            const divs = [
+                { name: 'ฝ่ายบริหารทรัพยากร', sheet: '1_ฝ่ายบริหารทรัพยากร' },
+                { name: 'ฝ่ายวิชาการ', sheet: '2_ฝ่ายวิชาการ' },
+                { name: 'ฝ่ายพัฒนากิจการนักเรียนนักศึกษา', sheet: '3_ฝ่ายพัฒนากิจการฯ' },
+                { name: 'ฝ่ายแผนงานและความร่วมมือ', sheet: '4_ฝ่ายแผนงานฯ' }
+            ];
+
+            divs.forEach(d => {
+                const sub = allStaffData.filter(e => e.division === d.name);
+                XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(formatRows(sub)), d.sheet);
+            });
+
+            const today = new Date().toISOString().slice(0, 10);
+            XLSX.writeFile(workbook, `Backup_ฐานข้อมูลบุคลากรทั้งหมด_${today}.xlsx`);
+            showToast('💾 ดาวน์โหลดไฟล์สำรองฐานข้อมูลเรียบร้อย');
+        }
+
+        // อ่านไฟล์ Excel และตรวจสอบข้อมูลซ้ำก่อนนำเข้า (Smart Import)
         function handleExcelImport(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -1745,35 +1952,93 @@
                 const sheet = workbook.Sheets[workbook.SheetNames[0]];
                 const rows = XLSX.utils.sheet_to_json(sheet);
 
-                if (rows.length === 0) return alert('ไฟล์ Excel ว่างเปล่า');
-                if (!confirm(`พบข้อมูล ${rows.length} รายการ ต้องการนำเข้าสู่ฐานข้อมูลทั้งหมดใช่หรือไม่?`)) return;
+                if (rows.length === 0) {
+                    event.target.value = '';
+                    return alert('ไฟล์ Excel ว่างเปล่า');
+                }
 
                 const defaultDiv = (selectedDivision && selectedDivision !== 'ALL') ? selectedDivision : 'ฝ่ายวิชาการ';
-                const mappedRecords = rows.map(r => ({
-                    pos_number: r['เลขที่ตำแหน่ง'] || '-',
-                    name: r['ชื่อ-นามสกุล'] || r['ชื่อ'] || '',
-                    position: r['ตำแหน่ง / วิทยฐานะ'] || r['ตำแหน่ง'] || 'ครู (คศ.1)',
-                    division: r['ฝ่ายงานที่สังกัด'] || r['ฝ่ายงาน'] || defaultDiv,
-                    department: r['แผนกวิชา'] || 'แผนกสามัญสัมพันธ์',
-                    education: r['วุฒิการศึกษา'] || '-',
-                    status: r['สถานะ'] || 'ปฏิบัติงานปกติ',
-                    phone: String(r['เบอร์โทรศัพท์'] || '-')
+                pendingImportRecords = rows.map(r => ({
+                    pos_number: String(r['เลขที่ตำแหน่ง'] || '-').trim(),
+                    name: String(r['ชื่อ-นามสกุล'] || r['ชื่อ'] || '').trim(),
+                    position: String(r['ตำแหน่ง / วิทยฐานะ'] || r['ตำแหน่ง'] || 'ครู (คศ.1)').trim(),
+                    division: String(r['ฝ่ายงานที่สังกัด'] || r['ฝ่ายงาน'] || defaultDiv).trim(),
+                    department: String(r['แผนกวิชา'] || 'แผนกสามัญสัมพันธ์').trim(),
+                    education: String(r['วุฒิการศึกษา'] || '-').trim(),
+                    status: String(r['สถานะ'] || 'ปฏิบัติงานปกติ').trim(),
+                    phone: String(r['เบอร์โทรศัพท์'] || '-').trim()
                 })).filter(r => r.name);
 
-                const token = localStorage.getItem('college_hr_token');
-                const res = await fetch(`${API_URL}/bulk`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Authorization': token },
-                    body: JSON.stringify({ records: mappedRecords })
+                // ตรวจสอบว่ามีกี่รายชื่อที่ตรงกับในระบบแล้ว
+                let dupCount = 0;
+                pendingImportRecords.forEach(rec => {
+                    const match = allStaffData.find(existing =>
+                        (rec.pos_number && rec.pos_number !== '-' && existing.pos_number === rec.pos_number) ||
+                        existing.name === rec.name
+                    );
+                    if (match) dupCount++;
                 });
-                const result = await res.json();
-                if (result.success) {
-                    alert(`นำเข้าข้อมูลสำเร็จจำนวน ${result.count} รายการ!`);
-                    loadEmployees();
-                }
+
+                const newCount = pendingImportRecords.length - dupCount;
+                document.getElementById('importChoiceSummary').innerHTML = `
+                    พบข้อมูลในไฟล์ Excel ทั้งสิ้น <b>${pendingImportRecords.length} รายการ</b>:<br>
+                    • รายชื่อใหม่ที่ยังไม่มีในระบบ: <b style="color:#0d9488;">${newCount} รายการ</b><br>
+                    • รายชื่อที่ตรงกับข้อมูลเดิมในระบบ: <b style="color:#d97706;">${dupCount} รายการ</b><br><br>
+                    กรุณาเลือกรูปแบบการนำเข้าข้อมูลที่ต้องการ:
+                `;
+                document.getElementById('importChoiceModal').classList.remove('hidden');
                 event.target.value = '';
             };
             reader.readAsArrayBuffer(file);
+        }
+
+        function closeImportChoiceModal() {
+            document.getElementById('importChoiceModal').classList.add('hidden');
+            pendingImportRecords = [];
+        }
+
+        async function executeSmartImport(mode) {
+            const token = localStorage.getItem('college_hr_token');
+            const toInsert = [];
+            const toUpdate = [];
+
+            pendingImportRecords.forEach(rec => {
+                const existing = allStaffData.find(ex =>
+                    (rec.pos_number && rec.pos_number !== '-' && ex.pos_number === rec.pos_number) ||
+                    ex.name === rec.name
+                );
+                if (existing) {
+                    if (mode === 'upsert') {
+                        toUpdate.push({ id: existing.id, ...rec, birth_date: existing.birth_date || '' });
+                    }
+                } else {
+                    toInsert.push(rec);
+                }
+            });
+
+            document.getElementById('importChoiceModal').classList.add('hidden');
+
+            try {
+                if (toInsert.length > 0) {
+                    await fetch(`${API_URL}/bulk`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': token },
+                        body: JSON.stringify({ records: toInsert })
+                    });
+                }
+                for (const item of toUpdate) {
+                    await fetch(`${API_URL}/${item.id}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': token },
+                        body: JSON.stringify(item)
+                    });
+                }
+                alert(`✅ นำเข้าสำเร็จ: เพิ่มใหม่ ${toInsert.length} รายการ` + (mode === 'upsert' ? ` และอัปเดตข้อมูลเดิม ${toUpdate.length} รายการ` : ''));
+                pendingImportRecords = [];
+                loadEmployees();
+            } catch (err) {
+                alert('เกิดข้อผิดพลาดระหว่างนำเข้าข้อมูล');
+            }
         }
 
         // Export Excel
