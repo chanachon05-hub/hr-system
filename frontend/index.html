@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบสารสนเทศงานบุคลากร</title>
+    <title>ระบบสารสนเทศงานบุคลากร | HR Information System</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
-    <!-- ฟอนต์ภาษาไทยมาตรฐานสวยงามจาก Google Fonts -->
+    <!-- ฟอนต์มาตรฐานภาษาไทย อังกฤษ และจีน -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- SheetJS สำหรับจัดการไฟล์ Excel -->
     <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
     <style>
@@ -30,7 +30,7 @@
         * { box-sizing: border-box; }
 
         body {
-            font-family: 'Sarabun', sans-serif;
+            font-family: 'Sarabun', 'Noto Sans SC', sans-serif;
             background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 50%, #e0e7ff 100%);
             background-attachment: fixed;
             margin: 0;
@@ -40,7 +40,46 @@
         }
 
         h1, h2, h3, .font-heading {
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Prompt', 'Noto Sans SC', sans-serif;
+        }
+
+        /* ================= LANGUAGE SWITCHER ================= */
+        .lang-switcher {
+            display: inline-flex;
+            background: rgba(15, 23, 42, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .lang-switcher.login-lang {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 18px;
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.85);
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-family: 'Prompt', 'Noto Sans SC', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lang-switcher.login-lang .lang-btn {
+            color: #475569;
+        }
+
+        .lang-btn.active {
+            background: #ffffff;
+            color: #1e3a8a !important;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
         }
 
         /* ================= LOGIN SCREEN ================= */
@@ -56,7 +95,7 @@
             max-width: 440px;
             background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(12px);
-            padding: 40px 36px;
+            padding: 36px 36px;
             border-radius: 20px;
             box-shadow: var(--shadow-lg);
             text-align: center;
@@ -76,7 +115,7 @@
         .login-logo {
             width: 72px;
             height: 72px;
-            margin: 0 auto 16px;
+            margin: 0 auto 14px;
             background: linear-gradient(135deg, #1e3a8a, #2563eb);
             color: white;
             border-radius: 20px;
@@ -97,7 +136,7 @@
         .login-subtitle {
             color: var(--text-muted);
             font-size: 14.5px;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
 
         .input-group {
@@ -119,7 +158,7 @@
             border: 1.5px solid #cbd5e1;
             border-radius: 10px;
             font-size: 15px;
-            font-family: 'Sarabun', sans-serif;
+            font-family: 'Sarabun', 'Noto Sans SC', sans-serif;
             transition: all 0.2s;
             background: #f8fafc;
         }
@@ -131,7 +170,7 @@
             box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
         }
 
-        .login-box button {
+        .login-box button[type="submit"] {
             width: 100%;
             padding: 13px;
             margin-top: 10px;
@@ -140,19 +179,19 @@
             border: none;
             border-radius: 10px;
             font-size: 16px;
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Prompt', 'Noto Sans SC', sans-serif;
             font-weight: 600;
             cursor: pointer;
             transition: transform 0.15s, box-shadow 0.2s;
             box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
         }
 
-        .login-box button:hover {
+        .login-box button[type="submit"]:hover {
             transform: translateY(-1px);
             box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
         }
 
-        .login-box button:disabled {
+        .login-box button[type="submit"]:disabled {
             opacity: 0.7;
             cursor: not-allowed;
             transform: none;
@@ -248,7 +287,7 @@
         .header-actions {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
@@ -265,11 +304,11 @@
 
         .btn-top {
             border: none;
-            padding: 8px 14px;
+            padding: 8px 13px;
             border-radius: 9px;
             cursor: pointer;
-            font-size: 13.5px;
-            font-family: 'Prompt', sans-serif;
+            font-size: 13px;
+            font-family: 'Prompt', 'Noto Sans SC', sans-serif;
             font-weight: 500;
             color: white;
             transition: all 0.2s;
@@ -392,7 +431,7 @@
         .div-plan .portal-icon { background: #e0e7ff; color: #4338ca; }
 
         .portal-title {
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Prompt', 'Noto Sans SC', sans-serif;
             font-size: 19px;
             font-weight: 700;
             color: #0f172a;
@@ -432,7 +471,7 @@
         }
 
         .portal-count-num {
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Prompt', 'Noto Sans SC', sans-serif;
             font-size: 22px;
             font-weight: 700;
         }
@@ -447,7 +486,7 @@
             color: white;
             padding: 10px 18px;
             border-radius: 10px;
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Prompt', 'Noto Sans SC', sans-serif;
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
@@ -473,7 +512,7 @@
             color: #0f172a;
             padding: 12px 26px;
             border-radius: 12px;
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Prompt', 'Noto Sans SC', sans-serif;
             font-size: 15px;
             font-weight: 600;
             cursor: pointer;
@@ -511,7 +550,7 @@
             border: none;
             padding: 9px 16px;
             border-radius: 9px;
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Prompt', 'Noto Sans SC', sans-serif;
             font-size: 13.5px;
             font-weight: 600;
             cursor: pointer;
@@ -524,7 +563,7 @@
         .btn-back-portal:hover { background: #172554; transform: translateX(-2px); }
 
         .active-div-title {
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Prompt', 'Noto Sans SC', sans-serif;
             font-size: 18px;
             font-weight: 700;
             color: #0f172a;
@@ -577,7 +616,7 @@
         }
 
         .stat-info .stat-num {
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Prompt', 'Noto Sans SC', sans-serif;
             font-size: 26px;
             font-weight: 700;
             color: var(--text-main);
@@ -617,7 +656,7 @@
         }
 
         .form-title {
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Prompt', 'Noto Sans SC', sans-serif;
             font-weight: 600;
             color: var(--primary);
             margin-bottom: 14px;
@@ -646,7 +685,7 @@
             border: 1.5px solid #cbd5e1;
             border-radius: 9px;
             font-size: 14.5px;
-            font-family: 'Sarabun', sans-serif;
+            font-family: 'Sarabun', 'Noto Sans SC', sans-serif;
             background: #ffffff;
             color: var(--text-main);
             transition: border-color 0.2s, box-shadow 0.2s;
@@ -665,7 +704,7 @@
             padding: 10px 16px;
             border-radius: 9px;
             cursor: pointer;
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Prompt', 'Noto Sans SC', sans-serif;
             font-weight: 600;
             font-size: 14px;
             transition: all 0.2s;
@@ -697,7 +736,7 @@
             border: 1.5px solid #cbd5e1;
             border-radius: 9px;
             font-size: 14.5px;
-            font-family: 'Sarabun', sans-serif;
+            font-family: 'Sarabun', 'Noto Sans SC', sans-serif;
             background: white;
         }
 
@@ -708,7 +747,7 @@
             border: 1.5px solid #cbd5e1;
             border-radius: 9px;
             font-size: 14px;
-            font-family: 'Sarabun', sans-serif;
+            font-family: 'Sarabun', 'Noto Sans SC', sans-serif;
             background: white;
         }
 
@@ -723,7 +762,7 @@
             padding: 10px 14px;
             border-radius: 9px;
             cursor: pointer;
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Prompt', 'Noto Sans SC', sans-serif;
             font-weight: 500;
             font-size: 13.5px;
             white-space: nowrap;
@@ -769,7 +808,7 @@
         th {
             background: #1e3a8a;
             color: #ffffff;
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Prompt', 'Noto Sans SC', sans-serif;
             font-weight: 500;
             font-size: 13.5px;
             letter-spacing: 0.2px;
@@ -782,7 +821,7 @@
         tbody tr.retire-soon:hover { background-color: #fef3c7; }
 
         .pos-code {
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Prompt', 'Noto Sans SC', sans-serif;
             font-weight: 600;
             color: #475569;
             background: #f1f5f9;
@@ -839,7 +878,7 @@
             border-radius: 7px;
             cursor: pointer;
             font-size: 12.5px;
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Prompt', 'Noto Sans SC', sans-serif;
             transition: all 0.15s;
         }
 
@@ -908,7 +947,7 @@
         .rep-section h4 {
             margin: 0 0 10px;
             color: #1e3a8a;
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Prompt', 'Noto Sans SC', sans-serif;
             font-size: 15px;
         }
         .rep-row {
@@ -929,7 +968,7 @@
             color: #ffffff;
             padding: 12px 18px;
             border-radius: 12px;
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Prompt', 'Noto Sans SC', sans-serif;
             font-size: 14px;
             box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
             z-index: 2000;
@@ -962,22 +1001,29 @@
     <!-- หน้าเข้าสู่ระบบ -->
     <div id="loginSection" class="login-wrapper">
         <div class="login-box">
+            <!-- ปุ่มสลับ 3 ภาษาบนหน้า Login -->
+            <div class="lang-switcher login-lang">
+                <button type="button" class="lang-btn" data-lang="th" onclick="setLanguage('th')">🇹🇭 ไทย</button>
+                <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">🇬🇧 EN</button>
+                <button type="button" class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">🇨🇳 中文</button>
+            </div>
+
             <div class="login-logo">🎓</div>
-            <h2>ระบบสารสนเทศงานบุคลากร</h2>
-            <div class="login-subtitle">ฐานข้อมูลบุคลากรทางการศึกษา แยกตาม 4 ฝ่ายงาน</div>
+            <h2 data-i18n="loginTitle">ระบบสารสนเทศงานบุคลากร</h2>
+            <div class="login-subtitle" data-i18n="loginSubtitle">ฐานข้อมูลบุคลากรทางการศึกษา แยกตาม 4 ฝ่ายงาน</div>
             <form id="loginForm">
                 <div class="input-group">
-                    <label for="username">ชื่อผู้ใช้งาน (Username)</label>
-                    <input type="text" id="username" placeholder="กรอก admin หรือ director" required>
+                    <label for="username" data-i18n="usernameLabel">ชื่อผู้ใช้งาน (Username)</label>
+                    <input type="text" id="username" data-i18n-placeholder="usernamePlaceholder" placeholder="กรอก admin หรือ director" required>
                 </div>
                 <div class="input-group">
-                    <label for="password">รหัสผ่าน (Password)</label>
-                    <input type="password" id="password" placeholder="กรอกรหัสผ่านเข้าใช้งาน" required>
+                    <label for="password" data-i18n="passwordLabel">รหัสผ่าน (Password)</label>
+                    <input type="password" id="password" data-i18n-placeholder="passwordPlaceholder" placeholder="กรอกรหัสผ่านเข้าใช้งาน" required>
                 </div>
-                <button type="submit" id="loginBtn">เข้าสู่ระบบฐานข้อมูล</button>
-                <div id="loginError" class="error-msg">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>
+                <button type="submit" id="loginBtn" data-i18n="loginBtn">เข้าสู่ระบบฐานข้อมูล</button>
+                <div id="loginError" class="error-msg" data-i18n="loginError">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>
             </form>
-            <div class="role-hint">
+            <div class="role-hint" id="roleHintBox">
                 <strong>ระดับสิทธิ์การเข้าใช้งานระบบ:</strong><br>
                 • <b>เจ้าหน้าที่บุคลากร (admin):</b> เพิ่ม / แก้ไข / ลบ / นำเข้าข้อมูล<br>
                 • <b>ผู้บริหาร / หัวหน้าแผนก (director):</b> ดูข้อมูล / ค้นหา / พิมพ์ / Export
@@ -992,16 +1038,22 @@
             <div class="brand-area">
                 <div class="brand-icon">🎓</div>
                 <div class="brand-text">
-                    <h2>ฐานข้อมูลบุคลากร</h2>
-                    <p>ทะเบียนประวัติอัตรากำลัง แยกตามฝ่ายงาน แผนกวิชา และปีงบประมาณเกษียณอายุราชการ</p>
+                    <h2 data-i18n="appTitle">ฐานข้อมูลบุคลากร</h2>
+                    <p data-i18n="appSubtitle">ทะเบียนประวัติอัตรากำลัง แยกตามฝ่ายงาน แผนกวิชา และปีงบประมาณเกษียณอายุราชการ</p>
                 </div>
             </div>
             <div class="header-actions">
+                <!-- ปุ่มสลับ 3 ภาษาบนแถบหัวเว็บ -->
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" data-lang="th" onclick="setLanguage('th')">🇹🇭 ไทย</button>
+                    <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">🇬🇧 EN</button>
+                    <button type="button" class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">🇨🇳 中文</button>
+                </div>
                 <span class="role-badge" id="roleDisplay">สิทธิ์: Admin</span>
-                <button class="btn-top btn-summary" onclick="openSummaryModal()">📊 รายงานสรุปอัตรากำลัง</button>
-                <button class="btn-top btn-log" onclick="openLogsModal()">📜 ประวัติแก้ไข</button>
-                <button class="btn-top btn-pass admin-only" onclick="openPassModal()">🔑 เปลี่ยนรหัสผ่าน</button>
-                <button class="btn-top btn-logout" onclick="logout()">ออกจากระบบ</button>
+                <button class="btn-top btn-summary" onclick="openSummaryModal()" data-i18n="btnSummary">📊 รายงานสรุปอัตรากำลัง</button>
+                <button class="btn-top btn-log" onclick="openLogsModal()" data-i18n="btnLogs">📜 ประวัติแก้ไข</button>
+                <button class="btn-top btn-pass admin-only" onclick="openPassModal()" data-i18n="btnPass">🔑 เปลี่ยนรหัสผ่าน</button>
+                <button class="btn-top btn-logout" onclick="logout()" data-i18n="btnLogout">ออกจากระบบ</button>
             </div>
         </div>
 
@@ -1012,12 +1064,12 @@
             <!-- ================= VIEW 1: ศูนย์รวม 4 ฝ่ายงาน (DIVISION PORTAL) ================= -->
             <div id="portalView">
                 <div class="portal-header">
-                    <h2>ศูนย์รวมข้อมูลบุคลากรแยกตาม 4 ฝ่ายงาน (Division Portal)</h2>
-                    <p>กรุณาเลือกฝ่ายงานที่ต้องการเข้าใช้งานเพื่อจัดการข้อมูลและตรวจสอบอัตรากำลัง</p>
+                    <h2 data-i18n="portalTitle">ศูนย์รวมข้อมูลบุคลากรแยกตาม 4 ฝ่ายงาน (Division Portal)</h2>
+                    <p data-i18n="portalSubtitle">กรุณาเลือกฝ่ายงานที่ต้องการเข้าใช้งานเพื่อจัดการข้อมูลและตรวจสอบอัตรากำลัง</p>
                     <div class="portal-import-wrap admin-only">
-                        <button type="button" class="btn-tool btn-import" onclick="document.getElementById('excelFileInput').click()">📤 นำเข้าข้อมูลจาก Excel (ทั้งวิทยาลัย)</button>
-                        <button type="button" class="btn-tool btn-template" onclick="downloadExcelTemplate()">📄 ดาวน์โหลดต้นแบบ Excel</button>
-                        <button type="button" class="btn-tool btn-backup" onclick="backupFullDatabase()">💾 สำรองข้อมูลทั้งฐานข้อมูล</button>
+                        <button type="button" class="btn-tool btn-import" onclick="document.getElementById('excelFileInput').click()" data-i18n="btnImportAll">📤 นำเข้าข้อมูลจาก Excel (ทั้งวิทยาลัย)</button>
+                        <button type="button" class="btn-tool btn-template" onclick="downloadExcelTemplate()" data-i18n="btnTemplate">📄 ดาวน์โหลดต้นแบบ Excel</button>
+                        <button type="button" class="btn-tool btn-backup" onclick="backupFullDatabase()" data-i18n="btnBackupFull">💾 สำรองข้อมูลทั้งฐานข้อมูล</button>
                     </div>
                 </div>
 
@@ -1027,21 +1079,21 @@
                         <div class="portal-card-top">
                             <div class="portal-icon">🏛️</div>
                             <div>
-                                <h3 class="portal-title">ฝ่ายบริหารทรัพยากร</h3>
+                                <h3 class="portal-title" data-i18n="divResourceTitle">ฝ่ายบริหารทรัพยากร</h3>
                                 <div class="portal-tags">
-                                    <span class="portal-tag">งานบริหาร</span>
-                                    <span class="portal-tag">งานบุคคล</span>
-                                    <span class="portal-tag">งานพัสดุ</span>
-                                    <span class="portal-tag">นักการภารโรง</span>
+                                    <span class="portal-tag" data-i18n="tagAdmin">งานบริหาร</span>
+                                    <span class="portal-tag" data-i18n="tagHR">งานบุคคล</span>
+                                    <span class="portal-tag" data-i18n="tagSupply">งานพัสดุ</span>
+                                    <span class="portal-tag" data-i18n="tagFacility">นักการภารโรง</span>
                                 </div>
                             </div>
                         </div>
                         <div class="portal-card-bottom">
                             <div>
-                                <div class="portal-count-label">บุคลากรทั้งหมด</div>
+                                <div class="portal-count-label" data-i18n="totalStaffLabel">บุคลากรทั้งหมด</div>
                                 <div class="portal-count-num" id="countDivResource">0 คน</div>
                             </div>
-                            <button class="btn-enter-div" onclick="openDivisionView('ฝ่ายบริหารทรัพยากร')">เข้าสู่ฝ่ายงาน ➔</button>
+                            <button class="btn-enter-div" onclick="openDivisionView('ฝ่ายบริหารทรัพยากร')" data-i18n="btnEnterDiv">เข้าสู่ฝ่ายงาน ➔</button>
                         </div>
                     </div>
 
@@ -1050,21 +1102,21 @@
                         <div class="portal-card-top">
                             <div class="portal-icon">📚</div>
                             <div>
-                                <h3 class="portal-title">ฝ่ายวิชาการ</h3>
+                                <h3 class="portal-title" data-i18n="divAcademicTitle">ฝ่ายวิชาการ</h3>
                                 <div class="portal-tags">
-                                    <span class="portal-tag">แผนกวิชา</span>
-                                    <span class="portal-tag">งานหลักสูตร</span>
-                                    <span class="portal-tag">งานทะเบียน</span>
-                                    <span class="portal-tag">งานวัดผล</span>
+                                    <span class="portal-tag" data-i18n="tagDept">แผนกวิชา</span>
+                                    <span class="portal-tag" data-i18n="tagCurriculum">งานหลักสูตร</span>
+                                    <span class="portal-tag" data-i18n="tagReg">งานทะเบียน</span>
+                                    <span class="portal-tag" data-i18n="tagEval">งานวัดผล</span>
                                 </div>
                             </div>
                         </div>
                         <div class="portal-card-bottom">
                             <div>
-                                <div class="portal-count-label">บุคลากรทั้งหมด</div>
+                                <div class="portal-count-label" data-i18n="totalStaffLabel">บุคลากรทั้งหมด</div>
                                 <div class="portal-count-num" id="countDivAcademic">0 คน</div>
                             </div>
-                            <button class="btn-enter-div" onclick="openDivisionView('ฝ่ายวิชาการ')">เข้าสู่ฝ่ายงาน ➔</button>
+                            <button class="btn-enter-div" onclick="openDivisionView('ฝ่ายวิชาการ')" data-i18n="btnEnterDiv">เข้าสู่ฝ่ายงาน ➔</button>
                         </div>
                     </div>
 
@@ -1073,21 +1125,21 @@
                         <div class="portal-card-top">
                             <div class="portal-icon">🎓</div>
                             <div>
-                                <h3 class="portal-title">ฝ่ายพัฒนากิจการนักเรียนนักศึกษา</h3>
+                                <h3 class="portal-title" data-i18n="divStudentTitle">ฝ่ายพัฒนากิจการนักเรียนนักศึกษา</h3>
                                 <div class="portal-tags">
-                                    <span class="portal-tag">งานกิจกรรม</span>
-                                    <span class="portal-tag">งานปกครอง</span>
-                                    <span class="portal-tag">งานแนะแนว</span>
-                                    <span class="portal-tag">งานสวัสดิการ</span>
+                                    <span class="portal-tag" data-i18n="tagActivity">งานกิจกรรม</span>
+                                    <span class="portal-tag" data-i18n="tagDiscipline">งานปกครอง</span>
+                                    <span class="portal-tag" data-i18n="tagGuidance">งานแนะแนว</span>
+                                    <span class="portal-tag" data-i18n="tagWelfare">งานสวัสดิการ</span>
                                 </div>
                             </div>
                         </div>
                         <div class="portal-card-bottom">
                             <div>
-                                <div class="portal-count-label">บุคลากรทั้งหมด</div>
+                                <div class="portal-count-label" data-i18n="totalStaffLabel">บุคลากรทั้งหมด</div>
                                 <div class="portal-count-num" id="countDivStudent">0 คน</div>
                             </div>
-                            <button class="btn-enter-div" onclick="openDivisionView('ฝ่ายพัฒนากิจการนักเรียนนักศึกษา')">เข้าสู่ฝ่ายงาน ➔</button>
+                            <button class="btn-enter-div" onclick="openDivisionView('ฝ่ายพัฒนากิจการนักเรียนนักศึกษา')" data-i18n="btnEnterDiv">เข้าสู่ฝ่ายงาน ➔</button>
                         </div>
                     </div>
 
@@ -1096,28 +1148,28 @@
                         <div class="portal-card-top">
                             <div class="portal-icon">🤝</div>
                             <div>
-                                <h3 class="portal-title">ฝ่ายแผนงานและความร่วมมือ</h3>
+                                <h3 class="portal-title" data-i18n="divPlanTitle">ฝ่ายแผนงานและความร่วมมือ</h3>
                                 <div class="portal-tags">
-                                    <span class="portal-tag">งานแผนงาน</span>
-                                    <span class="portal-tag">งานวิจัย</span>
-                                    <span class="portal-tag">งานความร่วมมือ</span>
-                                    <span class="portal-tag">ศูนย์ข้อมูล</span>
+                                    <span class="portal-tag" data-i18n="tagPlanning">งานแผนงาน</span>
+                                    <span class="portal-tag" data-i18n="tagResearch">งานวิจัย</span>
+                                    <span class="portal-tag" data-i18n="tagCoop">งานความร่วมมือ</span>
+                                    <span class="portal-tag" data-i18n="tagDataCenter">ศูนย์ข้อมูล</span>
                                 </div>
                             </div>
                         </div>
                         <div class="portal-card-bottom">
                             <div>
-                                <div class="portal-count-label">บุคลากรทั้งหมด</div>
+                                <div class="portal-count-label" data-i18n="totalStaffLabel">บุคลากรทั้งหมด</div>
                                 <div class="portal-count-num" id="countDivPlan">0 คน</div>
                             </div>
-                            <button class="btn-enter-div" onclick="openDivisionView('ฝ่ายแผนงานและความร่วมมือ')">เข้าสู่ฝ่ายงาน ➔</button>
+                            <button class="btn-enter-div" onclick="openDivisionView('ฝ่ายแผนงานและความร่วมมือ')" data-i18n="btnEnterDiv">เข้าสู่ฝ่ายงาน ➔</button>
                         </div>
                     </div>
                 </div>
 
                 <div class="portal-all-wrap">
                     <button class="btn-view-all" onclick="openDivisionView('ALL')">
-                        📊 ดูภาพรวมบุคลากรทุกฝ่าย (<span id="countDivAll">ทั้งหมด 0 คน</span>)
+                        📊 <span data-i18n="btnViewAll">ดูภาพรวมบุคลากรทุกฝ่าย</span> (<span id="countDivAll">ทั้งหมด 0 คน</span>)
                     </button>
                 </div>
             </div>
@@ -1126,7 +1178,7 @@
             <div id="detailView" class="hidden">
                 <!-- แถบปุ่มกลับหน้าเลือกฝ่ายงาน -->
                 <div class="sub-nav-bar">
-                    <button type="button" class="btn-back-portal" onclick="backToPortal()">⬅ กลับหน้าเลือก 4 ฝ่ายงาน</button>
+                    <button type="button" class="btn-back-portal" onclick="backToPortal()" data-i18n="btnBackPortal">⬅ กลับหน้าเลือก 4 ฝ่ายงาน</button>
                     <div class="active-div-title" id="activeDivisionTitle">📂 ข้อมูลบุคลากร</div>
                 </div>
 
@@ -1134,28 +1186,28 @@
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-info">
-                            <div class="stat-label">บุคลากรในส่วนนี้</div>
+                            <div class="stat-label" data-i18n="statScopeTotal">บุคลากรในส่วนนี้</div>
                             <div class="stat-num" id="statTotal">0 คน</div>
                         </div>
                         <div class="stat-icon">👥</div>
                     </div>
                     <div class="stat-card green">
                         <div class="stat-info">
-                            <div class="stat-label">ผู้บริหารและข้าราชการครู</div>
+                            <div class="stat-label" data-i18n="statGovLabel">ผู้บริหารและข้าราชการครู</div>
                             <div class="stat-num" id="statGov">0 คน</div>
                         </div>
                         <div class="stat-icon">🏛️</div>
                     </div>
                     <div class="stat-card blue">
                         <div class="stat-info">
-                            <div class="stat-label">พนักงานราชการ / อัตราจ้าง / ลูกจ้าง</div>
+                            <div class="stat-label" data-i18n="statTempLabel">พนักงานราชการ / อัตราจ้าง / ลูกจ้าง</div>
                             <div class="stat-num" id="statTemp">0 คน</div>
                         </div>
                         <div class="stat-icon">📋</div>
                     </div>
                     <div class="stat-card orange" onclick="toggleRetireFilter()" title="คลิกเพื่อกรองดูรายชื่อผู้ใกล้เกษียณ">
                         <div class="stat-info">
-                            <div class="stat-label">ใกล้เกษียณ (ภายใน 2 ปีงบฯ)</div>
+                            <div class="stat-label" data-i18n="statRetireLabel">ใกล้เกษียณ (ภายใน 2 ปีงบฯ)</div>
                             <div class="stat-num" id="statRetire" style="color: #b45309;">0 คน</div>
                         </div>
                         <div class="stat-icon">⏳</div>
@@ -1167,18 +1219,18 @@
                     <div class="form-title">
                         <span id="formTitleText">➕ เพิ่มข้อมูลบุคลากรใหม่</span>
                         <div class="form-actions-top">
-                            <button type="button" class="btn-tool btn-backup" onclick="backupFullDatabase()">💾 สำรองฐานข้อมูล</button>
-                            <button type="button" class="btn-tool btn-template" onclick="downloadExcelTemplate()">📄 ต้นแบบ Excel</button>
-                            <button type="button" class="btn-tool btn-import" onclick="document.getElementById('excelFileInput').click()">📤 นำเข้าจากไฟล์ Excel</button>
+                            <button type="button" class="btn-tool btn-backup" onclick="backupFullDatabase()" data-i18n="btnBackupShort">💾 สำรองฐานข้อมูล</button>
+                            <button type="button" class="btn-tool btn-template" onclick="downloadExcelTemplate()" data-i18n="btnTemplateShort">📄 ต้นแบบ Excel</button>
+                            <button type="button" class="btn-tool btn-import" onclick="document.getElementById('excelFileInput').click()" data-i18n="btnImportShort">📤 นำเข้าจากไฟล์ Excel</button>
                         </div>
                     </div>
                     <form id="employeeForm" class="form-grid">
                         <input type="hidden" id="editId">
-                        <input type="text" id="pos_number" placeholder="เลขที่ตำแหน่ง (เช่น 12345)">
-                        <input type="text" id="name" placeholder="คำนำหน้า ชื่อ-นามสกุล *" required>
+                        <input type="text" id="pos_number" data-i18n-placeholder="phPosNumber" placeholder="เลขที่ตำแหน่ง (เช่น 12345)">
+                        <input type="text" id="name" data-i18n-placeholder="phName" placeholder="คำนำหน้า ชื่อ-นามสกุล *" required>
                         
                         <select id="position" required>
-                            <option value="">-- ตำแหน่ง / วิทยฐานะ * --</option>
+                            <option value="" data-i18n="optPosition">-- ตำแหน่ง / วิทยฐานะ * --</option>
                             <option value="ผู้อำนวยการวิทยาลัย">ผู้อำนวยการวิทยาลัย</option>
                             <option value="รองผู้อำนวยการวิทยาลัย">รองผู้อำนวยการวิทยาลัย</option>
                             <option value="ครู เชี่ยวชาญ (คศ.4)">ครู เชี่ยวชาญ (คศ.4)</option>
@@ -1193,7 +1245,7 @@
                         </select>
 
                         <select id="division" required>
-                            <option value="">-- ฝ่ายงานที่สังกัด * --</option>
+                            <option value="" data-i18n="optDivision">-- ฝ่ายงานที่สังกัด * --</option>
                             <option value="ฝ่ายบริหารทรัพยากร">ฝ่ายบริหารทรัพยากร</option>
                             <option value="ฝ่ายวิชาการ">ฝ่ายวิชาการ</option>
                             <option value="ฝ่ายพัฒนากิจการนักเรียนนักศึกษา">ฝ่ายพัฒนากิจการนักเรียนนักศึกษา</option>
@@ -1201,7 +1253,7 @@
                         </select>
 
                         <select id="department" required>
-                            <option value="">-- แผนกวิชา / งาน * --</option>
+                            <option value="" data-i18n="optDepartment">-- แผนกวิชา / งาน * --</option>
                             <option value="แผนกการบัญชี">แผนกการบัญชี</option>
                             <option value="แผนกเทคโนโลยีสารสนเทศ">แผนกเทคโนโลยีสารสนเทศ</option>
                             <option value="แผนกสามัญสัมพันธ์">แผนกสามัญสัมพันธ์</option>
@@ -1216,7 +1268,7 @@
                         </select>
 
                         <select id="education">
-                            <option value="">-- วุฒิการศึกษาสูงสุด --</option>
+                            <option value="" data-i18n="optEducation">-- วุฒิการศึกษาสูงสุด --</option>
                             <option value="ปริญญาเอก">ปริญญาเอก</option>
                             <option value="ปริญญาโท">ปริญญาโท</option>
                             <option value="ปริญญาตรี">ปริญญาตรี</option>
@@ -1233,21 +1285,21 @@
                             <option value="ลาคลอด / ลากิจยาว">สถานะ: ลาคลอด / ลากิจยาว</option>
                         </select>
 
-                        <input type="text" id="phone" placeholder="เบอร์โทรศัพท์ (เช่น 0812345678)" maxlength="10" required>
+                        <input type="text" id="phone" data-i18n-placeholder="phPhone" placeholder="เบอร์โทรศัพท์ (เช่น 0812345678)" maxlength="10" required>
                         
                         <div class="btn-group">
-                            <button type="submit" id="submitBtn" class="btn-add">บันทึกข้อมูล</button>
-                            <button type="button" id="cancelEditBtn" class="btn-cancel hidden" onclick="cancelEdit()">ยกเลิก</button>
+                            <button type="submit" id="submitBtn" class="btn-add" data-i18n="btnSave">บันทึกข้อมูล</button>
+                            <button type="button" id="cancelEditBtn" class="btn-cancel hidden" onclick="cancelEdit()" data-i18n="btnCancel">ยกเลิก</button>
                         </div>
                     </form>
                 </div>
 
                 <!-- แถบค้นหา + ตัวกรอง Dropdown + ปุ่ม Excel / พิมพ์ตาราง -->
                 <div class="toolbar-row">
-                    <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="🔍 ค้นหาชื่อ-นามสกุล, เลขที่ตำแหน่ง, เบอร์โทรศัพท์...">
+                    <input type="text" id="searchInput" onkeyup="filterTable()" data-i18n-placeholder="phSearch" placeholder="🔍 ค้นหาชื่อ-นามสกุล, เลขที่ตำแหน่ง, เบอร์โทรศัพท์...">
                     
                     <select id="filterDivision" onchange="filterTable()">
-                        <option value="">ทุกฝ่ายงาน (4 ฝ่าย)</option>
+                        <option value="" data-i18n="fltAllDiv">ทุกฝ่ายงาน (4 ฝ่าย)</option>
                         <option value="ฝ่ายบริหารทรัพยากร">ฝ่ายบริหารทรัพยากร</option>
                         <option value="ฝ่ายวิชาการ">ฝ่ายวิชาการ</option>
                         <option value="ฝ่ายพัฒนากิจการนักเรียนนักศึกษา">ฝ่ายพัฒนากิจการนักเรียนนักศึกษา</option>
@@ -1255,7 +1307,7 @@
                     </select>
 
                     <select id="filterDepartment" onchange="filterTable()">
-                        <option value="">ทุกแผนกวิชา (10 แผนก)</option>
+                        <option value="" data-i18n="fltAllDept">ทุกแผนกวิชา (10 แผนก)</option>
                         <option value="แผนกการบัญชี">แผนกการบัญชี</option>
                         <option value="แผนกเทคโนโลยีสารสนเทศ">แผนกเทคโนโลยีสารสนเทศ</option>
                         <option value="แผนกสามัญสัมพันธ์">แผนกสามัญสัมพันธ์</option>
@@ -1270,7 +1322,7 @@
                     </select>
 
                     <select id="filterPosition" onchange="filterTable()">
-                        <option value="">ทุกตำแหน่ง / วิทยฐานะ</option>
+                        <option value="" data-i18n="fltAllPos">ทุกตำแหน่ง / วิทยฐานะ</option>
                         <option value="ผู้อำนวยการวิทยาลัย">ผู้อำนวยการวิทยาลัย</option>
                         <option value="รองผู้อำนวยการวิทยาลัย">รองผู้อำนวยการวิทยาลัย</option>
                         <option value="ครู เชี่ยวชาญ (คศ.4)">ครู เชี่ยวชาญ (คศ.4)</option>
@@ -1285,20 +1337,20 @@
                     </select>
 
                     <select id="filterRetireYear" onchange="filterTable()">
-                        <option value="">ทุกปีเกษียณ (พ.ศ.)</option>
+                        <option value="" data-i18n="fltAllRetire">ทุกปีเกษียณ (พ.ศ.)</option>
                     </select>
 
                     <select id="filterStatus" onchange="filterTable()">
-                        <option value="">ทุกสถานะการปฏิบัติงาน</option>
+                        <option value="" data-i18n="fltAllStatus">ทุกสถานะการปฏิบัติงาน</option>
                         <option value="ปฏิบัติงานปกติ">ปฏิบัติงานปกติ</option>
                         <option value="ลาศึกษาต่อ">ลาศึกษาต่อ</option>
                         <option value="ช่วยราชการ">ช่วยราชการ</option>
                         <option value="ลาคลอด / ลากิจยาว">ลาคลอด / ลากิจยาว</option>
                     </select>
 
-                    <button type="button" id="retireFilterBtn" class="btn-tool btn-retire-filter" onclick="toggleRetireFilter()">⏳ ใกล้เกษียณ</button>
-                    <button type="button" class="btn-tool btn-reset-filter" onclick="resetFilters()" title="ล้างค่าการค้นหาทั้งหมด">🔄 ล้างตัวกรอง</button>
-                    <button type="button" class="btn-tool btn-print-list" onclick="printFilteredTable()">🖨️ พิมพ์ตารางรายชื่อ</button>
+                    <button type="button" id="retireFilterBtn" class="btn-tool btn-retire-filter" onclick="toggleRetireFilter()" data-i18n="btnRetireFilter">⏳ ใกล้เกษียณ</button>
+                    <button type="button" class="btn-tool btn-reset-filter" onclick="resetFilters()" data-i18n="btnResetFilter">🔄 ล้างตัวกรอง</button>
+                    <button type="button" class="btn-tool btn-print-list" onclick="printFilteredTable()" data-i18n="btnPrintList">🖨️ พิมพ์ตารางรายชื่อ</button>
                     <button type="button" class="btn-tool btn-excel" onclick="exportToExcel()">📥 Excel</button>
                 </div>
 
@@ -1307,14 +1359,14 @@
                     <table>
                         <thead>
                             <tr>
-                                <th>เลขที่ตำแหน่ง</th>
-                                <th>ชื่อ-นามสกุล</th>
-                                <th>ตำแหน่ง / วิทยฐานะ</th>
-                                <th>ฝ่ายงาน / แผนกวิชา</th>
-                                <th>วุฒิฯ / ปีเกษียณ</th>
-                                <th>สถานะ</th>
-                                <th>เบอร์โทรศัพท์</th>
-                                <th>จัดการ</th>
+                                <th data-i18n="thPosNo">เลขที่ตำแหน่ง</th>
+                                <th data-i18n="thName">ชื่อ-นามสกุล</th>
+                                <th data-i18n="thPosition">ตำแหน่ง / วิทยฐานะ</th>
+                                <th data-i18n="thDivDept">ฝ่ายงาน / แผนกวิชา</th>
+                                <th data-i18n="thEduRetire">วุฒิฯ / ปีเกษียณ</th>
+                                <th data-i18n="thStatus">สถานะ</th>
+                                <th data-i18n="thPhone">เบอร์โทรศัพท์</th>
+                                <th data-i18n="thManage">จัดการ</th>
                             </tr>
                         </thead>
                         <tbody id="employeeTable">
@@ -1330,18 +1382,18 @@
     <div id="importChoiceModal" class="modal-bg hidden">
         <div class="modal-card" style="max-width: 480px; border-top: 5px solid #4f46e5;">
             <div class="modal-header">
-                <h3 style="margin: 0; color: #1e3a8a;">📤 ตรวจสอบรายการนำเข้าจาก Excel</h3>
+                <h3 style="margin: 0; color: #1e3a8a;" data-i18n="modalImportTitle">📤 ตรวจสอบรายการนำเข้าจาก Excel</h3>
                 <button class="modal-close" onclick="closeImportChoiceModal()">✖</button>
             </div>
             <div id="importChoiceSummary" style="font-size: 14.5px; line-height: 1.6; color: #334155; margin-bottom: 18px;"></div>
             <div style="display: flex; flex-direction: column; gap: 10px;">
-                <button type="button" onclick="executeSmartImport('upsert')" style="padding: 12px; background: linear-gradient(135deg, #4338ca, #4f46e5); color: white; border: none; border-radius: 10px; font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer;">
+                <button type="button" onclick="executeSmartImport('upsert')" style="padding: 12px; background: linear-gradient(135deg, #4338ca, #4f46e5); color: white; border: none; border-radius: 10px; font-family: 'Prompt', 'Noto Sans SC', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer;" data-i18n="btnImportUpsert">
                     🔄 อัปเดตข้อมูลคนเดิม + เพิ่มรายชื่อใหม่ทั้งหมด
                 </button>
-                <button type="button" onclick="executeSmartImport('new_only')" style="padding: 12px; background: #0d9488; color: white; border: none; border-radius: 10px; font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer;">
+                <button type="button" onclick="executeSmartImport('new_only')" style="padding: 12px; background: #0d9488; color: white; border: none; border-radius: 10px; font-family: 'Prompt', 'Noto Sans SC', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer;" data-i18n="btnImportNewOnly">
                     ➕ นำเข้าเฉพาะรายชื่อใหม่ (ข้ามคนที่มีอยู่แล้ว)
                 </button>
-                <button type="button" onclick="closeImportChoiceModal()" class="btn-cancel" style="padding: 10px;">ยกเลิกการนำเข้า</button>
+                <button type="button" onclick="closeImportChoiceModal()" class="btn-cancel" style="padding: 10px;" data-i18n="btnCancel">ยกเลิก</button>
             </div>
         </div>
     </div>
@@ -1350,12 +1402,12 @@
     <div id="summaryModal" class="modal-bg hidden">
         <div class="modal-card">
             <div class="modal-header">
-                <h3 style="margin: 0; color: #1e3a8a;">📊 รายงานสรุปอัตรากำลังบุคลากรภาพรวม</h3>
+                <h3 style="margin: 0; color: #1e3a8a;" data-i18n="modalSummaryTitle">📊 รายงานสรุปอัตรากำลังบุคลากรภาพรวม</h3>
                 <button class="modal-close" onclick="document.getElementById('summaryModal').classList.add('hidden')">✖</button>
             </div>
             <div id="summaryContent">กำลังประมวลผล...</div>
             <div style="margin-top: 16px; text-align: right;">
-                <button type="button" class="btn-tool btn-print-list" onclick="printExecutiveSummary()">🖨️ พิมพ์รายงานสรุป (A4)</button>
+                <button type="button" class="btn-tool btn-print-list" onclick="printExecutiveSummary()" data-i18n="btnPrintSummary">🖨️ พิมพ์รายงานสรุป (A4)</button>
             </div>
         </div>
     </div>
@@ -1364,7 +1416,7 @@
     <div id="logsModal" class="modal-bg hidden">
         <div class="modal-card">
             <div class="modal-header">
-                <h3 style="margin: 0; color: #1e3a8a;">📜 ประวัติการแก้ไขข้อมูลล่าสุด (50 รายการ)</h3>
+                <h3 style="margin: 0; color: #1e3a8a;" data-i18n="modalLogsTitle">📜 ประวัติการแก้ไขข้อมูลล่าสุด (50 รายการ)</h3>
                 <button class="modal-close" onclick="document.getElementById('logsModal').classList.add('hidden')">✖</button>
             </div>
             <div id="logsList" style="font-size: 14px; line-height: 1.7;">กำลังโหลด...</div>
@@ -1375,17 +1427,17 @@
     <div id="passModal" class="modal-bg hidden">
         <div class="modal-card" style="max-width: 420px;">
             <div class="modal-header">
-                <h3 style="margin: 0; color: #1e3a8a;">🔑 เปลี่ยนรหัสผ่านผู้ใช้งาน</h3>
+                <h3 style="margin: 0; color: #1e3a8a;" data-i18n="modalPassTitle">🔑 เปลี่ยนรหัสผ่านผู้ใช้งาน</h3>
                 <button class="modal-close" onclick="document.getElementById('passModal').classList.add('hidden')">✖</button>
             </div>
-            <label style="font-size: 13.5px; color: #334155; font-weight: 600; display: block; margin-bottom: 6px;">เลือกบัญชีที่ต้องการเปลี่ยนรหัสผ่าน:</label>
-            <select id="targetRoleSelect" style="width:100%; padding:10px 12px; margin-bottom:14px; border:1.5px solid #cbd5e1; border-radius:9px; background:white; font-size:14.5px; font-family:'Sarabun',sans-serif;">
+            <label style="font-size: 13.5px; color: #334155; font-weight: 600; display: block; margin-bottom: 6px;" data-i18n="lblSelectAccount">เลือกบัญชีที่ต้องการเปลี่ยนรหัสผ่าน:</label>
+            <select id="targetRoleSelect" style="width:100%; padding:10px 12px; margin-bottom:14px; border:1.5px solid #cbd5e1; border-radius:9px; background:white; font-size:14.5px; font-family:'Sarabun', 'Noto Sans SC', sans-serif;">
                 <option value="admin">บัญชีผู้ดูแลระบบ (admin)</option>
                 <option value="director">บัญชีผู้บริหาร / หัวหน้าแผนก (director)</option>
             </select>
-            <label style="font-size: 13.5px; color: #334155; font-weight: 600; display: block; margin-bottom: 6px;">รหัสผ่านใหม่:</label>
-            <input type="password" id="newPasswordInput" placeholder="กรอกรหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)" style="width:100%; padding:10px 12px; margin-bottom:16px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:14.5px; font-family:'Sarabun',sans-serif;">
-            <button onclick="submitNewPassword()" class="btn-add" style="width:100%; padding: 11px;">บันทึกรหัสผ่านใหม่</button>
+            <label style="font-size: 13.5px; color: #334155; font-weight: 600; display: block; margin-bottom: 6px;" data-i18n="lblNewPass">รหัสผ่านใหม่:</label>
+            <input type="password" id="newPasswordInput" data-i18n-placeholder="phNewPass" placeholder="กรอกรหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)" style="width:100%; padding:10px 12px; margin-bottom:16px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:14.5px; font-family:'Sarabun', 'Noto Sans SC', sans-serif;">
+            <button onclick="submitNewPassword()" class="btn-add" style="width:100%; padding: 11px;" data-i18n="btnSaveNewPass">บันทึกรหัสผ่านใหม่</button>
         </div>
     </div>
 
@@ -1393,13 +1445,13 @@
     <div id="logoutModal" class="modal-bg hidden">
         <div class="modal-card" style="max-width: 390px; text-align: center; padding: 30px 24px; border-top: 5px solid #e11d48;">
             <div style="width: 60px; height: 60px; margin: 0 auto 14px; background: #ffe4e6; color: #e11d48; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px;">🚪</div>
-            <h3 style="margin: 0 0 8px; color: #0f172a; font-size: 20px;">ยืนยันการออกจากระบบ?</h3>
-            <p style="margin: 0 0 22px; color: #64748b; font-size: 14.5px; line-height: 1.5;">
+            <h3 style="margin: 0 0 8px; color: #0f172a; font-size: 20px;" data-i18n="modalLogoutTitle">ยืนยันการออกจากระบบ?</h3>
+            <p style="margin: 0 0 22px; color: #64748b; font-size: 14.5px; line-height: 1.5;" data-i18n="modalLogoutDesc">
                 คุณต้องการออกจากระบบสารสนเทศฐานข้อมูลบุคลากรใช่หรือไม่?
             </p>
             <div style="display: flex; gap: 10px;">
-                <button type="button" onclick="closeLogoutModal()" class="btn-cancel" style="flex: 1; padding: 11px;">ยกเลิก</button>
-                <button type="button" onclick="confirmLogout()" style="flex: 1; padding: 11px; background: linear-gradient(135deg, #e11d48, #be123c); color: white; border: none; border-radius: 9px; font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: 0 2px 8px rgba(225, 29, 72, 0.25);">ออกจากระบบ</button>
+                <button type="button" onclick="closeLogoutModal()" class="btn-cancel" style="flex: 1; padding: 11px;" data-i18n="btnCancel">ยกเลิก</button>
+                <button type="button" onclick="confirmLogout()" style="flex: 1; padding: 11px; background: linear-gradient(135deg, #e11d48, #be123c); color: white; border: none; border-radius: 9px; font-family: 'Prompt', 'Noto Sans SC', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: 0 2px 8px rgba(225, 29, 72, 0.25);" data-i18n="btnLogout">ออกจากระบบ</button>
             </div>
         </div>
     </div>
@@ -1419,8 +1471,359 @@
         let selectedDivision = '';
         let filterRetireOnly = false;
         let userRole = 'admin';
+        let currentLang = localStorage.getItem('college_hr_lang') || 'th';
+
+        // พจนานุกรม 3 ภาษา (ไทย / อังกฤษ / จีน)
+        const I18N = {
+            th: {
+                loginTitle: 'ระบบสารสนเทศงานบุคลากร',
+                loginSubtitle: 'ฐานข้อมูลบุคลากรทางการศึกษา แยกตาม 4 ฝ่ายงาน',
+                usernameLabel: 'ชื่อผู้ใช้งาน (Username)',
+                usernamePlaceholder: 'กรอก admin หรือ director',
+                passwordLabel: 'รหัสผ่าน (Password)',
+                passwordPlaceholder: 'กรอกรหัสผ่านเข้าใช้งาน',
+                loginBtn: 'เข้าสู่ระบบฐานข้อมูล',
+                loginChecking: 'กำลังตรวจสอบ... (รอสักครู่)',
+                loginError: 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง',
+                roleHintHtml: '<strong>ระดับสิทธิ์การเข้าใช้งานระบบ:</strong><br>• <b>เจ้าหน้าที่บุคลากร (admin):</b> เพิ่ม / แก้ไข / ลบ / นำเข้าข้อมูล<br>• <b>ผู้บริหาร / หัวหน้าแผนก (director):</b> ดูข้อมูล / ค้นหา / พิมพ์ / Export',
+                appTitle: 'ฐานข้อมูลบุคลากร',
+                appSubtitle: 'ทะเบียนประวัติอัตรากำลัง แยกตามฝ่ายงาน แผนกวิชา และปีงบประมาณเกษียณอายุราชการ',
+                roleAdmin: '🛡️ สิทธิ์: เจ้าหน้าที่ดูแลระบบ (Admin)',
+                roleViewer: '👁️ สิทธิ์: ผู้บริหาร (ดูข้อมูลอย่างเดียว)',
+                btnSummary: '📊 รายงานสรุปอัตรากำลัง',
+                btnLogs: '📜 ประวัติแก้ไข',
+                btnPass: '🔑 เปลี่ยนรหัสผ่าน',
+                btnLogout: 'ออกจากระบบ',
+                portalTitle: 'ศูนย์รวมข้อมูลบุคลากรแยกตาม 4 ฝ่ายงาน (Division Portal)',
+                portalSubtitle: 'กรุณาเลือกฝ่ายงานที่ต้องการเข้าใช้งานเพื่อจัดการข้อมูลและตรวจสอบอัตรากำลัง',
+                btnImportAll: '📤 นำเข้าข้อมูลจาก Excel (ทั้งวิทยาลัย)',
+                btnTemplate: '📄 ดาวน์โหลดต้นแบบ Excel',
+                btnBackupFull: '💾 สำรองข้อมูลทั้งฐานข้อมูล',
+                divResourceTitle: 'ฝ่ายบริหารทรัพยากร',
+                divAcademicTitle: 'ฝ่ายวิชาการ',
+                divStudentTitle: 'ฝ่ายพัฒนากิจการนักเรียนนักศึกษา',
+                divPlanTitle: 'ฝ่ายแผนงานและความร่วมมือ',
+                tagAdmin: 'งานบริหาร', tagHR: 'งานบุคคล', tagSupply: 'งานพัสดุ', tagFacility: 'นักการภารโรง',
+                tagDept: 'แผนกวิชา', tagCurriculum: 'งานหลักสูตร', tagReg: 'งานทะเบียน', tagEval: 'งานวัดผล',
+                tagActivity: 'งานกิจกรรม', tagDiscipline: 'งานปกครอง', tagGuidance: 'งานแนะแนว', tagWelfare: 'งานสวัสดิการ',
+                tagPlanning: 'งานแผนงาน', tagResearch: 'งานวิจัย', tagCoop: 'งานความร่วมมือ', tagDataCenter: 'ศูนย์ข้อมูล',
+                totalStaffLabel: 'บุคลากรทั้งหมด',
+                btnEnterDiv: 'เข้าสู่ฝ่ายงาน ➔',
+                btnViewAll: 'ดูภาพรวมบุคลากรทุกฝ่าย',
+                allPrefix: 'ทั้งหมด',
+                unitPerson: 'คน',
+                btnBackPortal: '⬅ กลับหน้าเลือก 4 ฝ่ายงาน',
+                allDivTitle: '📊 ภาพรวมบุคลากรทุกฝ่ายงาน (ทั้งวิทยาลัย)',
+                statScopeTotal: 'บุคลากรในส่วนนี้',
+                statGovLabel: 'ผู้บริหารและข้าราชการครู',
+                statTempLabel: 'พนักงานราชการ / อัตราจ้าง / ลูกจ้าง',
+                statRetireLabel: 'ใกล้เกษียณ (ภายใน 2 ปีงบฯ)',
+                formAddTitle: '➕ เพิ่มข้อมูลบุคลากรใหม่',
+                formEditTitle: '✏️ กำลังแก้ไขข้อมูล:',
+                btnBackupShort: '💾 สำรองฐานข้อมูล',
+                btnTemplateShort: '📄 ต้นแบบ Excel',
+                btnImportShort: '📤 นำเข้าจากไฟล์ Excel',
+                phPosNumber: 'เลขที่ตำแหน่ง (เช่น 12345)',
+                phName: 'คำนำหน้า ชื่อ-นามสกุล *',
+                optPosition: '-- ตำแหน่ง / วิทยฐานะ * --',
+                optDivision: '-- ฝ่ายงานที่สังกัด * --',
+                optDepartment: '-- แผนกวิชา / งาน * --',
+                optEducation: '-- วุฒิการศึกษาสูงสุด --',
+                phPhone: 'เบอร์โทรศัพท์ (เช่น 0812345678)',
+                btnSave: 'บันทึกข้อมูล',
+                btnUpdate: 'อัปเดตข้อมูล',
+                btnCancel: 'ยกเลิก',
+                phSearch: '🔍 ค้นหาชื่อ-นามสกุล, เลขที่ตำแหน่ง, เบอร์โทรศัพท์...',
+                fltAllDiv: 'ทุกฝ่ายงาน (4 ฝ่าย)',
+                fltAllDept: 'ทุกแผนกวิชา (10 แผนก)',
+                fltAllPos: 'ทุกตำแหน่ง / วิทยฐานะ',
+                fltAllRetire: 'ทุกปีเกษียณ (พ.ศ.)',
+                fltAllStatus: 'ทุกสถานะการปฏิบัติงาน',
+                btnRetireFilter: '⏳ ใกล้เกษียณ',
+                btnResetFilter: '🔄 ล้างตัวกรอง',
+                btnPrintList: '🖨️ พิมพ์ตารางรายชื่อ',
+                thPosNo: 'เลขที่ตำแหน่ง',
+                thName: 'ชื่อ-นามสกุล',
+                thPosition: 'ตำแหน่ง / วิทยฐานะ',
+                thDivDept: 'ฝ่ายงาน / แผนกวิชา',
+                thEduRetire: 'วุฒิฯ / ปีเกษียณ',
+                thStatus: 'สถานะ',
+                thPhone: 'เบอร์โทรศัพท์',
+                thManage: 'จัดการ',
+                btnEdit: 'แก้ไข',
+                btnDel: 'ลบ',
+                noData: 'ไม่พบข้อมูลบุคลากรตามเงื่อนไขที่เลือก',
+                eduPrefix: 'วุฒิฯ:',
+                retirePrefix: 'เกษียณ:',
+                soonBadge: '(ใกล้เกษียณ)',
+                modalImportTitle: '📤 ตรวจสอบรายการนำเข้าจาก Excel',
+                btnImportUpsert: '🔄 อัปเดตข้อมูลคนเดิม + เพิ่มรายชื่อใหม่ทั้งหมด',
+                btnImportNewOnly: '➕ นำเข้าเฉพาะรายชื่อใหม่ (ข้ามคนที่มีอยู่แล้ว)',
+                modalSummaryTitle: '📊 รายงานสรุปอัตรากำลังบุคลากรภาพรวม',
+                btnPrintSummary: '🖨️ พิมพ์รายงานสรุป (A4)',
+                modalLogsTitle: '📜 ประวัติการแก้ไขข้อมูลล่าสุด (50 รายการ)',
+                modalPassTitle: '🔑 เปลี่ยนรหัสผ่านผู้ใช้งาน',
+                lblSelectAccount: 'เลือกบัญชีที่ต้องการเปลี่ยนรหัสผ่าน:',
+                lblNewPass: 'รหัสผ่านใหม่:',
+                phNewPass: 'กรอกรหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)',
+                btnSaveNewPass: 'บันทึกรหัสผ่านใหม่',
+                modalLogoutTitle: 'ยืนยันการออกจากระบบ?',
+                modalLogoutDesc: 'คุณต้องการออกจากระบบสารสนเทศฐานข้อมูลบุคลากรใช่หรือไม่?'
+            },
+            en: {
+                loginTitle: 'HR Information System',
+                loginSubtitle: 'Educational Personnel Database across 4 Divisions',
+                usernameLabel: 'Username',
+                usernamePlaceholder: 'Enter admin or director',
+                passwordLabel: 'Password',
+                passwordPlaceholder: 'Enter your password',
+                loginBtn: 'Sign In to Database',
+                loginChecking: 'Verifying... (Please wait)',
+                loginError: 'Invalid username or password',
+                roleHintHtml: '<strong>Access Permission Levels:</strong><br>• <b>HR Officer (admin):</b> Add / Edit / Delete / Import Data<br>• <b>Executive / Head (director):</b> View / Search / Print / Export',
+                appTitle: 'Personnel Database',
+                appSubtitle: 'Staff Registry by Division, Department, and Fiscal Retirement Year',
+                roleAdmin: '🛡️ Role: System Administrator (Admin)',
+                roleViewer: '👁️ Role: Executive / Director (View Only)',
+                btnSummary: '📊 Manpower Summary',
+                btnLogs: '📜 Activity Logs',
+                btnPass: '🔑 Change Password',
+                btnLogout: 'Logout',
+                portalTitle: '4-Division Personnel Portal',
+                portalSubtitle: 'Select a division below to manage records and review manpower statistics',
+                btnImportAll: '📤 Import from Excel (All College)',
+                btnTemplate: '📄 Download Excel Template',
+                btnBackupFull: '💾 Full Database Backup',
+                divResourceTitle: 'Resource Administration Division',
+                divAcademicTitle: 'Academic Affairs Division',
+                divStudentTitle: 'Student Affairs Division',
+                divPlanTitle: 'Planning & Cooperation Division',
+                tagAdmin: 'Administration', tagHR: 'Human Resources', tagSupply: 'Procurement', tagFacility: 'Facilities',
+                tagDept: 'Departments', tagCurriculum: 'Curriculum', tagReg: 'Registration', tagEval: 'Evaluation',
+                tagActivity: 'Activities', tagDiscipline: 'Discipline', tagGuidance: 'Guidance', tagWelfare: 'Welfare',
+                tagPlanning: 'Planning', tagResearch: 'Research', tagCoop: 'Cooperation', tagDataCenter: 'Data Center',
+                totalStaffLabel: 'Total Personnel',
+                btnEnterDiv: 'Enter Division ➔',
+                btnViewAll: 'View All Divisions Overview',
+                allPrefix: 'Total',
+                unitPerson: 'Staff',
+                btnBackPortal: '⬅ Back to 4-Division Portal',
+                allDivTitle: '📊 All-College Personnel Overview',
+                statScopeTotal: 'Personnel in View',
+                statGovLabel: 'Executives & Civil Servant Teachers',
+                statTempLabel: 'Gov. Employees / Contract / Staff',
+                statRetireLabel: 'Retiring Soon (Within 2 Years)',
+                formAddTitle: '➕ Add New Personnel Record',
+                formEditTitle: '✏️ Editing Record:',
+                btnBackupShort: '💾 Backup DB',
+                btnTemplateShort: '📄 Excel Template',
+                btnImportShort: '📤 Import Excel',
+                phPosNumber: 'Position No. (e.g. 12345)',
+                phName: 'Title & Full Name *',
+                optPosition: '-- Position / Academic Standing * --',
+                optDivision: '-- Division * --',
+                optDepartment: '-- Department / Unit * --',
+                optEducation: '-- Highest Education --',
+                phPhone: 'Phone Number (e.g. 0812345678)',
+                btnSave: 'Save Record',
+                btnUpdate: 'Update Record',
+                btnCancel: 'Cancel',
+                phSearch: '🔍 Search name, position no., or phone...',
+                fltAllDiv: 'All Divisions (4)',
+                fltAllDept: 'All Departments (10)',
+                fltAllPos: 'All Positions',
+                fltAllRetire: 'All Retirement Years',
+                fltAllStatus: 'All Work Statuses',
+                btnRetireFilter: '⏳ Retiring Soon',
+                btnResetFilter: '🔄 Reset Filters',
+                btnPrintList: '🖨️ Print Roster',
+                thPosNo: 'Position No.',
+                thName: 'Full Name',
+                thPosition: 'Position / Standing',
+                thDivDept: 'Division / Department',
+                thEduRetire: 'Education / Retire Year',
+                thStatus: 'Status',
+                thPhone: 'Phone Number',
+                thManage: 'Actions',
+                btnEdit: 'Edit',
+                btnDel: 'Delete',
+                noData: 'No personnel records found matching your criteria',
+                eduPrefix: 'Edu:',
+                retirePrefix: 'Retire:',
+                soonBadge: '(Soon)',
+                modalImportTitle: '📤 Review Excel Import Records',
+                btnImportUpsert: '🔄 Update Existing + Add All New Records',
+                btnImportNewOnly: '➕ Import Only New Records (Skip Duplicates)',
+                modalSummaryTitle: '📊 Executive Manpower Summary Report',
+                btnPrintSummary: '🖨️ Print Summary (A4)',
+                modalLogsTitle: '📜 Recent Activity Logs (Last 50)',
+                modalPassTitle: '🔑 Change User Password',
+                lblSelectAccount: 'Select account to update password:',
+                lblNewPass: 'New Password:',
+                phNewPass: 'Enter new password (min 4 characters)',
+                btnSaveNewPass: 'Save New Password',
+                modalLogoutTitle: 'Confirm Logout?',
+                modalLogoutDesc: 'Are you sure you want to sign out of the HR Information System?'
+            },
+            zh: {
+                loginTitle: '人事信息管理系统',
+                loginSubtitle: '教育机构四大部门教职工数据库',
+                usernameLabel: '用户名 (Username)',
+                usernamePlaceholder: '请输入 admin 或 director',
+                passwordLabel: '密码 (Password)',
+                passwordPlaceholder: '请输入登录密码',
+                loginBtn: '登录数据库系统',
+                loginChecking: '正在验证... (请稍候)',
+                loginError: '用户名或密码错误',
+                roleHintHtml: '<strong>系统访问权限说明：</strong><br>• <b>人事管理员 (admin)：</b> 添加 / 修改 / 删除 / 批量导入数据<br>• <b>校领导 / 部门主管 (director)：</b> 查看 / 搜索 / 打印 / 导出报表',
+                appTitle: '教职工数据库',
+                appSubtitle: '按部门、专业系部及退休财政年度分类的人事档案管理',
+                roleAdmin: '🛡️ 权限：系统管理员 (Admin)',
+                roleViewer: '👁️ 权限：校领导 / 主管 (仅查看)',
+                btnSummary: '📊 编制汇总报告',
+                btnLogs: '📜 操作日志',
+                btnPass: '🔑 修改密码',
+                btnLogout: '退出系统',
+                portalTitle: '四大职能部门人事门户 (Division Portal)',
+                portalSubtitle: '请选择要进入的职能部门以管理人事档案及查看编制统计',
+                btnImportAll: '📤 从 Excel 导入 (全校数据)',
+                btnTemplate: '📄 下载 Excel 模板',
+                btnBackupFull: '💾 备份全库数据',
+                divResourceTitle: '资源管理部',
+                divAcademicTitle: '教务部',
+                divStudentTitle: '学生发展事务部',
+                divPlanTitle: '规划与合作部',
+                tagAdmin: '行政管理', tagHR: '人事科', tagSupply: '物资采购', tagFacility: '后勤保障',
+                tagDept: '专业系部', tagCurriculum: '课程建设', tagReg: '学籍注册', tagEval: '教学评估',
+                tagActivity: '学生活动', tagDiscipline: '学生管理', tagGuidance: '心理辅导', tagWelfare: '学生资助',
+                tagPlanning: '发展规划', tagResearch: '科研管理', tagCoop: '校企合作', tagDataCenter: '信息中心',
+                totalStaffLabel: '部门总人数',
+                btnEnterDiv: '进入部门 ➔',
+                btnViewAll: '查看全校所有部门总览',
+                allPrefix: '共',
+                unitPerson: '人',
+                btnBackPortal: '⬅ 返回四大部门选择页',
+                allDivTitle: '📊 全校所有部门教职工总览',
+                statScopeTotal: '当前范围总人数',
+                statGovLabel: '校领导及在编教师',
+                statTempLabel: '聘用制教师 / 合同工 / 职工',
+                statRetireLabel: '即将退休 (2个财年内)',
+                formAddTitle: '➕ 新增教职工档案',
+                formEditTitle: '✏️ 正在编辑档案：',
+                btnBackupShort: '💾 备份数据',
+                btnTemplateShort: '📄 Excel 模板',
+                btnImportShort: '📤 导入 Excel',
+                phPosNumber: '岗位编号 (例如 12345)',
+                phName: '姓名 *',
+                optPosition: '-- 职务 / 职称 * --',
+                optDivision: '-- 所属部门 * --',
+                optDepartment: '-- 所属系部 / 科室 * --',
+                optEducation: '-- 最高学历 --',
+                phPhone: '联系电话 (例如 0812345678)',
+                btnSave: '保存档案',
+                btnUpdate: '更新档案',
+                btnCancel: '取消',
+                phSearch: '🔍 搜索姓名、岗位编号或联系电话...',
+                fltAllDiv: '所有部门 (4个部门)',
+                fltAllDept: '所有专业系部 (10个系部)',
+                fltAllPos: '所有职务 / 职称',
+                fltAllRetire: '所有退休年份',
+                fltAllStatus: '所有在岗状态',
+                btnRetireFilter: '⏳ 即将退休',
+                btnResetFilter: '🔄 重置筛选',
+                btnPrintList: '🖨️ 打印名单',
+                thPosNo: '岗位编号',
+                thName: '姓名',
+                thPosition: '职务 / 职称',
+                thDivDept: '所属部门 / 系部',
+                thEduRetire: '学历 / 退休年份',
+                thStatus: '在岗状态',
+                thPhone: '联系电话',
+                thManage: '操作',
+                btnEdit: '编辑',
+                btnDel: '删除',
+                noData: '未找到符合筛选条件的教职工记录',
+                eduPrefix: '学历:',
+                retirePrefix: '退休:',
+                soonBadge: '(即将退休)',
+                modalImportTitle: '📤 核对 Excel 导入数据',
+                btnImportUpsert: '🔄 覆盖更新已有人员 + 添加所有新人员',
+                btnImportNewOnly: '➕ 仅导入新人员 (跳过重复记录)',
+                modalSummaryTitle: '📊 校领导人事编制汇总报告',
+                btnPrintSummary: '🖨️ 打印汇总报告 (A4)',
+                modalLogsTitle: '📜 最近操作日志 (最新50条)',
+                modalPassTitle: '🔑 修改用户登录密码',
+                lblSelectAccount: '选择要修改密码的账号：',
+                lblNewPass: '新密码：',
+                phNewPass: '请输入新密码 (至少4位字符)',
+                btnSaveNewPass: '保存新密码',
+                modalLogoutTitle: '确认退出系统？',
+                modalLogoutDesc: '您确定要退出人事信息管理系统吗？'
+            }
+        };
+
+        const DIV_NAMES_I18N = {
+            'ฝ่ายบริหารทรัพยากร': { th: 'ฝ่ายบริหารทรัพยากร', en: 'Resource Administration Division', zh: '资源管理部' },
+            'ฝ่ายวิชาการ': { th: 'ฝ่ายวิชาการ', en: 'Academic Affairs Division', zh: '教务部' },
+            'ฝ่ายพัฒนากิจการนักเรียนนักศึกษา': { th: 'ฝ่ายพัฒนากิจการนักเรียนนักศึกษา', en: 'Student Affairs Division', zh: '学生发展事务部' },
+            'ฝ่ายแผนงานและความร่วมมือ': { th: 'ฝ่ายแผนงานและความร่วมมือ', en: 'Planning & Cooperation Division', zh: '规划与合作部' }
+        };
+
+        function getDivLabel(thName) {
+            return (DIV_NAMES_I18N[thName] && DIV_NAMES_I18N[thName][currentLang]) || thName;
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('college_hr_lang', lang);
+            document.documentElement.lang = lang;
+
+            // ไฮไลต์ปุ่มภาษาที่เลือก
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+            });
+
+            const dict = I18N[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key]) el.placeholder = dict[key];
+            });
+
+            document.getElementById('roleHintBox').innerHTML = dict.roleHintHtml;
+
+            // อัปเดตป้ายสิทธิ์ผู้ใช้งาน
+            const roleLabel = document.getElementById('roleDisplay');
+            if (roleLabel) {
+                roleLabel.textContent = (userRole === 'viewer') ? dict.roleViewer : dict.roleAdmin;
+            }
+
+            // อัปเดตหัวข้อฝ่ายที่เปิดอยู่และตัวเลขทั้งหมด
+            if (selectedDivision) {
+                const titleEl = document.getElementById('activeDivisionTitle');
+                titleEl.textContent = (selectedDivision === 'ALL')
+                    ? dict.allDivTitle
+                    : `📂 ${getDivLabel(selectedDivision)}`;
+            }
+
+            const editId = document.getElementById('editId').value;
+            if (!editId) {
+                document.getElementById('formTitleText').textContent = dict.formAddTitle;
+            }
+
+            updatePortalCounts();
+            if (selectedDivision) {
+                updateDashboardStats();
+                filterTable();
+            }
+        }
 
         window.onload = () => {
+            setLanguage(currentLang);
             const token = localStorage.getItem('college_hr_token');
             userRole = localStorage.getItem('college_hr_role') || 'admin';
             if (token) showApp();
@@ -1439,9 +1842,10 @@
         // Login
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            const dict = I18N[currentLang];
             const btn = document.getElementById('loginBtn');
             const errBox = document.getElementById('loginError');
-            btn.textContent = 'กำลังตรวจสอบ... (รอสักครู่)';
+            btn.textContent = dict.loginChecking;
             btn.disabled = true;
             errBox.style.display = 'none';
 
@@ -1462,14 +1866,14 @@
                     userRole = data.role;
                     showApp();
                 } else {
-                    errBox.textContent = data.message || 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';
+                    errBox.textContent = data.message || dict.loginError;
                     errBox.style.display = 'block';
                 }
             } catch (err) {
-                errBox.textContent = 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ กรุณาลองใหม่';
+                errBox.textContent = 'Connection Error';
                 errBox.style.display = 'block';
             } finally {
-                btn.textContent = 'เข้าสู่ระบบฐานข้อมูล';
+                btn.textContent = dict.loginBtn;
                 btn.disabled = false;
             }
         });
@@ -1478,12 +1882,13 @@
             document.getElementById('loginSection').classList.add('hidden');
             document.getElementById('appSection').classList.remove('hidden');
             
+            const dict = I18N[currentLang];
             const roleLabel = document.getElementById('roleDisplay');
             if (userRole === 'viewer') {
-                roleLabel.textContent = '👁️ สิทธิ์: ผู้บริหาร (ดูข้อมูลอย่างเดียว)';
+                roleLabel.textContent = dict.roleViewer;
                 document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
             } else {
-                roleLabel.textContent = '🛡️ สิทธิ์: เจ้าหน้าที่ดูแลระบบ (Admin)';
+                roleLabel.textContent = dict.roleAdmin;
                 document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('hidden'));
             }
             backToPortal();
@@ -1501,6 +1906,7 @@
 
         // เข้าสู่ฝ่ายงานที่เลือก หรือดูภาพรวมทั้งวิทยาลัย ('ALL')
         function openDivisionView(divName) {
+            const dict = I18N[currentLang];
             selectedDivision = divName;
             filterRetireOnly = false;
             document.getElementById('retireFilterBtn').classList.remove('active');
@@ -1515,12 +1921,12 @@
             const titleEl = document.getElementById('activeDivisionTitle');
 
             if (divName === 'ALL') {
-                titleEl.textContent = '📊 ภาพรวมบุคลากรทุกฝ่ายงาน (ทั้งวิทยาลัย)';
+                titleEl.textContent = dict.allDivTitle;
                 filterDivSelect.classList.remove('hidden');
                 filterDivSelect.value = '';
                 formDivSelect.value = '';
             } else {
-                titleEl.textContent = `📂 ${divName}`;
+                titleEl.textContent = `📂 ${getDivLabel(divName)}`;
                 filterDivSelect.classList.add('hidden');
                 filterDivSelect.value = divName;
                 formDivSelect.value = divName;
@@ -1562,11 +1968,11 @@
         // คัดลอกข้อมูลติดต่อลง Clipboard
         function copyContact(name, div, phone) {
             const formattedPhone = formatPhone(phone);
-            const textToCopy = `${name} (${div}) โทร. ${formattedPhone}`;
+            const textToCopy = `${name} (${div}) Tel. ${formattedPhone}`;
             navigator.clipboard.writeText(textToCopy).then(() => {
-                showToast(`📋 คัดลอกแล้ว: ${textToCopy}`);
+                showToast(`📋 ${textToCopy}`);
             }).catch(() => {
-                alert(`คัดลอกข้อมูลติดต่อ: ${textToCopy}`);
+                alert(textToCopy);
             });
         }
 
@@ -1590,6 +1996,7 @@
 
         // สร้างรายการปีเกษียณที่มีจริงในฐานข้อมูลใส่ลงตัวกรอง
         function populateRetireYearDropdown() {
+            const dict = I18N[currentLang];
             const select = document.getElementById('filterRetireYear');
             const currentVal = select.value;
             const yearsSet = new Set();
@@ -1598,8 +2005,8 @@
                 if (y !== '-') yearsSet.add(String(y));
             });
             const sortedYears = Array.from(yearsSet).sort((a, b) => Number(a) - Number(b));
-            select.innerHTML = '<option value="">ทุกปีเกษียณ (พ.ศ.)</option>' +
-                sortedYears.map(y => `<option value="${y}">เกษียณปี พ.ศ. ${y}</option>`).join('');
+            select.innerHTML = `<option value="">${dict.fltAllRetire}</option>` +
+                sortedYears.map(y => `<option value="${y}">${dict.retirePrefix} ${y}</option>`).join('');
             if (sortedYears.includes(currentVal)) select.value = currentVal;
         }
 
@@ -1623,20 +2030,23 @@
 
         // อัปเดตตัวเลขบนการ์ดหน้าเลือก 4 ฝ่าย (Division Portal)
         function updatePortalCounts() {
+            const dict = I18N[currentLang];
+            const unit = dict.unitPerson;
             const cResource = allStaffData.filter(e => e.division === 'ฝ่ายบริหารทรัพยากร').length;
             const cAcademic = allStaffData.filter(e => e.division === 'ฝ่ายวิชาการ').length;
             const cStudent = allStaffData.filter(e => e.division === 'ฝ่ายพัฒนากิจการนักเรียนนักศึกษา').length;
             const cPlan = allStaffData.filter(e => e.division === 'ฝ่ายแผนงานและความร่วมมือ').length;
 
-            document.getElementById('countDivResource').textContent = `${cResource} คน`;
-            document.getElementById('countDivAcademic').textContent = `${cAcademic} คน`;
-            document.getElementById('countDivStudent').textContent = `${cStudent} คน`;
-            document.getElementById('countDivPlan').textContent = `${cPlan} คน`;
-            document.getElementById('countDivAll').textContent = `ทั้งหมด ${allStaffData.length} คน`;
+            document.getElementById('countDivResource').textContent = `${cResource} ${unit}`;
+            document.getElementById('countDivAcademic').textContent = `${cAcademic} ${unit}`;
+            document.getElementById('countDivStudent').textContent = `${cStudent} ${unit}`;
+            document.getElementById('countDivPlan').textContent = `${cPlan} ${unit}`;
+            document.getElementById('countDivAll').textContent = `${dict.allPrefix} ${allStaffData.length} ${unit}`;
         }
 
         // อัปเดตการ์ดตัวเลข Dashboard (คำนวณเฉพาะฝ่ายที่เลือก หรือทั้งวิทยาลัย)
         function updateDashboardStats() {
+            const unit = I18N[currentLang].unitPerson;
             const scopeData = (selectedDivision && selectedDivision !== 'ALL')
                 ? allStaffData.filter(e => e.division === selectedDivision)
                 : allStaffData;
@@ -1657,10 +2067,10 @@
                 }
             });
 
-            document.getElementById('statTotal').textContent = `${scopeData.length} คน`;
-            document.getElementById('statGov').textContent = `${govCount} คน`;
-            document.getElementById('statTemp').textContent = `${tempCount} คน`;
-            document.getElementById('statRetire').textContent = `${retireSoonCount} คน`;
+            document.getElementById('statTotal').textContent = `${scopeData.length} ${unit}`;
+            document.getElementById('statGov').textContent = `${govCount} ${unit}`;
+            document.getElementById('statTemp').textContent = `${tempCount} ${unit}`;
+            document.getElementById('statRetire').textContent = `${retireSoonCount} ${unit}`;
         }
 
         function toggleRetireFilter() {
@@ -1717,12 +2127,13 @@
 
         // แสดงผลตาราง
         function renderTable(dataList) {
+            const dict = I18N[currentLang];
             currentDisplayedData = dataList;
             const tbody = document.getElementById('employeeTable');
             tbody.innerHTML = '';
 
             if (dataList.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 24px; color: #64748b;">ไม่พบข้อมูลบุคลากรตามเงื่อนไขที่เลือก</td></tr>';
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 24px; color: #64748b;">${dict.noData}</td></tr>`;
                 return;
             }
 
@@ -1730,14 +2141,14 @@
                 const retire = calcRetirementInfo(emp.birth_date);
                 const rowClass = retire.isSoon ? 'retire-soon' : '';
                 const retireBadge = retire.yearBE !== '-' 
-                    ? `เกษียณ: <b>${retire.yearBE}</b> ${retire.isSoon ? '<span style="color:#b45309; font-weight:600;">(ใกล้เกษียณ)</span>' : ''}` 
-                    : 'เกษียณ: -';
+                    ? `${dict.retirePrefix} <b>${retire.yearBE}</b> ${retire.isSoon ? `<span style="color:#b45309; font-weight:600;">${dict.soonBadge}</span>` : ''}` 
+                    : `${dict.retirePrefix} -`;
                 const statusClass = (emp.status === 'ปฏิบัติงานปกติ' || !emp.status) ? 'st-normal' : 'st-other';
                 const formattedPhone = formatPhone(emp.phone);
 
                 const adminButtons = userRole === 'admin' ? `
-                    <button class="btn-sm btn-edit" onclick="startEdit(${emp.id})">แก้ไข</button>
-                    <button class="btn-sm btn-del" onclick="deleteEmployee(${emp.id})">ลบ</button>
+                    <button class="btn-sm btn-edit" onclick="startEdit(${emp.id})">${dict.btnEdit}</button>
+                    <button class="btn-sm btn-del" onclick="deleteEmployee(${emp.id})">${dict.btnDel}</button>
                 ` : '';
 
                 const safeName = (emp.name || '').replace(/'/g, "\\'");
@@ -1750,23 +2161,23 @@
                         <td><div class="staff-name">${emp.name}</div></td>
                         <td>${emp.position || '-'}</td>
                         <td>
-                            <div style="font-size:12.5px; color:#64748b;">${emp.division || '-'}</div>
+                            <div style="font-size:12.5px; color:#64748b;">${emp.division ? getDivLabel(emp.division) : '-'}</div>
                             <div style="font-weight:600; color:#1e293b;">${emp.department || '-'}</div>
                         </td>
                         <td>
-                            <div>วุฒิฯ: ${emp.education || '-'}</div>
+                            <div>${dict.eduPrefix} ${emp.education || '-'}</div>
                             <div style="font-size:12.5px; color:#475569;">${retireBadge}</div>
                         </td>
                         <td><span class="badge-status ${statusClass}">${emp.status || 'ปฏิบัติงานปกติ'}</span></td>
                         <td>
                             <div class="phone-cell">
                                 <span style="font-weight:600; color:#334155;">${formattedPhone}</span>
-                                ${formattedPhone !== '-' ? `<button type="button" class="btn-copy" onclick="copyContact('${safeName}', '${safeDiv}', '${safePhone}')" title="คัดลอกชื่อและเบอร์โทร">📋</button>` : ''}
+                                ${formattedPhone !== '-' ? `<button type="button" class="btn-copy" onclick="copyContact('${safeName}', '${safeDiv}', '${safePhone}')" title="Copy">📋</button>` : ''}
                             </div>
                         </td>
                         <td>
                             <div class="action-btns">
-                                <button class="btn-sm btn-print" onclick="printProfile(${emp.id})" title="พิมพ์ใบประวัติ A4">🖨️</button>
+                                <button class="btn-sm btn-print" onclick="printProfile(${emp.id})" title="Print A4">🖨️</button>
                                 ${adminButtons}
                             </div>
                         </td>
@@ -1777,6 +2188,7 @@
 
         // โหมดแก้ไข
         function startEdit(id) {
+            const dict = I18N[currentLang];
             const emp = allStaffData.find(item => item.id === id);
             if (!emp) return;
 
@@ -1792,28 +2204,29 @@
             document.getElementById('phone').value = (emp.phone && emp.phone !== '-') ? emp.phone.replace(/\D/g, '') : '';
 
             document.getElementById('formContainer').classList.add('edit-mode');
-            document.getElementById('formTitleText').textContent = `✏️ กำลังแก้ไขข้อมูล: ${emp.name}`;
+            document.getElementById('formTitleText').textContent = `${dict.formEditTitle} ${emp.name}`;
             document.getElementById('formTitleText').style.color = '#b45309';
             
             const submitBtn = document.getElementById('submitBtn');
-            submitBtn.textContent = 'อัปเดตข้อมูล';
+            submitBtn.textContent = dict.btnUpdate;
             submitBtn.className = 'btn-update';
             document.getElementById('cancelEditBtn').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function cancelEdit() {
+            const dict = I18N[currentLang];
             document.getElementById('editId').value = '';
             document.getElementById('employeeForm').reset();
             if (selectedDivision && selectedDivision !== 'ALL') {
                 document.getElementById('division').value = selectedDivision;
             }
             document.getElementById('formContainer').classList.remove('edit-mode');
-            document.getElementById('formTitleText').textContent = '➕ เพิ่มข้อมูลบุคลากรใหม่';
+            document.getElementById('formTitleText').textContent = dict.formAddTitle;
             document.getElementById('formTitleText').style.color = '#1e3a8a';
             
             const submitBtn = document.getElementById('submitBtn');
-            submitBtn.textContent = 'บันทึกข้อมูล';
+            submitBtn.textContent = dict.btnSave;
             submitBtn.className = 'btn-add';
             document.getElementById('cancelEditBtn').classList.add('hidden');
         }
@@ -1828,7 +2241,6 @@
             const posNumVal = document.getElementById('pos_number').value.trim();
             const nameVal = document.getElementById('name').value.trim();
 
-            // ตรวจสอบข้อมูลซ้ำในฐานข้อมูล
             const duplicateEmp = allStaffData.find(emp => {
                 if (isEditing && String(emp.id) === String(editId)) return false;
                 const samePos = posNumVal && posNumVal !== '-' && emp.pos_number === posNumVal;
@@ -1838,10 +2250,10 @@
 
             if (duplicateEmp) {
                 const confirmDup = confirm(
-                    `⚠️ พบข้อมูลที่อาจซ้ำกันในระบบ:\n` +
-                    `• ชื่อ: ${duplicateEmp.name} (เลขที่ตำแหน่ง: ${duplicateEmp.pos_number || '-'})\n` +
-                    `• สังกัด: ${duplicateEmp.division} / ${duplicateEmp.department}\n\n` +
-                    `คุณยังต้องการบันทึกข้อมูลนี้ต่อใช่หรือไม่?`
+                    `⚠️ พบข้อมูลที่อาจซ้ำกันในระบบ / Duplicate Record Found:\n` +
+                    `• ${duplicateEmp.name} (${duplicateEmp.pos_number || '-'})\n` +
+                    `• ${duplicateEmp.division} / ${duplicateEmp.department}\n\n` +
+                    `ยืนยันบันทึกต่อหรือไม่ / Continue saving?`
                 );
                 if (!confirmDup) return;
             }
@@ -1866,8 +2278,8 @@
                     headers: { 'Content-Type': 'application/json', 'Authorization': token },
                     body: JSON.stringify(data)
                 });
-                if (!res.ok) return alert('เกิดข้อผิดพลาดในการบันทึก');
-                showToast(isEditing ? '✅ อัปเดตข้อมูลสำเร็จ' : '✅ เพิ่มข้อมูลบุคลากรสำเร็จ');
+                if (!res.ok) return alert('Error saving record');
+                showToast('✅ Saved');
                 cancelEdit();
                 loadEmployees();
             } finally {
@@ -1877,11 +2289,11 @@
 
         // ลบข้อมูล
         async function deleteEmployee(id) {
-            if (!confirm('ยืนยันการลบรายชื่อบุคลากรท่านนี้?')) return;
+            if (!confirm('ยืนยันการลบรายชื่อบุคลากรท่านนี้? / Confirm delete?')) return;
             const token = localStorage.getItem('college_hr_token');
             await fetch(`${API_URL}/${id}`, { method: 'DELETE', headers: { 'Authorization': token } });
             if (document.getElementById('editId').value == id) cancelEdit();
-            showToast('🗑️ ลบข้อมูลเรียบร้อยแล้ว');
+            showToast('🗑️ Deleted');
             loadEmployees();
         }
 
@@ -1899,13 +2311,13 @@
             }];
             const worksheet = XLSX.utils.json_to_sheet(sampleRows);
             const workbook = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(workbook, worksheet, 'ต้นแบบนำเข้าบุคลากร');
-            XLSX.writeFile(workbook, 'ต้นแบบไฟล์นำเข้าข้อมูลบุคลากร.xlsx');
+            XLSX.utils.book_append_sheet(workbook, worksheet, 'Template');
+            XLSX.writeFile(workbook, 'HR_Import_Template.xlsx');
         }
 
         // สำรองข้อมูลทั้งฐานข้อมูล (Full Backup แยกชีตตาม 4 ฝ่าย)
         function backupFullDatabase() {
-            if (allStaffData.length === 0) return alert('ยังไม่มีข้อมูลในฐานข้อมูลสำหรับสำรอง');
+            if (allStaffData.length === 0) return alert('No data to backup');
             const workbook = XLSX.utils.book_new();
 
             const formatRows = (list) => list.map((emp, idx) => ({
@@ -1922,13 +2334,13 @@
                 'เบอร์โทรศัพท์': formatPhone(emp.phone)
             }));
 
-            XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(formatRows(allStaffData)), 'รวมทั้งหมด');
+            XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(formatRows(allStaffData)), 'All_Staff');
 
             const divs = [
-                { name: 'ฝ่ายบริหารทรัพยากร', sheet: '1_ฝ่ายบริหารทรัพยากร' },
-                { name: 'ฝ่ายวิชาการ', sheet: '2_ฝ่ายวิชาการ' },
-                { name: 'ฝ่ายพัฒนากิจการนักเรียนนักศึกษา', sheet: '3_ฝ่ายพัฒนากิจการฯ' },
-                { name: 'ฝ่ายแผนงานและความร่วมมือ', sheet: '4_ฝ่ายแผนงานฯ' }
+                { name: 'ฝ่ายบริหารทรัพยากร', sheet: '1_Resource' },
+                { name: 'ฝ่ายวิชาการ', sheet: '2_Academic' },
+                { name: 'ฝ่ายพัฒนากิจการนักเรียนนักศึกษา', sheet: '3_StudentAffairs' },
+                { name: 'ฝ่ายแผนงานและความร่วมมือ', sheet: '4_PlanningCoop' }
             ];
 
             divs.forEach(d => {
@@ -1937,8 +2349,8 @@
             });
 
             const today = new Date().toISOString().slice(0, 10);
-            XLSX.writeFile(workbook, `Backup_ฐานข้อมูลบุคลากรทั้งหมด_${today}.xlsx`);
-            showToast('💾 ดาวน์โหลดไฟล์สำรองฐานข้อมูลเรียบร้อย');
+            XLSX.writeFile(workbook, `HR_Database_Backup_${today}.xlsx`);
+            showToast('💾 Backup Downloaded');
         }
 
         // อ่านไฟล์ Excel และตรวจสอบข้อมูลซ้ำก่อนนำเข้า (Smart Import)
@@ -1954,7 +2366,7 @@
 
                 if (rows.length === 0) {
                     event.target.value = '';
-                    return alert('ไฟล์ Excel ว่างเปล่า');
+                    return alert('Excel file is empty');
                 }
 
                 const defaultDiv = (selectedDivision && selectedDivision !== 'ALL') ? selectedDivision : 'ฝ่ายวิชาการ';
@@ -1969,7 +2381,6 @@
                     phone: String(r['เบอร์โทรศัพท์'] || '-').trim()
                 })).filter(r => r.name);
 
-                // ตรวจสอบว่ามีกี่รายชื่อที่ตรงกับในระบบแล้ว
                 let dupCount = 0;
                 pendingImportRecords.forEach(rec => {
                     const match = allStaffData.find(existing =>
@@ -1981,10 +2392,9 @@
 
                 const newCount = pendingImportRecords.length - dupCount;
                 document.getElementById('importChoiceSummary').innerHTML = `
-                    พบข้อมูลในไฟล์ Excel ทั้งสิ้น <b>${pendingImportRecords.length} รายการ</b>:<br>
-                    • รายชื่อใหม่ที่ยังไม่มีในระบบ: <b style="color:#0d9488;">${newCount} รายการ</b><br>
-                    • รายชื่อที่ตรงกับข้อมูลเดิมในระบบ: <b style="color:#d97706;">${dupCount} รายการ</b><br><br>
-                    กรุณาเลือกรูปแบบการนำเข้าข้อมูลที่ต้องการ:
+                    Total / ทั้งหมด: <b>${pendingImportRecords.length}</b><br>
+                    • New / รายชื่อใหม่: <b style="color:#0d9488;">${newCount}</b><br>
+                    • Existing / ตรงกับข้อมูลเดิม: <b style="color:#d97706;">${dupCount}</b>
                 `;
                 document.getElementById('importChoiceModal').classList.remove('hidden');
                 event.target.value = '';
@@ -2033,17 +2443,17 @@
                         body: JSON.stringify(item)
                     });
                 }
-                alert(`✅ นำเข้าสำเร็จ: เพิ่มใหม่ ${toInsert.length} รายการ` + (mode === 'upsert' ? ` และอัปเดตข้อมูลเดิม ${toUpdate.length} รายการ` : ''));
+                alert(`✅ Import Completed: +${toInsert.length}` + (mode === 'upsert' ? ` / Updated: ${toUpdate.length}` : ''));
                 pendingImportRecords = [];
                 loadEmployees();
             } catch (err) {
-                alert('เกิดข้อผิดพลาดระหว่างนำเข้าข้อมูล');
+                alert('Import failed');
             }
         }
 
         // Export Excel
         function exportToExcel() {
-            if (currentDisplayedData.length === 0) return alert('ไม่มีข้อมูลสำหรับดาวน์โหลด');
+            if (currentDisplayedData.length === 0) return alert('No data to export');
             const excelRows = currentDisplayedData.map((emp, index) => ({
                 'ลำดับ': index + 1,
                 'เลขที่ตำแหน่ง': emp.pos_number || '-',
@@ -2059,10 +2469,10 @@
 
             const worksheet = XLSX.utils.json_to_sheet(excelRows);
             const workbook = XLSX.utils.book_new();
-            const sheetLabel = (selectedDivision && selectedDivision !== 'ALL') ? selectedDivision : 'บุคลากรทุกฝ่าย';
+            const sheetLabel = (selectedDivision && selectedDivision !== 'ALL') ? selectedDivision : 'All_Divisions';
             XLSX.utils.book_append_sheet(workbook, worksheet, sheetLabel.slice(0, 30));
             const today = new Date().toISOString().slice(0, 10);
-            XLSX.writeFile(workbook, `ทะเบียน_${sheetLabel}_${today}.xlsx`);
+            XLSX.writeFile(workbook, `HR_Export_${today}.xlsx`);
         }
 
         // พิมพ์ใบประวัติบุคลากร A4 (รายบุคคล)
@@ -2100,8 +2510,8 @@
 
         // พิมพ์ตารางรายชื่อทั้งหมดที่กำลังแสดงผล (A4)
         function printFilteredTable() {
-            if (currentDisplayedData.length === 0) return alert('ไม่มีข้อมูลรายชื่อสำหรับพิมพ์');
-            const titleLabel = (selectedDivision && selectedDivision !== 'ALL') ? selectedDivision : 'ทุกฝ่ายงาน';
+            if (currentDisplayedData.length === 0) return alert('No records to print');
+            const titleLabel = (selectedDivision && selectedDivision !== 'ALL') ? getDivLabel(selectedDivision) : I18N[currentLang].allDivTitle;
             const rowsHtml = currentDisplayedData.map((emp, idx) => `
                 <tr>
                     <td style="text-align:center;">${idx + 1}</td>
@@ -2144,6 +2554,7 @@
 
         // เปิดหน้าต่างรายงานสรุปอัตรากำลังผู้บริหาร (Executive Summary)
         function openSummaryModal() {
+            const unit = I18N[currentLang].unitPerson;
             document.getElementById('summaryModal').classList.remove('hidden');
             const divisions = [
                 'ฝ่ายบริหารทรัพยากร',
@@ -2153,13 +2564,13 @@
             ];
             const divRows = divisions.map(d => {
                 const count = allStaffData.filter(e => e.division === d).length;
-                return `<div class="rep-row"><span>${d}</span><strong>${count} คน</strong></div>`;
+                return `<div class="rep-row"><span>${getDivLabel(d)}</span><strong>${count} ${unit}</strong></div>`;
             }).join('');
 
             const eduLevels = ['ปริญญาเอก', 'ปริญญาโท', 'ปริญญาตรี', 'ปวส. / อนุปริญญา', 'ปวช. / มัธยมศึกษา'];
             const eduRows = eduLevels.map(ed => {
                 const count = allStaffData.filter(e => e.education === ed).length;
-                return `<div class="rep-row"><span>${ed}</span><strong>${count} คน</strong></div>`;
+                return `<div class="rep-row"><span>${ed}</span><strong>${count} ${unit}</strong></div>`;
             }).join('');
 
             const retireSoonList = allStaffData
@@ -2168,20 +2579,20 @@
                 .sort((a, b) => a.retireYear.yearBE - b.retireYear.yearBE);
 
             const retireRows = retireSoonList.length > 0
-                ? retireSoonList.map(e => `<div class="rep-row"><span>${e.name} (${e.department})</span><strong style="color:#b45309;">พ.ศ. ${e.retireYear.yearBE}</strong></div>`).join('')
-                : '<div style="color:#64748b; font-size:13.5px;">ไม่มีบุคลากรเกษียณอายุราชการในช่วง 2 ปีงบประมาณนี้</div>';
+                ? retireSoonList.map(e => `<div class="rep-row"><span>${e.name} (${e.department})</span><strong style="color:#b45309;">${e.retireYear.yearBE}</strong></div>`).join('')
+                : '<div style="color:#64748b; font-size:13.5px;">-</div>';
 
             document.getElementById('summaryContent').innerHTML = `
                 <div class="rep-section">
-                    <h4>1. สรุปอัตรากำลังแยกตาม 4 ฝ่ายงาน (รวมทั้งสิ้น ${allStaffData.length} คน)</h4>
+                    <h4>1. 4 Divisions (${allStaffData.length} ${unit})</h4>
                     ${divRows}
                 </div>
                 <div class="rep-section">
-                    <h4>2. สรุปจำนวนบุคลากรแยกตามวุฒิการศึกษาสูงสุด</h4>
+                    <h4>2. Education Levels</h4>
                     ${eduRows}
                 </div>
                 <div class="rep-section" style="background:#fffbeb; border-color:#fde68a;">
-                    <h4 style="color:#b45309;">3. รายชื่อผู้ครบเกษียณอายุราชการ (ภายใน 2 ปีงบประมาณ)</h4>
+                    <h4 style="color:#b45309;">3. Retiring Soon (2 Fiscal Years)</h4>
                     ${retireRows}
                 </div>
             `;
@@ -2208,12 +2619,12 @@
         async function openLogsModal() {
             document.getElementById('logsModal').classList.remove('hidden');
             const listDiv = document.getElementById('logsList');
-            listDiv.innerHTML = 'กำลังโหลดประวัติ...';
+            listDiv.innerHTML = 'Loading...';
             const token = localStorage.getItem('college_hr_token');
             const res = await fetch(`${BASE_URL}/api/logs`, { headers: { 'Authorization': token } });
             const logs = await res.json();
             if (!logs || logs.length === 0) {
-                listDiv.innerHTML = 'ยังไม่มีประวัติการทำรายการ';
+                listDiv.innerHTML = 'No logs found';
                 return;
             }
             listDiv.innerHTML = logs.map(l => {
@@ -2240,11 +2651,11 @@
             });
             const data = await res.json();
             if (res.ok) {
-                alert(data.message || 'เปลี่ยนรหัสผ่านสำเร็จ!');
+                alert(data.message || 'Password updated!');
                 document.getElementById('newPasswordInput').value = '';
                 document.getElementById('passModal').classList.add('hidden');
             } else {
-                alert(data.error || 'เปลี่ยนรหัสผ่านไม่สำเร็จ');
+                alert(data.error || 'Failed to update password');
             }
         }
     </script>
