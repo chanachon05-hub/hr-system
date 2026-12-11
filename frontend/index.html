@@ -284,7 +284,247 @@
         .btn-logout { background: #e11d48; box-shadow: 0 2px 6px rgba(225, 29, 72, 0.35); }
 
         .main-content {
-            padding: 26px 30px 34px;
+            padding: 28px 30px 36px;
+        }
+
+        /* ================= DIVISION PORTAL (หน้าเลือก 4 ฝ่ายงาน) ================= */
+        .portal-header {
+            text-align: center;
+            position: relative;
+            margin-bottom: 28px;
+            padding: 6px 0;
+        }
+
+        .portal-header h2 {
+            margin: 0 0 6px;
+            font-size: 24px;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .portal-header p {
+            margin: 0;
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .portal-import-wrap {
+            margin-top: 14px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+            gap: 22px;
+            max-width: 1120px;
+            margin: 0 auto 28px;
+        }
+
+        @media (max-width: 600px) {
+            .portal-grid { grid-template-columns: 1fr; }
+        }
+
+        .portal-card {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 24px 26px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px rgba(15, 23, 42, 0.09);
+        }
+
+        .portal-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5px;
+        }
+
+        /* สีแยกตาม 4 ฝ่าย */
+        .portal-card.div-resource { background: linear-gradient(135deg, #fff1f2 0%, #ffffff 55%); border-color: #fecdd3; }
+        .portal-card.div-resource::before { background: #be123c; }
+
+        .portal-card.div-academic { background: linear-gradient(135deg, #eff6ff 0%, #ffffff 55%); border-color: #bfdbfe; }
+        .portal-card.div-academic::before { background: #1d4ed8; }
+
+        .portal-card.div-student { background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 55%); border-color: #a7f3d0; }
+        .portal-card.div-student::before { background: #047857; }
+
+        .portal-card.div-plan { background: linear-gradient(135deg, #eef2ff 0%, #ffffff 55%); border-color: #c7d2fe; }
+        .portal-card.div-plan::before { background: #4338ca; }
+
+        .portal-card-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .portal-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            flex-shrink: 0;
+        }
+
+        .div-resource .portal-icon { background: #ffe4e6; color: #be123c; }
+        .div-academic .portal-icon { background: #dbeafe; color: #1d4ed8; }
+        .div-student .portal-icon { background: #d1fae5; color: #047857; }
+        .div-plan .portal-icon { background: #e0e7ff; color: #4338ca; }
+
+        .portal-title {
+            font-family: 'Prompt', sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0 0 8px;
+        }
+
+        .portal-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .portal-tag {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .div-resource .portal-tag { background: #ffe4e6; color: #9f1239; }
+        .div-academic .portal-tag { background: #dbeafe; color: #1e40af; }
+        .div-student .portal-tag { background: #d1fae5; color: #065f46; }
+        .div-plan .portal-tag { background: #e0e7ff; color: #3730a3; }
+
+        .portal-card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(226, 232, 240, 0.8);
+            padding-top: 14px;
+        }
+
+        .portal-count-label {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .portal-count-num {
+            font-family: 'Prompt', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .div-resource .portal-count-num { color: #be123c; }
+        .div-academic .portal-count-num { color: #1d4ed8; }
+        .div-student .portal-count-num { color: #047857; }
+        .div-plan .portal-count-num { color: #4338ca; }
+
+        .btn-enter-div {
+            border: none;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-enter-div:hover { transform: translateX(2px); filter: brightness(1.08); }
+        .div-resource .btn-enter-div { background: #9f1239; }
+        .div-academic .btn-enter-div { background: #1d4ed8; }
+        .div-student .btn-enter-div { background: #047857; }
+        .div-plan .btn-enter-div { background: #4338ca; }
+
+        .portal-all-wrap {
+            text-align: center;
+        }
+
+        .btn-view-all {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            color: #0f172a;
+            padding: 12px 26px;
+            border-radius: 12px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-view-all:hover {
+            background: #f8fafc;
+            border-color: #1e3a8a;
+            color: #1e3a8a;
+            transform: translateY(-1px);
+        }
+
+        /* ================= DIVISION DETAIL SUB-HEADER ================= */
+        .sub-nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: #f1f5f9;
+            padding: 14px 18px;
+            border-radius: 14px;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .btn-back-portal {
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 9px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn-back-portal:hover { background: #172554; transform: translateX(-2px); }
+
+        .active-div-title {
+            font-family: 'Prompt', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
         }
 
         /* ================= DASHBOARD CARDS ================= */
@@ -639,8 +879,8 @@
     <div id="loginSection" class="login-wrapper">
         <div class="login-box">
             <div class="login-logo">🎓</div>
-            <h2>ฐานข้อมูลบุคลากร</h2>
-            <div class="login-subtitle">ระบบสารสนเทศฐานข้อมูลบุคลากรทางการศึกษา</div>
+            <h2>ระบบสารสนเทศงานบุคลากร</h2>
+            <div class="login-subtitle">ฐานข้อมูลบุคลากรทางการศึกษา แยกตาม 4 ฝ่ายงาน</div>
             <form id="loginForm">
                 <div class="input-group">
                     <label for="username">ชื่อผู้ใช้งาน (Username)</label>
@@ -681,75 +921,250 @@
         </div>
 
         <div class="main-content">
-            <!-- Dashboard สรุปยอดอัตรากำลัง -->
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-info">
-                        <div class="stat-label">บุคลากรทั้งหมดในระบบ</div>
-                        <div class="stat-num" id="statTotal">0 คน</div>
+            <!-- Input ไฟล์ Excel ใช้ร่วมกันทั้งหน้า Portal และหน้าฝ่าย -->
+            <input type="file" id="excelFileInput" accept=".xlsx, .xls" class="hidden" onchange="handleExcelImport(event)">
+
+            <!-- ================= VIEW 1: ศูนย์รวม 4 ฝ่ายงาน (DIVISION PORTAL) ================= -->
+            <div id="portalView">
+                <div class="portal-header">
+                    <h2>ศูนย์รวมข้อมูลบุคลากรแยกตาม 4 ฝ่ายงาน (Division Portal)</h2>
+                    <p>กรุณาเลือกฝ่ายงานที่ต้องการเข้าใช้งานเพื่อจัดการข้อมูลและตรวจสอบอัตรากำลัง</p>
+                    <div class="portal-import-wrap admin-only">
+                        <button type="button" class="btn-tool btn-import" onclick="document.getElementById('excelFileInput').click()">📤 นำเข้าข้อมูลจาก Excel (ทั้งวิทยาลัย)</button>
                     </div>
-                    <div class="stat-icon">👥</div>
                 </div>
-                <div class="stat-card green">
-                    <div class="stat-info">
-                        <div class="stat-label">ผู้บริหารและข้าราชการครู</div>
-                        <div class="stat-num" id="statGov">0 คน</div>
+
+                <div class="portal-grid">
+                    <!-- ฝ่ายที่ 1 -->
+                    <div class="portal-card div-resource">
+                        <div class="portal-card-top">
+                            <div class="portal-icon">🏛️</div>
+                            <div>
+                                <h3 class="portal-title">ฝ่ายบริหารทรัพยากร</h3>
+                                <div class="portal-tags">
+                                    <span class="portal-tag">งานบริหาร</span>
+                                    <span class="portal-tag">งานบุคคล</span>
+                                    <span class="portal-tag">งานพัสดุ</span>
+                                    <span class="portal-tag">นักการภารโรง</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portal-card-bottom">
+                            <div>
+                                <div class="portal-count-label">บุคลากรทั้งหมด</div>
+                                <div class="portal-count-num" id="countDivResource">0 คน</div>
+                            </div>
+                            <button class="btn-enter-div" onclick="openDivisionView('ฝ่ายบริหารทรัพยากร')">เข้าสู่ฝ่ายงาน ➔</button>
+                        </div>
                     </div>
-                    <div class="stat-icon">🏛️</div>
+
+                    <!-- ฝ่ายที่ 2 -->
+                    <div class="portal-card div-academic">
+                        <div class="portal-card-top">
+                            <div class="portal-icon">📚</div>
+                            <div>
+                                <h3 class="portal-title">ฝ่ายวิชาการ</h3>
+                                <div class="portal-tags">
+                                    <span class="portal-tag">แผนกวิชา</span>
+                                    <span class="portal-tag">งานหลักสูตร</span>
+                                    <span class="portal-tag">งานทะเบียน</span>
+                                    <span class="portal-tag">งานวัดผล</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portal-card-bottom">
+                            <div>
+                                <div class="portal-count-label">บุคลากรทั้งหมด</div>
+                                <div class="portal-count-num" id="countDivAcademic">0 คน</div>
+                            </div>
+                            <button class="btn-enter-div" onclick="openDivisionView('ฝ่ายวิชาการ')">เข้าสู่ฝ่ายงาน ➔</button>
+                        </div>
+                    </div>
+
+                    <!-- ฝ่ายที่ 3 -->
+                    <div class="portal-card div-student">
+                        <div class="portal-card-top">
+                            <div class="portal-icon">🎓</div>
+                            <div>
+                                <h3 class="portal-title">ฝ่ายพัฒนากิจการนักเรียนนักศึกษา</h3>
+                                <div class="portal-tags">
+                                    <span class="portal-tag">งานกิจกรรม</span>
+                                    <span class="portal-tag">งานปกครอง</span>
+                                    <span class="portal-tag">งานแนะแนว</span>
+                                    <span class="portal-tag">งานสวัสดิการ</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portal-card-bottom">
+                            <div>
+                                <div class="portal-count-label">บุคลากรทั้งหมด</div>
+                                <div class="portal-count-num" id="countDivStudent">0 คน</div>
+                            </div>
+                            <button class="btn-enter-div" onclick="openDivisionView('ฝ่ายพัฒนากิจการนักเรียนนักศึกษา')">เข้าสู่ฝ่ายงาน ➔</button>
+                        </div>
+                    </div>
+
+                    <!-- ฝ่ายที่ 4 -->
+                    <div class="portal-card div-plan">
+                        <div class="portal-card-top">
+                            <div class="portal-icon">🤝</div>
+                            <div>
+                                <h3 class="portal-title">ฝ่ายแผนงานและความร่วมมือ</h3>
+                                <div class="portal-tags">
+                                    <span class="portal-tag">งานแผนงาน</span>
+                                    <span class="portal-tag">งานวิจัย</span>
+                                    <span class="portal-tag">งานความร่วมมือ</span>
+                                    <span class="portal-tag">ศูนย์ข้อมูล</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portal-card-bottom">
+                            <div>
+                                <div class="portal-count-label">บุคลากรทั้งหมด</div>
+                                <div class="portal-count-num" id="countDivPlan">0 คน</div>
+                            </div>
+                            <button class="btn-enter-div" onclick="openDivisionView('ฝ่ายแผนงานและความร่วมมือ')">เข้าสู่ฝ่ายงาน ➔</button>
+                        </div>
+                    </div>
                 </div>
-                <div class="stat-card blue">
-                    <div class="stat-info">
-                        <div class="stat-label">พนักงานราชการ / อัตราจ้าง / ลูกจ้าง</div>
-                        <div class="stat-num" id="statTemp">0 คน</div>
-                    </div>
-                    <div class="stat-icon">📋</div>
-                </div>
-                <div class="stat-card orange" onclick="toggleRetireFilter()" title="คลิกเพื่อกรองดูรายชื่อผู้ใกล้เกษียณ">
-                    <div class="stat-info">
-                        <div class="stat-label">ใกล้เกษียณ (ภายใน 2 ปีงบฯ)</div>
-                        <div class="stat-num" id="statRetire" style="color: #b45309;">0 คน</div>
-                    </div>
-                    <div class="stat-icon">⏳</div>
+
+                <div class="portal-all-wrap">
+                    <button class="btn-view-all" onclick="openDivisionView('ALL')">
+                        📊 ดูภาพรวมบุคลากรทุกฝ่าย (<span id="countDivAll">ทั้งหมด 0 คน</span>)
+                    </button>
                 </div>
             </div>
 
-            <!-- ฟอร์มเพิ่ม / แก้ไขข้อมูล (เฉพาะ Admin) -->
-            <div class="form-box admin-only" id="formContainer">
-                <div class="form-title">
-                    <span id="formTitleText">➕ เพิ่มข้อมูลบุคลากรใหม่</span>
-                    <button type="button" class="btn-tool btn-import" onclick="document.getElementById('excelFileInput').click()">📤 นำเข้าจากไฟล์ Excel</button>
-                    <input type="file" id="excelFileInput" accept=".xlsx, .xls" class="hidden" onchange="handleExcelImport(event)">
+            <!-- ================= VIEW 2: หน้าจัดการข้อมูลภายในฝ่าย / ภาพรวม ================= -->
+            <div id="detailView" class="hidden">
+                <!-- แถบปุ่มกลับหน้าเลือกฝ่ายงาน -->
+                <div class="sub-nav-bar">
+                    <button type="button" class="btn-back-portal" onclick="backToPortal()">⬅ กลับหน้าเลือก 4 ฝ่ายงาน</button>
+                    <div class="active-div-title" id="activeDivisionTitle">📂 ข้อมูลบุคลากร</div>
                 </div>
-                <form id="employeeForm" class="form-grid">
-                    <input type="hidden" id="editId">
-                    <input type="text" id="pos_number" placeholder="เลขที่ตำแหน่ง (เช่น 12345)">
-                    <input type="text" id="name" placeholder="คำนำหน้า ชื่อ-นามสกุล *" required>
-                    
-                    <select id="position" required>
-                        <option value="">-- ตำแหน่ง / วิทยฐานะ * --</option>
-                        <option value="ผู้อำนวยการวิทยาลัย">ผู้อำนวยการวิทยาลัย</option>
-                        <option value="รองผู้อำนวยการวิทยาลัย">รองผู้อำนวยการวิทยาลัย</option>
-                        <option value="ครู เชี่ยวชาญ (คศ.4)">ครู เชี่ยวชาญ (คศ.4)</option>
-                        <option value="ครู ชำนาญการพิเศษ (คศ.3)">ครู ชำนาญการพิเศษ (คศ.3)</option>
-                        <option value="ครู ชำนาญการ (คศ.2)">ครู ชำนาญการ (คศ.2)</option>
-                        <option value="ครู (คศ.1)">ครู (คศ.1)</option>
-                        <option value="ครูผู้ช่วย">ครูผู้ช่วย</option>
-                        <option value="พนักงานราชการ (ครู)">พนักงานราชการ (ครู)</option>
-                        <option value="ครูอัตราจ้าง / ครูพิเศษสอน">ครูอัตราจ้าง / ครูพิเศษสอน</option>
-                        <option value="เจ้าหน้าที่บริหารงานทั่วไป">เจ้าหน้าที่บริหารงานทั่วไป</option>
-                        <option value="ลูกจ้างประจำ / นักการภารโรง">ลูกจ้างประจำ / นักการภารโรง</option>
-                    </select>
 
-                    <select id="division" required>
-                        <option value="">-- ฝ่ายงานที่สังกัด * --</option>
+                <!-- Dashboard สรุปยอดอัตรากำลัง -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <div class="stat-label">บุคลากรในส่วนนี้</div>
+                            <div class="stat-num" id="statTotal">0 คน</div>
+                        </div>
+                        <div class="stat-icon">👥</div>
+                    </div>
+                    <div class="stat-card green">
+                        <div class="stat-info">
+                            <div class="stat-label">ผู้บริหารและข้าราชการครู</div>
+                            <div class="stat-num" id="statGov">0 คน</div>
+                        </div>
+                        <div class="stat-icon">🏛️</div>
+                    </div>
+                    <div class="stat-card blue">
+                        <div class="stat-info">
+                            <div class="stat-label">พนักงานราชการ / อัตราจ้าง / ลูกจ้าง</div>
+                            <div class="stat-num" id="statTemp">0 คน</div>
+                        </div>
+                        <div class="stat-icon">📋</div>
+                    </div>
+                    <div class="stat-card orange" onclick="toggleRetireFilter()" title="คลิกเพื่อกรองดูรายชื่อผู้ใกล้เกษียณ">
+                        <div class="stat-info">
+                            <div class="stat-label">ใกล้เกษียณ (ภายใน 2 ปีงบฯ)</div>
+                            <div class="stat-num" id="statRetire" style="color: #b45309;">0 คน</div>
+                        </div>
+                        <div class="stat-icon">⏳</div>
+                    </div>
+                </div>
+
+                <!-- ฟอร์มเพิ่ม / แก้ไขข้อมูล (เฉพาะ Admin) -->
+                <div class="form-box admin-only" id="formContainer">
+                    <div class="form-title">
+                        <span id="formTitleText">➕ เพิ่มข้อมูลบุคลากรใหม่</span>
+                        <button type="button" class="btn-tool btn-import" onclick="document.getElementById('excelFileInput').click()">📤 นำเข้าจากไฟล์ Excel</button>
+                    </div>
+                    <form id="employeeForm" class="form-grid">
+                        <input type="hidden" id="editId">
+                        <input type="text" id="pos_number" placeholder="เลขที่ตำแหน่ง (เช่น 12345)">
+                        <input type="text" id="name" placeholder="คำนำหน้า ชื่อ-นามสกุล *" required>
+                        
+                        <select id="position" required>
+                            <option value="">-- ตำแหน่ง / วิทยฐานะ * --</option>
+                            <option value="ผู้อำนวยการวิทยาลัย">ผู้อำนวยการวิทยาลัย</option>
+                            <option value="รองผู้อำนวยการวิทยาลัย">รองผู้อำนวยการวิทยาลัย</option>
+                            <option value="ครู เชี่ยวชาญ (คศ.4)">ครู เชี่ยวชาญ (คศ.4)</option>
+                            <option value="ครู ชำนาญการพิเศษ (คศ.3)">ครู ชำนาญการพิเศษ (คศ.3)</option>
+                            <option value="ครู ชำนาญการ (คศ.2)">ครู ชำนาญการ (คศ.2)</option>
+                            <option value="ครู (คศ.1)">ครู (คศ.1)</option>
+                            <option value="ครูผู้ช่วย">ครูผู้ช่วย</option>
+                            <option value="พนักงานราชการ (ครู)">พนักงานราชการ (ครู)</option>
+                            <option value="ครูอัตราจ้าง / ครูพิเศษสอน">ครูอัตราจ้าง / ครูพิเศษสอน</option>
+                            <option value="เจ้าหน้าที่บริหารงานทั่วไป">เจ้าหน้าที่บริหารงานทั่วไป</option>
+                            <option value="ลูกจ้างประจำ / นักการภารโรง">ลูกจ้างประจำ / นักการภารโรง</option>
+                        </select>
+
+                        <select id="division" required>
+                            <option value="">-- ฝ่ายงานที่สังกัด * --</option>
+                            <option value="ฝ่ายบริหารทรัพยากร">ฝ่ายบริหารทรัพยากร</option>
+                            <option value="ฝ่ายวิชาการ">ฝ่ายวิชาการ</option>
+                            <option value="ฝ่ายพัฒนากิจการนักเรียนนักศึกษา">ฝ่ายพัฒนากิจการนักเรียนนักศึกษา</option>
+                            <option value="ฝ่ายแผนงานและความร่วมมือ">ฝ่ายแผนงานและความร่วมมือ</option>
+                        </select>
+
+                        <select id="department" required>
+                            <option value="">-- แผนกวิชา / งาน * --</option>
+                            <option value="แผนกการบัญชี">แผนกการบัญชี</option>
+                            <option value="แผนกเทคโนโลยีสารสนเทศ">แผนกเทคโนโลยีสารสนเทศ</option>
+                            <option value="แผนกสามัญสัมพันธ์">แผนกสามัญสัมพันธ์</option>
+                            <option value="แผนกช่างกลโรงงาน">แผนกช่างกลโรงงาน</option>
+                            <option value="แผนกช่างยนต์">แผนกช่างยนต์</option>
+                            <option value="แผนกช่างเชื่อมโลหะ">แผนกช่างเชื่อมโลหะ</option>
+                            <option value="แผนกไฟฟ้ากำลัง">แผนกไฟฟ้ากำลัง</option>
+                            <option value="แผนกอิเล็กทรอนิกส์">แผนกอิเล็กทรอนิกส์</option>
+                            <option value="แผนกคหกรรมศาสตร์">แผนกคหกรรมศาสตร์</option>
+                            <option value="แผนกวิชาโยธา">แผนกวิชาโยธา</option>
+                            <option value="งานบริหารทั่วไป / สำนักงาน">งานบริหารทั่วไป / สำนักงาน</option>
+                        </select>
+
+                        <select id="education">
+                            <option value="">-- วุฒิการศึกษาสูงสุด --</option>
+                            <option value="ปริญญาเอก">ปริญญาเอก</option>
+                            <option value="ปริญญาโท">ปริญญาโท</option>
+                            <option value="ปริญญาตรี">ปริญญาตรี</option>
+                            <option value="ปวส. / อนุปริญญา">ปวส. / อนุปริญญา</option>
+                            <option value="ปวช. / มัธยมศึกษา">ปวช. / มัธยมศึกษา</option>
+                        </select>
+
+                        <input type="date" id="birth_date" title="วันเดือนปีเกิด ค.ศ. (ใช้คำนวณปีเกษียณอัตโนมัติ)">
+
+                        <select id="status">
+                            <option value="ปฏิบัติงานปกติ">สถานะ: ปฏิบัติงานปกติ</option>
+                            <option value="ลาศึกษาต่อ">สถานะ: ลาศึกษาต่อ</option>
+                            <option value="ช่วยราชการ">สถานะ: ช่วยราชการ</option>
+                            <option value="ลาคลอด / ลากิจยาว">สถานะ: ลาคลอด / ลากิจยาว</option>
+                        </select>
+
+                        <input type="text" id="phone" placeholder="เบอร์โทรศัพท์ (เช่น 0812345678)" maxlength="10" required>
+                        
+                        <div class="btn-group">
+                            <button type="submit" id="submitBtn" class="btn-add">บันทึกข้อมูล</button>
+                            <button type="button" id="cancelEditBtn" class="btn-cancel hidden" onclick="cancelEdit()">ยกเลิก</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- แถบค้นหา + ตัวกรอง Dropdown + ปุ่ม Excel -->
+                <div class="toolbar-row">
+                    <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="🔍 ค้นหาชื่อ-นามสกุล, เลขที่ตำแหน่ง, เบอร์โทรศัพท์...">
+                    
+                    <select id="filterDivision" onchange="filterTable()">
+                        <option value="">ทุกฝ่ายงาน (4 ฝ่าย)</option>
                         <option value="ฝ่ายบริหารทรัพยากร">ฝ่ายบริหารทรัพยากร</option>
                         <option value="ฝ่ายวิชาการ">ฝ่ายวิชาการ</option>
                         <option value="ฝ่ายพัฒนากิจการนักเรียนนักศึกษา">ฝ่ายพัฒนากิจการนักเรียนนักศึกษา</option>
                         <option value="ฝ่ายแผนงานและความร่วมมือ">ฝ่ายแผนงานและความร่วมมือ</option>
                     </select>
 
-                    <select id="department" required>
-                        <option value="">-- แผนกวิชา / งาน * --</option>
+                    <select id="filterDepartment" onchange="filterTable()">
+                        <option value="">ทุกแผนกวิชา (10 แผนก)</option>
                         <option value="แผนกการบัญชี">แผนกการบัญชี</option>
                         <option value="แผนกเทคโนโลยีสารสนเทศ">แผนกเทคโนโลยีสารสนเทศ</option>
                         <option value="แผนกสามัญสัมพันธ์">แผนกสามัญสัมพันธ์</option>
@@ -763,83 +1178,30 @@
                         <option value="งานบริหารทั่วไป / สำนักงาน">งานบริหารทั่วไป / สำนักงาน</option>
                     </select>
 
-                    <select id="education">
-                        <option value="">-- วุฒิการศึกษาสูงสุด --</option>
-                        <option value="ปริญญาเอก">ปริญญาเอก</option>
-                        <option value="ปริญญาโท">ปริญญาโท</option>
-                        <option value="ปริญญาตรี">ปริญญาตรี</option>
-                        <option value="ปวส. / อนุปริญญา">ปวส. / อนุปริญญา</option>
-                        <option value="ปวช. / มัธยมศึกษา">ปวช. / มัธยมศึกษา</option>
-                    </select>
+                    <button type="button" id="retireFilterBtn" class="btn-tool btn-retire-filter" onclick="toggleRetireFilter()">⏳ เฉพาะใกล้เกษียณ</button>
+                    <button type="button" class="btn-tool btn-excel" onclick="exportToExcel()">📥 ดาวน์โหลด Excel</button>
+                </div>
 
-                    <input type="date" id="birth_date" title="วันเดือนปีเกิด ค.ศ. (ใช้คำนวณปีเกษียณอัตโนมัติ)">
-
-                    <select id="status">
-                        <option value="ปฏิบัติงานปกติ">สถานะ: ปฏิบัติงานปกติ</option>
-                        <option value="ลาศึกษาต่อ">สถานะ: ลาศึกษาต่อ</option>
-                        <option value="ช่วยราชการ">สถานะ: ช่วยราชการ</option>
-                        <option value="ลาคลอด / ลากิจยาว">สถานะ: ลาคลอด / ลากิจยาว</option>
-                    </select>
-
-                    <input type="text" id="phone" placeholder="เบอร์โทรศัพท์ (เช่น 0812345678)" maxlength="10" required>
-                    
-                    <div class="btn-group">
-                        <button type="submit" id="submitBtn" class="btn-add">บันทึกข้อมูล</button>
-                        <button type="button" id="cancelEditBtn" class="btn-cancel hidden" onclick="cancelEdit()">ยกเลิก</button>
-                    </div>
-                </form>
-            </div>
-
-            <!-- แถบค้นหา + ตัวกรอง Dropdown + ปุ่ม Excel -->
-            <div class="toolbar-row">
-                <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="🔍 ค้นหาชื่อ-นามสกุล, เลขที่ตำแหน่ง, เบอร์โทรศัพท์...">
-                
-                <select id="filterDivision" onchange="filterTable()">
-                    <option value="">ทุกฝ่ายงาน (4 ฝ่าย)</option>
-                    <option value="ฝ่ายบริหารทรัพยากร">ฝ่ายบริหารทรัพยากร</option>
-                    <option value="ฝ่ายวิชาการ">ฝ่ายวิชาการ</option>
-                    <option value="ฝ่ายพัฒนากิจการนักเรียนนักศึกษา">ฝ่ายพัฒนากิจการนักเรียนนักศึกษา</option>
-                    <option value="ฝ่ายแผนงานและความร่วมมือ">ฝ่ายแผนงานและความร่วมมือ</option>
-                </select>
-
-                <select id="filterDepartment" onchange="filterTable()">
-                    <option value="">ทุกแผนกวิชา (10 แผนก)</option>
-                    <option value="แผนกการบัญชี">แผนกการบัญชี</option>
-                    <option value="แผนกเทคโนโลยีสารสนเทศ">แผนกเทคโนโลยีสารสนเทศ</option>
-                    <option value="แผนกสามัญสัมพันธ์">แผนกสามัญสัมพันธ์</option>
-                    <option value="แผนกช่างกลโรงงาน">แผนกช่างกลโรงงาน</option>
-                    <option value="แผนกช่างยนต์">แผนกช่างยนต์</option>
-                    <option value="แผนกช่างเชื่อมโลหะ">แผนกช่างเชื่อมโลหะ</option>
-                    <option value="แผนกไฟฟ้ากำลัง">แผนกไฟฟ้ากำลัง</option>
-                    <option value="แผนกอิเล็กทรอนิกส์">แผนกอิเล็กทรอนิกส์</option>
-                    <option value="แผนกคหกรรมศาสตร์">แผนกคหกรรมศาสตร์</option>
-                    <option value="แผนกวิชาโยธา">แผนกวิชาโยธา</option>
-                    <option value="งานบริหารทั่วไป / สำนักงาน">งานบริหารทั่วไป / สำนักงาน</option>
-                </select>
-
-                <button type="button" id="retireFilterBtn" class="btn-tool btn-retire-filter" onclick="toggleRetireFilter()">⏳ เฉพาะใกล้เกษียณ</button>
-                <button type="button" class="btn-tool btn-excel" onclick="exportToExcel()">📥 ดาวน์โหลด Excel</button>
-            </div>
-
-            <!-- ตารางแสดงผล -->
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>เลขที่ตำแหน่ง</th>
-                            <th>ชื่อ-นามสกุล</th>
-                            <th>ตำแหน่ง / วิทยฐานะ</th>
-                            <th>ฝ่ายงาน / แผนกวิชา</th>
-                            <th>วุฒิฯ / ปีเกษียณ</th>
-                            <th>สถานะ</th>
-                            <th>เบอร์โทรศัพท์</th>
-                            <th>จัดการ</th>
-                        </tr>
-                    </thead>
-                    <tbody id="employeeTable">
-                        <tr><td colspan="8" style="text-align: center; padding: 24px; color: #64748b;">กำลังโหลดข้อมูลบุคลากร...</td></tr>
-                    </tbody>
-                </table>
+                <!-- ตารางแสดงผล -->
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>เลขที่ตำแหน่ง</th>
+                                <th>ชื่อ-นามสกุล</th>
+                                <th>ตำแหน่ง / วิทยฐานะ</th>
+                                <th>ฝ่ายงาน / แผนกวิชา</th>
+                                <th>วุฒิฯ / ปีเกษียณ</th>
+                                <th>สถานะ</th>
+                                <th>เบอร์โทรศัพท์</th>
+                                <th>จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeeTable">
+                            <tr><td colspan="8" style="text-align: center; padding: 24px; color: #64748b;">กำลังโหลดข้อมูลบุคลากร...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
@@ -872,6 +1234,7 @@
             <button onclick="submitNewPassword()" class="btn-add" style="width:100%; padding: 11px;">บันทึกรหัสผ่านใหม่</button>
         </div>
     </div>
+
     <!-- Modal ยืนยันการออกจากระบบ (เด้งกลางจอ) -->
     <div id="logoutModal" class="modal-bg hidden">
         <div class="modal-card" style="max-width: 390px; text-align: center; padding: 30px 24px; border-top: 5px solid #e11d48;">
@@ -895,6 +1258,7 @@
         const API_URL = `${BASE_URL}/api/employees`;
         let allStaffData = [];
         let currentDisplayedData = [];
+        let selectedDivision = ''; // '' = หน้า Portal, 'ALL' = ทุกฝ่าย, หรือชื่อฝ่ายทั้ง 4
         let filterRetireOnly = false;
         let userRole = 'admin';
 
@@ -954,9 +1318,52 @@
                 roleLabel.textContent = '🛡️ สิทธิ์: เจ้าหน้าที่ดูแลระบบ (Admin)';
                 document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('hidden'));
             }
+            backToPortal();
             loadEmployees();
         }
-function logout() {
+
+        // เปิดหน้าเลือก 4 ฝ่ายงาน (Portal)
+        function backToPortal() {
+            selectedDivision = '';
+            cancelEdit();
+            document.getElementById('detailView').classList.add('hidden');
+            document.getElementById('portalView').classList.remove('hidden');
+            updatePortalCounts();
+        }
+
+        // เข้าสู่ฝ่ายงานที่เลือก หรือดูภาพรวมทั้งวิทยาลัย ('ALL')
+        function openDivisionView(divName) {
+            selectedDivision = divName;
+            filterRetireOnly = false;
+            document.getElementById('retireFilterBtn').classList.remove('active');
+            document.getElementById('searchInput').value = '';
+            document.getElementById('filterDepartment').value = '';
+
+            const filterDivSelect = document.getElementById('filterDivision');
+            const formDivSelect = document.getElementById('division');
+            const titleEl = document.getElementById('activeDivisionTitle');
+
+            if (divName === 'ALL') {
+                titleEl.textContent = '📊 ภาพรวมบุคลากรทุกฝ่ายงาน (ทั้งวิทยาลัย)';
+                filterDivSelect.classList.remove('hidden');
+                filterDivSelect.value = '';
+                formDivSelect.value = '';
+            } else {
+                titleEl.textContent = `📂 ${divName}`;
+                filterDivSelect.classList.add('hidden'); // ซ่อนตัวกรองฝ่ายเพราะอยู่ในฝ่ายนั้นแล้ว
+                filterDivSelect.value = divName;
+                formDivSelect.value = divName; // ล็อกค่าเริ่มต้นในฟอร์มเพิ่มข้อมูลเป็นฝ่ายนั้นทันที
+            }
+
+            document.getElementById('portalView').classList.add('hidden');
+            document.getElementById('detailView').classList.remove('hidden');
+            updateDashboardStats();
+            filterTable();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ป๊อปอัปยืนยันการออกจากระบบกลางจอ
+        function logout() {
             document.getElementById('logoutModal').classList.remove('hidden');
         }
 
@@ -1004,22 +1411,43 @@ function logout() {
             const token = localStorage.getItem('college_hr_token');
             try {
                 const res = await fetch(API_URL, { headers: { 'Authorization': token } });
-                if (res.status === 403) return logout();
+                if (res.status === 403) return confirmLogout();
                 allStaffData = await res.json();
-                updateDashboardStats();
-                filterTable();
+                updatePortalCounts();
+                if (selectedDivision) {
+                    updateDashboardStats();
+                    filterTable();
+                }
             } catch (err) {
                 console.error(err);
             }
         }
 
-        // อัปเดตการ์ดตัวเลข Dashboard
+        // อัปเดตตัวเลขบนการ์ดหน้าเลือก 4 ฝ่าย (Division Portal)
+        function updatePortalCounts() {
+            const cResource = allStaffData.filter(e => e.division === 'ฝ่ายบริหารทรัพยากร').length;
+            const cAcademic = allStaffData.filter(e => e.division === 'ฝ่ายวิชาการ').length;
+            const cStudent = allStaffData.filter(e => e.division === 'ฝ่ายพัฒนากิจการนักเรียนนักศึกษา').length;
+            const cPlan = allStaffData.filter(e => e.division === 'ฝ่ายแผนงานและความร่วมมือ').length;
+
+            document.getElementById('countDivResource').textContent = `${cResource} คน`;
+            document.getElementById('countDivAcademic').textContent = `${cAcademic} คน`;
+            document.getElementById('countDivStudent').textContent = `${cStudent} คน`;
+            document.getElementById('countDivPlan').textContent = `${cPlan} คน`;
+            document.getElementById('countDivAll').textContent = `ทั้งหมด ${allStaffData.length} คน`;
+        }
+
+        // อัปเดตการ์ดตัวเลข Dashboard (คำนวณเฉพาะฝ่ายที่เลือก หรือทั้งวิทยาลัย)
         function updateDashboardStats() {
+            const scopeData = (selectedDivision && selectedDivision !== 'ALL')
+                ? allStaffData.filter(e => e.division === selectedDivision)
+                : allStaffData;
+
             let govCount = 0;
             let tempCount = 0;
             let retireSoonCount = 0;
 
-            allStaffData.forEach(emp => {
+            scopeData.forEach(emp => {
                 const pos = emp.position || '';
                 if (pos.includes('ผู้อำนวยการ') || pos.includes('คศ.') || pos.includes('ครูผู้ช่วย')) {
                     govCount++;
@@ -1031,7 +1459,7 @@ function logout() {
                 }
             });
 
-            document.getElementById('statTotal').textContent = `${allStaffData.length} คน`;
+            document.getElementById('statTotal').textContent = `${scopeData.length} คน`;
             document.getElementById('statGov').textContent = `${govCount} คน`;
             document.getElementById('statTemp').textContent = `${tempCount} คน`;
             document.getElementById('statRetire').textContent = `${retireSoonCount} คน`;
@@ -1048,7 +1476,9 @@ function logout() {
         // ค้นหาและกรองข้อมูล
         function filterTable() {
             const keyword = document.getElementById('searchInput').value.toLowerCase();
-            const selDiv = document.getElementById('filterDivision').value;
+            const selDiv = (selectedDivision && selectedDivision !== 'ALL')
+                ? selectedDivision
+                : document.getElementById('filterDivision').value;
             const selDept = document.getElementById('filterDepartment').value;
 
             const filtered = allStaffData.filter(emp => {
@@ -1146,6 +1576,9 @@ function logout() {
         function cancelEdit() {
             document.getElementById('editId').value = '';
             document.getElementById('employeeForm').reset();
+            if (selectedDivision && selectedDivision !== 'ALL') {
+                document.getElementById('division').value = selectedDivision;
+            }
             document.getElementById('formContainer').classList.remove('edit-mode');
             document.getElementById('formTitleText').textContent = '➕ เพิ่มข้อมูลบุคลากรใหม่';
             document.getElementById('formTitleText').style.color = '#1e3a8a';
@@ -1214,11 +1647,12 @@ function logout() {
                 if (rows.length === 0) return alert('ไฟล์ Excel ว่างเปล่า');
                 if (!confirm(`พบข้อมูล ${rows.length} รายการ ต้องการนำเข้าสู่ฐานข้อมูลทั้งหมดใช่หรือไม่?`)) return;
 
+                const defaultDiv = (selectedDivision && selectedDivision !== 'ALL') ? selectedDivision : 'ฝ่ายวิชาการ';
                 const mappedRecords = rows.map(r => ({
                     pos_number: r['เลขที่ตำแหน่ง'] || '-',
                     name: r['ชื่อ-นามสกุล'] || r['ชื่อ'] || '',
                     position: r['ตำแหน่ง / วิทยฐานะ'] || r['ตำแหน่ง'] || 'ครู (คศ.1)',
-                    division: r['ฝ่ายงานที่สังกัด'] || r['ฝ่ายงาน'] || 'ฝ่ายวิชาการ',
+                    division: r['ฝ่ายงานที่สังกัด'] || r['ฝ่ายงาน'] || defaultDiv,
                     department: r['แผนกวิชา'] || 'แผนกสามัญสัมพันธ์',
                     education: r['วุฒิการศึกษา'] || '-',
                     status: r['สถานะ'] || 'ปฏิบัติงานปกติ',
@@ -1259,9 +1693,10 @@ function logout() {
 
             const worksheet = XLSX.utils.json_to_sheet(excelRows);
             const workbook = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(workbook, worksheet, 'บุคลากร_วท.สว่างแดนดิน');
+            const sheetLabel = (selectedDivision && selectedDivision !== 'ALL') ? selectedDivision : 'บุคลากรทุกฝ่าย';
+            XLSX.utils.book_append_sheet(workbook, worksheet, sheetLabel.slice(0, 30));
             const today = new Date().toISOString().slice(0, 10);
-            XLSX.writeFile(workbook, `ทะเบียนบุคลากร_วท.สว่างแดนดิน_${today}.xlsx`);
+            XLSX.writeFile(workbook, `ทะเบียน_${sheetLabel}_${today}.xlsx`);
         }
 
         // พิมพ์ใบประวัติบุคลากร A4
@@ -1273,7 +1708,7 @@ function logout() {
             printDiv.innerHTML = `
                 <div style="border: 2px solid #000; padding: 34px; font-family: 'Sarabun', sans-serif; line-height: 1.9;">
                     <h2 style="text-align: center; margin-bottom: 4px; font-size: 22px;">แบบสรุปทะเบียนประวัติบุคลากรทางการศึกษา</h2>
-                    <h3 style="text-align: center; margin-top: 0; color: #333; font-size: 18px;">วิทยาลัยเทคนิคสว่างแดนดิน สำนักงานคณะกรรมการการอาชีวศึกษา</h3>
+                    <h3 style="text-align: center; margin-top: 0; color: #333; font-size: 18px;">สำนักงานคณะกรรมการการอาชีวศึกษา</h3>
                     <hr style="border: 1px solid #000; margin: 16px 0;">
                     <p><strong>เลขที่ตำแหน่ง:</strong> ${emp.pos_number || '-'}</p>
                     <p><strong>ชื่อ - นามสกุล:</strong> ${emp.name}</p>
@@ -1288,7 +1723,7 @@ function logout() {
                     <div style="text-align: right; margin-top: 40px;">
                         <p>ลงชื่อ..........................................................ผู้รับรองข้อมูล</p>
                         <p>(..........................................................)</p>
-                        <p>เจ้าหน้าที่งานบุคลากร วิทยาลัยเทคนิคสว่างแดนดิน</p>
+                        <p>เจ้าหน้าที่งานบุคลากร</p>
                     </div>
                 </div>
             `;
