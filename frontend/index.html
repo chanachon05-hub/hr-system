@@ -871,6 +871,20 @@
             <button onclick="submitNewPassword()" class="btn-add" style="width:100%; padding: 11px;">บันทึกรหัสผ่านใหม่</button>
         </div>
     </div>
+    <!-- Modal ยืนยันการออกจากระบบ (เด้งกลางจอ) -->
+    <div id="logoutModal" class="modal-bg hidden">
+        <div class="modal-card" style="max-width: 390px; text-align: center; padding: 30px 24px; border-top: 5px solid #e11d48;">
+            <div style="width: 60px; height: 60px; margin: 0 auto 14px; background: #ffe4e6; color: #e11d48; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px;">🚪</div>
+            <h3 style="margin: 0 0 8px; color: #0f172a; font-size: 20px;">ยืนยันการออกจากระบบ?</h3>
+            <p style="margin: 0 0 22px; color: #64748b; font-size: 14.5px; line-height: 1.5;">
+                คุณต้องการออกจากระบบสารสนเทศฐานข้อมูลบุคลากรใช่หรือไม่?
+            </p>
+            <div style="display: flex; gap: 10px;">
+                <button type="button" onclick="closeLogoutModal()" class="btn-cancel" style="flex: 1; padding: 11px;">ยกเลิก</button>
+                <button type="button" onclick="confirmLogout()" style="flex: 1; padding: 11px; background: linear-gradient(135deg, #e11d48, #be123c); color: white; border: none; border-radius: 9px; font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: 0 2px 8px rgba(225, 29, 72, 0.25);">ออกจากระบบ</button>
+            </div>
+        </div>
+    </div>
 
     <!-- พื้นที่สำหรับพิมพ์ใบประวัติ A4 -->
     <div id="printArea" class="hidden"></div>
@@ -941,9 +955,16 @@
             }
             loadEmployees();
         }
+function logout() {
+            document.getElementById('logoutModal').classList.remove('hidden');
+        }
 
-     function logout() {
-            if (!confirm('ยืนยันการออกจากระบบฐานข้อมูลบุคลากรใช่หรือไม่?')) return;
+        function closeLogoutModal() {
+            document.getElementById('logoutModal').classList.add('hidden');
+        }
+
+        function confirmLogout() {
+            closeLogoutModal();
             localStorage.removeItem('college_hr_token');
             localStorage.removeItem('college_hr_role');
             document.getElementById('appSection').classList.add('hidden');
