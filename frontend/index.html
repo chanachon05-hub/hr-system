@@ -942,7 +942,8 @@
             loadEmployees();
         }
 
-        function logout() {
+     function logout() {
+            if (!confirm('ยืนยันการออกจากระบบฐานข้อมูลบุคลากรใช่หรือไม่?')) return;
             localStorage.removeItem('college_hr_token');
             localStorage.removeItem('college_hr_role');
             document.getElementById('appSection').classList.add('hidden');
