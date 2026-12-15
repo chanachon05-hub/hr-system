@@ -425,7 +425,7 @@
         }
 
         .portal-import-wrap {
-            margin-top: 14px;
+            margin-top: 16px;
             display: flex;
             justify-content: center;
             gap: 10px;
@@ -835,7 +835,7 @@
         .btn-tool {
             color: white;
             border: none;
-            padding: 10px 14px;
+            padding: 10px 15px;
             border-radius: 9px;
             cursor: pointer;
             font-family: 'Prompt', 'Noto Sans SC', sans-serif;
@@ -849,6 +849,7 @@
         }
 
         .btn-tool:hover { transform: translateY(-1px); filter: brightness(1.06); }
+        .btn-add-portal { background: linear-gradient(135deg, #15803d, #16a34a); box-shadow: 0 2px 8px rgba(22, 163, 74, 0.3); font-weight: 600; }
         .btn-excel { background: linear-gradient(135deg, #0f766e, #0d9488); box-shadow: 0 2px 6px rgba(13, 148, 136, 0.25); }
         .btn-backup { background: linear-gradient(135deg, #1e293b, #334155); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2); }
         .btn-template { background: #475569; }
@@ -984,7 +985,7 @@
             border-radius: 16px;
             width: 100%;
             max-width: 660px;
-            max-height: 85vh;
+            max-height: 88vh;
             overflow-y: auto;
             box-shadow: var(--shadow-lg);
             border-top: 5px solid var(--primary);
@@ -1147,6 +1148,7 @@
                     <h2 data-i18n="portalTitle">ศูนย์รวมข้อมูลบุคลากรแยกตาม 4 ฝ่ายงาน (Division Portal)</h2>
                     <p data-i18n="portalSubtitle">กรุณาเลือกฝ่ายงานที่ต้องการเข้าใช้งานเพื่อจัดการข้อมูลและตรวจสอบอัตรากำลัง</p>
                     <div class="portal-import-wrap admin-only">
+                        <button type="button" class="btn-tool btn-add-portal" onclick="openQuickAddModal()" data-i18n="btnQuickAdd">➕ เพิ่มบุคลากรใหม่</button>
                         <button type="button" class="btn-tool btn-import" onclick="document.getElementById('excelFileInput').click()" data-i18n="btnImportAll">📤 นำเข้าข้อมูลจาก Excel (ทั้งวิทยาลัย)</button>
                         <button type="button" class="btn-tool btn-template" onclick="downloadExcelTemplate()" data-i18n="btnTemplate">📄 ดาวน์โหลดต้นแบบ Excel</button>
                         <button type="button" class="btn-tool btn-backup" onclick="backupFullDatabase()" data-i18n="btnBackupFull">💾 สำรองข้อมูลทั้งฐานข้อมูล</button>
@@ -1458,6 +1460,83 @@
         </div>
     </div>
 
+    <!-- Modal เพิ่มบุคลากรด่วนจากหน้าแรก (Quick Add Modal) -->
+    <div id="quickAddModal" class="modal-bg hidden">
+        <div class="modal-card" style="max-width: 680px; border-top: 5px solid #16a34a;">
+            <div class="modal-header">
+                <h3 style="margin: 0; color: #15803d;" data-i18n="modalQuickAddTitle">➕ เพิ่มข้อมูลบุคลากรใหม่</h3>
+                <button class="modal-close" onclick="closeQuickAddModal()">✖</button>
+            </div>
+            <form id="quickAddForm" class="form-grid">
+                <input type="text" id="qa_pos_number" data-i18n-placeholder="phPosNumber" placeholder="เลขที่ตำแหน่ง (เช่น 12345)">
+                <input type="text" id="qa_name" data-i18n-placeholder="phName" placeholder="คำนำหน้า ชื่อ-นามสกุล *" required>
+                
+                <select id="qa_position" required>
+                    <option value="" data-i18n="optPosition">-- ตำแหน่ง / วิทยฐานะ * --</option>
+                    <option value="ผู้อำนวยการวิทยาลัย">ผู้อำนวยการวิทยาลัย</option>
+                    <option value="รองผู้อำนวยการวิทยาลัย">รองผู้อำนวยการวิทยาลัย</option>
+                    <option value="ครู เชี่ยวชาญ (คศ.4)">ครู เชี่ยวชาญ (คศ.4)</option>
+                    <option value="ครู ชำนาญการพิเศษ (คศ.3)">ครู ชำนาญการพิเศษ (คศ.3)</option>
+                    <option value="ครู ชำนาญการ (คศ.2)">ครู ชำนาญการ (คศ.2)</option>
+                    <option value="ครู (คศ.1)">ครู (คศ.1)</option>
+                    <option value="ครูผู้ช่วย">ครูผู้ช่วย</option>
+                    <option value="พนักงานราชการ (ครู)">พนักงานราชการ (ครู)</option>
+                    <option value="ครูอัตราจ้าง / ครูพิเศษสอน">ครูอัตราจ้าง / ครูพิเศษสอน</option>
+                    <option value="เจ้าหน้าที่บริหารงานทั่วไป">เจ้าหน้าที่บริหารงานทั่วไป</option>
+                    <option value="ลูกจ้างประจำ / นักการภารโรง">ลูกจ้างประจำ / นักการภารโรง</option>
+                </select>
+
+                <select id="qa_division" required>
+                    <option value="" data-i18n="optDivision">-- ฝ่ายงานที่สังกัด * --</option>
+                    <option value="ฝ่ายบริหารทรัพยากร">ฝ่ายบริหารทรัพยากร</option>
+                    <option value="ฝ่ายวิชาการ">ฝ่ายวิชาการ</option>
+                    <option value="ฝ่ายพัฒนากิจการนักเรียนนักศึกษา">ฝ่ายพัฒนากิจการนักเรียนนักศึกษา</option>
+                    <option value="ฝ่ายแผนงานและความร่วมมือ">ฝ่ายแผนงานและความร่วมมือ</option>
+                </select>
+
+                <select id="qa_department" required>
+                    <option value="" data-i18n="optDepartment">-- แผนกวิชา / งาน * --</option>
+                    <option value="แผนกการบัญชี">แผนกการบัญชี</option>
+                    <option value="แผนกเทคโนโลยีสารสนเทศ">แผนกเทคโนโลยีสารสนเทศ</option>
+                    <option value="แผนกสามัญสัมพันธ์">แผนกสามัญสัมพันธ์</option>
+                    <option value="แผนกช่างกลโรงงาน">แผนกช่างกลโรงงาน</option>
+                    <option value="แผนกช่างยนต์">แผนกช่างยนต์</option>
+                    <option value="แผนกช่างเชื่อมโลหะ">แผนกช่างเชื่อมโลหะ</option>
+                    <option value="แผนกไฟฟ้ากำลัง">แผนกไฟฟ้ากำลัง</option>
+                    <option value="แผนกอิเล็กทรอนิกส์">แผนกอิเล็กทรอนิกส์</option>
+                    <option value="แผนกคหกรรมศาสตร์">แผนกคหกรรมศาสตร์</option>
+                    <option value="แผนกวิชาโยธา">แผนกวิชาโยธา</option>
+                    <option value="งานบริหารทั่วไป / สำนักงาน">งานบริหารทั่วไป / สำนักงาน</option>
+                </select>
+
+                <select id="qa_education">
+                    <option value="" data-i18n="optEducation">-- วุฒิการศึกษาสูงสุด --</option>
+                    <option value="ปริญญาเอก">ปริญญาเอก</option>
+                    <option value="ปริญญาโท">ปริญญาโท</option>
+                    <option value="ปริญญาตรี">ปริญญาตรี</option>
+                    <option value="ปวส. / อนุปริญญา">ปวส. / อนุปริญญา</option>
+                    <option value="ปวช. / มัธยมศึกษา">ปวช. / มัธยมศึกษา</option>
+                </select>
+
+                <input type="date" id="qa_birth_date" title="วันเดือนปีเกิด ค.ศ. (ใช้คำนวณปีเกษียณอัตโนมัติ)">
+
+                <select id="qa_status">
+                    <option value="ปฏิบัติงานปกติ">สถานะ: ปฏิบัติงานปกติ</option>
+                    <option value="ลาศึกษาต่อ">สถานะ: ลาศึกษาต่อ</option>
+                    <option value="ช่วยราชการ">สถานะ: ช่วยราชการ</option>
+                    <option value="ลาคลอด / ลากิจยาว">สถานะ: ลาคลอด / ลากิจยาว</option>
+                </select>
+
+                <input type="text" id="qa_phone" data-i18n-placeholder="phPhone" placeholder="เบอร์โทรศัพท์ (เช่น 0812345678)" maxlength="10" required>
+
+                <div class="btn-group" style="grid-column: 1 / -1; margin-top: 6px;">
+                    <button type="submit" id="qaSubmitBtn" class="btn-add" data-i18n="btnSave">บันทึกข้อมูล</button>
+                    <button type="button" class="btn-cancel" onclick="closeQuickAddModal()" data-i18n="btnCancel">ยกเลิก</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Modal ตัวเลือกการนำเข้า Excel (Smart Import) -->
     <div id="importChoiceModal" class="modal-bg hidden">
         <div class="modal-card" style="max-width: 480px; border-top: 5px solid #4f46e5;">
@@ -1576,6 +1655,8 @@
                 btnLogout: 'ออกจากระบบ',
                 portalTitle: 'ศูนย์รวมข้อมูลบุคลากรแยกตาม 4 ฝ่ายงาน (Division Portal)',
                 portalSubtitle: 'กรุณาเลือกฝ่ายงานที่ต้องการเข้าใช้งานเพื่อจัดการข้อมูลและตรวจสอบอัตรากำลัง',
+                btnQuickAdd: '➕ เพิ่มบุคลากรใหม่',
+                modalQuickAddTitle: '➕ เพิ่มข้อมูลบุคลากรใหม่',
                 btnImportAll: '📤 นำเข้าข้อมูลจาก Excel (ทั้งวิทยาลัย)',
                 btnTemplate: '📄 ดาวน์โหลดต้นแบบ Excel',
                 btnBackupFull: '💾 สำรองข้อมูลทั้งฐานข้อมูล',
@@ -1671,6 +1752,8 @@
                 btnLogout: 'Logout',
                 portalTitle: '4-Division Personnel Portal',
                 portalSubtitle: 'Select a division below to manage records and review manpower statistics',
+                btnQuickAdd: '➕ Add New Staff',
+                modalQuickAddTitle: '➕ Add New Personnel Record',
                 btnImportAll: '📤 Import from Excel (All College)',
                 btnTemplate: '📄 Download Excel Template',
                 btnBackupFull: '💾 Full Database Backup',
@@ -1766,6 +1849,8 @@
                 btnLogout: '退出系统',
                 portalTitle: '四大职能部门人事门户 (Division Portal)',
                 portalSubtitle: '请选择要进入的职能部门以管理人事档案及查看编制统计',
+                btnQuickAdd: '➕ 新增教职工',
+                modalQuickAddTitle: '➕ 新增教职工档案',
                 btnImportAll: '📤 从 Excel 导入 (全校数据)',
                 btnTemplate: '📄 下载 Excel 模板',
                 btnBackupFull: '💾 备份全库数据',
@@ -1983,6 +2068,68 @@
             document.getElementById('portalView').classList.remove('hidden');
             updatePortalCounts();
         }
+
+        // เปิด/ปิดหน้าต่างเพิ่มบุคลากรจากหน้าแรก (Quick Add Modal)
+        function openQuickAddModal() {
+            document.getElementById('quickAddForm').reset();
+            document.getElementById('quickAddModal').classList.remove('hidden');
+        }
+
+        function closeQuickAddModal() {
+            document.getElementById('quickAddModal').classList.add('hidden');
+        }
+
+        // บันทึกบุคลากรจากหน้าต่าง Quick Add หน้าแรก
+        document.getElementById('quickAddForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = document.getElementById('qaSubmitBtn');
+            const posNumVal = document.getElementById('qa_pos_number').value.trim();
+            const nameVal = document.getElementById('qa_name').value.trim();
+
+            const duplicateEmp = allStaffData.find(emp => {
+                const samePos = posNumVal && posNumVal !== '-' && emp.pos_number === posNumVal;
+                const sameName = nameVal && emp.name === nameVal;
+                return samePos || sameName;
+            });
+
+            if (duplicateEmp) {
+                const confirmDup = confirm(
+                    `⚠️ พบข้อมูลที่อาจซ้ำกันในระบบ / Duplicate Record Found:\n` +
+                    `• ${duplicateEmp.name} (${duplicateEmp.pos_number || '-'})\n` +
+                    `• ${duplicateEmp.division} / ${duplicateEmp.department}\n\n` +
+                    `ยืนยันบันทึกต่อหรือไม่ / Continue saving?`
+                );
+                if (!confirmDup) return;
+            }
+
+            submitBtn.disabled = true;
+            const token = localStorage.getItem('college_hr_token');
+            const data = {
+                pos_number: posNumVal,
+                name: nameVal,
+                position: document.getElementById('qa_position').value,
+                division: document.getElementById('qa_division').value,
+                department: document.getElementById('qa_department').value,
+                education: document.getElementById('qa_education').value,
+                birth_date: document.getElementById('qa_birth_date').value,
+                status: document.getElementById('qa_status').value,
+                phone: document.getElementById('qa_phone').value
+            };
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': token },
+                    body: JSON.stringify(data)
+                });
+                if (!res.ok) return alert('Error saving record');
+                closeQuickAddModal();
+                showToast(`✅ เพิ่มข้อมูล "${nameVal}" เรียบร้อยแล้ว`);
+                await loadEmployees();
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
 
         // เข้าสู่ฝ่ายงานที่เลือก หรือดูภาพรวมทั้งวิทยาลัย ('ALL')
         function openDivisionView(divName) {
