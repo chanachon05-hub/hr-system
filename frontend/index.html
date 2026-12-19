@@ -30,9 +30,9 @@
         * { box-sizing: border-box; }
 
         body {
-            font-family: 'Sarabun', 'Noto Sans SC', sans-serif;
-            background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 50%, #e0e7ff 100%);
-            background-attachment: fixed;
+           font-family: 'Sarabun', 'Noto Sans SC', sans-serif;
+    background: linear-gradient(135deg, #d1fae5 0%, #f0fdfa 50%, #ccfbe0 100%);
+    background-attachment: fixed;
             margin: 0;
             padding: 24px 16px;
             color: var(--text-main);
@@ -90,16 +90,64 @@
             min-height: calc(100vh - 48px);
         }
 
-        .login-box {
+        .login-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(380px, 0.9fr);
             width: 100%;
-            max-width: 440px;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(12px);
-            padding: 36px 36px;
+            max-width: 1120px;
+            background: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.8);
             border-radius: 20px;
             box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .login-brand {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 560px;
+            padding: 72px 64px;
+            color: #ffffff;
+            background: linear-gradient(145deg, #172554 0%, #1e3a8a 58%, #2563eb 100%);
             text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .login-brand .login-logo {
+            width: 112px;
+            height: 112px;
+            margin: 0 0 30px;
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 28px;
+            font-size: 56px;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+
+        .login-brand h2 {
+            margin: 0 0 12px;
+            font-size: clamp(26px, 3vw, 36px);
+            line-height: 1.35;
+        }
+
+        .login-brand .login-subtitle {
+            max-width: 440px;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: none;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            padding: 40px;
+            text-align: center;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
             position: relative;
             overflow: hidden;
         }
@@ -218,6 +266,34 @@
             text-align: left;
             line-height: 1.6;
             border-left: 4px solid var(--primary-light);
+        }
+
+        @media (max-width: 760px) {
+            .login-layout {
+                grid-template-columns: 1fr;
+                max-width: 520px;
+            }
+
+            .login-brand {
+                min-height: 0;
+                padding: 40px 30px;
+            }
+
+            .login-brand .login-logo {
+                width: 84px;
+                height: 84px;
+                margin-bottom: 22px;
+                border-radius: 22px;
+                font-size: 42px;
+            }
+
+            .login-brand h2 {
+                font-size: 26px;
+            }
+
+            .login-box {
+                padding: 32px 28px;
+            }
         }
 
         /* ================= MAIN APP CONTAINER ================= */
@@ -1000,33 +1076,37 @@
 
     <!-- หน้าเข้าสู่ระบบ -->
     <div id="loginSection" class="login-wrapper">
-        <div class="login-box">
-            <!-- ปุ่มสลับ 3 ภาษาบนหน้า Login -->
-            <div class="lang-switcher login-lang">
-                <button type="button" class="lang-btn" data-lang="th" onclick="setLanguage('th')">🇹🇭 ไทย</button>
-                <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">🇬🇧 EN</button>
-                <button type="button" class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">🇨🇳 中文</button>
-            </div>
+        <div class="login-layout">
+            <section class="login-brand">
+                <div class="login-logo">🎓</div>
+                <h2 data-i18n="loginTitle">ระบบสารสนเทศงานบุคลากร</h2>
+                <div class="login-subtitle" data-i18n="loginSubtitle">ฐานข้อมูลบุคลากรทางการศึกษา แยกตาม 4 ฝ่ายงาน</div>
+            </section>
+            <div class="login-box">
+                <!-- ปุ่มสลับ 3 ภาษาบนหน้า Login -->
+                <div class="lang-switcher login-lang">
+                    <button type="button" class="lang-btn" data-lang="th" onclick="setLanguage('th')">🇹🇭 ไทย</button>
+                    <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">🇬🇧 EN</button>
+                    <button type="button" class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">🇨🇳 中文</button>
+                </div>
 
-            <div class="login-logo">🎓</div>
-            <h2 data-i18n="loginTitle">ระบบสารสนเทศงานบุคลากร</h2>
-            <div class="login-subtitle" data-i18n="loginSubtitle">ฐานข้อมูลบุคลากรทางการศึกษา แยกตาม 4 ฝ่ายงาน</div>
-            <form id="loginForm">
-                <div class="input-group">
-                    <label for="username" data-i18n="usernameLabel">ชื่อผู้ใช้งาน (Username)</label>
-                    <input type="text" id="username" data-i18n-placeholder="usernamePlaceholder" placeholder="กรอก admin หรือ director" required>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label for="username" data-i18n="usernameLabel">ชื่อผู้ใช้งาน (Username)</label>
+                        <input type="text" id="username" data-i18n-placeholder="usernamePlaceholder" placeholder="กรอก admin หรือ director" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password" data-i18n="passwordLabel">รหัสผ่าน (Password)</label>
+                        <input type="password" id="password" data-i18n-placeholder="passwordPlaceholder" placeholder="กรอกรหัสผ่านเข้าใช้งาน" required>
+                    </div>
+                    <button type="submit" id="loginBtn" data-i18n="loginBtn">เข้าสู่ระบบฐานข้อมูล</button>
+                    <div id="loginError" class="error-msg" data-i18n="loginError">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>
+                </form>
+                <div class="role-hint" id="roleHintBox">
+                    <strong>ระดับสิทธิ์การเข้าใช้งานระบบ:</strong><br>
+                    • <b>เจ้าหน้าที่บุคลากร (admin):</b> เพิ่ม / แก้ไข / ลบ / นำเข้าข้อมูล<br>
+                    • <b>ผู้บริหาร / หัวหน้าแผนก (director):</b> ดูข้อมูล / ค้นหา / พิมพ์ / Export
                 </div>
-                <div class="input-group">
-                    <label for="password" data-i18n="passwordLabel">รหัสผ่าน (Password)</label>
-                    <input type="password" id="password" data-i18n-placeholder="passwordPlaceholder" placeholder="กรอกรหัสผ่านเข้าใช้งาน" required>
-                </div>
-                <button type="submit" id="loginBtn" data-i18n="loginBtn">เข้าสู่ระบบฐานข้อมูล</button>
-                <div id="loginError" class="error-msg" data-i18n="loginError">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>
-            </form>
-            <div class="role-hint" id="roleHintBox">
-                <strong>ระดับสิทธิ์การเข้าใช้งานระบบ:</strong><br>
-                • <b>เจ้าหน้าที่บุคลากร (admin):</b> เพิ่ม / แก้ไข / ลบ / นำเข้าข้อมูล<br>
-                • <b>ผู้บริหาร / หัวหน้าแผนก (director):</b> ดูข้อมูล / ค้นหา / พิมพ์ / Export
             </div>
         </div>
     </div>
